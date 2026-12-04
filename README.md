@@ -1,16 +1,37 @@
-# React + Vite
+# React Mini Projects
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A growing collection of small web projects built with React. This repository uses Vite for local development and production builds.
 
-Currently, two official plugins are available:
+The repository currently contains the initial React and Vite starter screen. New mini projects will be added as the collection grows.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech stack
 
-## React Compiler
+- React
+- Vite
+- JavaScript
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run locally
 
-## Expanding the ESLint configuration
+1. Clone the repository:
+   git clone https://github.com/a2rp/react-mini-projects.git
+2. Open the project folder:
+   cd react-mini-projects
+3. Install dependencies:
+   npm install
+4. Start the development server:
+   npm run dev
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Open the local URL printed by Vite.
+
+## Available commands
+
+- npm run dev - start the development server
+- npm run build - create a production build
+- npm run preview - preview the production build locally
+- npm run lint - check the project with ESLint
+
+## Project structure
+
+- src/ - React application source and assets
+- public/ - static files
+- vercel.json - SPA routing configuration for Vercel
