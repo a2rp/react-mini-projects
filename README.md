@@ -1,8 +1,8 @@
 # React Mini Projects
 
-A growing collection of small web projects built with React. This repository uses Vite for local development and production builds.
+A collection of small web projects built with React. This repository uses Vite for local development and production builds.
 
-The repository currently contains the initial React and Vite starter screen. New mini projects will be added as the collection grows.
+The repository currently contains a minimal React app scaffold. More mini projects can be added as the collection grows.
 
 ## Tech stack
 
@@ -32,6 +32,6 @@ Open the local URL printed by Vite.
 
 ## Project structure
 
-- src/ - React application source and assets
+- src/ - React application source
 - public/ - static files
 - vercel.json - SPA routing configuration for Vercel
