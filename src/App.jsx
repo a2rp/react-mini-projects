@@ -1,5 +1,5 @@
-const App = () => {
-    return <div>App</div>;
-};
+import AppRoutes from "./AppRoutes.jsx";
+
+const App = () => <AppRoutes />;
 
 export default App;
