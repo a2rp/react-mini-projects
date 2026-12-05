@@ -1,0 +1,237 @@
+.siteHeader {
+    position: fixed;
+    z-index: 10;
+    inset: 0 0 auto;
+    display: flex;
+    width: 100%;
+    height: var(--header-height, 5rem);
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: clamp(1rem, 5vw, 4rem);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-border) 75%, transparent);
+    background-color: color-mix(in srgb, var(--color-background) 88%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 0.5rem;
+}
+
+.brand img {
+    display: block;
+    width: 65px;
+    height: 46px;
+    object-fit: contain;
+}
+
+.menuButton {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition:
+        background-color 160ms ease,
+        border-color 160ms ease,
+        transform 160ms ease;
+}
+
+.menuButton:hover {
+    transform: translateY(-1px);
+    border-color: var(--color-text-muted);
+    background: var(--color-surface-muted);
+}
+
+.menuIcon {
+    display: grid;
+    width: 1.125rem;
+    gap: 4px;
+}
+
+.menuIcon span {
+    display: block;
+    width: 100%;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+}
+
+.menuIcon span:last-child {
+    width: 70%;
+    justify-self: end;
+}
+
+.menuLayer {
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+        opacity 260ms ease,
+        visibility 260ms linear;
+}
+
+.menuLayerOpen {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 260ms ease;
+}
+
+.backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: rgb(10 10 10 / 42%);
+    opacity: 0;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transition: opacity 260ms ease;
+}
+
+.menuLayerOpen .backdrop {
+    opacity: 1;
+}
+
+.drawer {
+    position: absolute;
+    inset: 0 0 0 auto;
+    display: flex;
+    width: min(300px, 88vw);
+    height: 100%;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 1.5rem;
+    border-left: 1px solid var(--color-border);
+    background: var(--color-surface);
+    box-shadow: -1.25rem 0 4rem rgb(0 0 0 / 18%);
+    color: var(--color-text);
+    overscroll-behavior: contain;
+    transform: translateX(102%);
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menuLayerOpen .drawer {
+    transform: translateX(0);
+}
+
+.drawerHeading {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.eyebrow {
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.closeButton {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-text);
+    transition:
+        background-color 160ms ease,
+        transform 160ms ease;
+}
+
+.closeButton:hover {
+    transform: rotate(90deg);
+    background: var(--color-surface-muted);
+}
+
+.closeButton svg,
+.navLink svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.drawerTitle {
+    margin-block: 2.5rem 1.25rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+.navigation {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.navLink {
+    display: flex;
+    min-height: 3.5rem;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 1rem;
+    border: 1px solid transparent;
+    border-radius: 0.75rem;
+    color: var(--color-text);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+        background-color 160ms ease,
+        border-color 160ms ease,
+        padding 160ms ease;
+}
+
+.navLink:hover {
+    padding-inline: 1.125rem 0.875rem;
+    border-color: var(--color-border);
+    background: var(--color-surface-muted);
+}
+
+.drawerFooter {
+    display: grid;
+    gap: 0.75rem;
+    margin-block-start: auto;
+    padding-block-start: 2rem;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+}
+
+.drawerFooter img {
+    width: 52px;
+    height: auto;
+}
+
+.drawerFooter p {
+    max-width: 15rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menuButton,
+    .menuLayer,
+    .backdrop,
+    .drawer,
+    .closeButton,
+    .navLink {
+        transition-duration: 0.01ms;
+    }
+}
