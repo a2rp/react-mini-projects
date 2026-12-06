@@ -1,5 +1,5 @@
 import React, { Suspense } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 
 const Home = React.lazy(() => import("./pages/home"));
 const About = React.lazy(() => import("./pages/about"));
@@ -10,7 +10,8 @@ const AppRoutes = () => {
     return (
         <Suspense key={pathname} fallback={<div>Loading...</div>}>
             <Routes>
-                <Route path="/" element={<Home />} />
+                <Route path="/" element={<Navigate to="/home" replace />} />
+                <Route path="/home" element={<Home />} />
                 <Route path="/about" element={<About />} />
                 <Route path="*" element={<NotFound />} />
             </Routes>

@@ -19,7 +19,7 @@ const About = () => (
                         This site is a growing collection of small React projects, built to
                         practice ideas and turn them into useful, working interfaces.
                     </p>
-                    <NavLink className={styles.homeLink} to="/">
+                    <NavLink className={styles.homeLink} to="/home">
                         <span>Explore the projects</span>
                         <FiArrowRight aria-hidden="true" />
                     </NavLink>

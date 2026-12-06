@@ -16,7 +16,7 @@ import { NavLink } from "react-router-dom";
 import styles from "./styles.module.css";
 
 const menuItems = [
-    { label: "Home", path: "/", icon: FiHome },
+    { label: "Home", path: "/home", icon: FiHome },
     { label: "About", path: "/about", icon: FiUser },
 ];
 const profileLinks = [
