@@ -28,19 +28,31 @@ import {
 } from "react-icons/fa";
 import { SiBuymeacoffee, SiPatreon } from "react-icons/si";
 import { NavLink, useLocation } from "react-router-dom";
+import routeConfig from "../../data/routes.json";
 import styles from "./styles.module.css";
 
-const menuItems = [
-    { label: "Home", path: "/home", icon: FiHome },
-    { label: "About", path: "/about", icon: FiUser },
-];
-const projectMenuItems = [
-    { label: "Password Generator", path: "/projects/password-generator-strength-validator", icon: FiLayers },
-    { label: "Accordions", path: "/projects/accordions", icon: FiList },
-    { label: "Star Ratings", path: "/projects/star-ratings", icon: FiStar },
-    { label: "Custom Tabs", path: "/projects/custom-tabs", icon: FiColumns },
-    { label: "Modals", path: "/projects/modals", icon: FiMessageSquare },
-];
+const navigationIcons = {
+    FiHome,
+    FiUser,
+    FiGrid,
+    FiLayers,
+    FiList,
+    FiStar,
+    FiColumns,
+    FiMessageSquare,
+};
+
+const menuItems = routeConfig
+    .filter(({ navigation }) => navigation === "main")
+    .map((route) => ({ ...route, icon: navigationIcons[route.icon] }));
+const projectMenuItems = routeConfig
+    .filter(({ navigation }) => navigation === "project")
+    .map((route) => ({ ...route, label: route.navLabel || route.label, icon: navigationIcons[route.icon] }));
+const projectsRoute = routeConfig.find(({ navigation }) => navigation === "projectIndex");
+const homeRoute = routeConfig.find(({ component }) => component === "Home");
+const isProjectRoute = (pathname) =>
+    projectMenuItems.some(({ path }) => pathname === path || pathname.startsWith(path + "/"));
+
 const profileLinks = [
     { label: "Portfolio", href: "https://www.ashishranjan.net/", icon: FaGlobe },
     { label: "GitHub", href: "https://github.com/a2rp", icon: FaGithub },
@@ -91,9 +103,10 @@ const getInitialTheme = () => {
 
 const Header = () => {
     const { pathname } = useLocation();
+    const ProjectsIcon = navigationIcons[projectsRoute.icon];
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
-    const [areProjectsExpanded, setAreProjectsExpanded] = useState(() => pathname.startsWith("/projects/"));
+    const [areProjectsExpanded, setAreProjectsExpanded] = useState(() => isProjectRoute(pathname));
     const [theme, setTheme] = useState(getInitialTheme);
 
     useLayoutEffect(() => {
@@ -105,19 +118,19 @@ const Header = () => {
     const drawerRef = useRef(null);
 
     const normalizedSearchQuery = searchQuery.trim().toLowerCase();
-    const matchesSearch = ({ label, href = "", path = "" }) =>
-        `${label} ${href} ${path}`.toLowerCase().includes(normalizedSearchQuery);
+    const matchesSearch = ({ label, navLabel = "", href = "", path = "" }) =>
+        `${label} ${navLabel} ${href} ${path}`.toLowerCase().includes(normalizedSearchQuery);
     const filteredMenuItems = menuItems.filter(matchesSearch);
     const filteredProjectItems = projectMenuItems.filter(matchesSearch);
     const showProjectsGroup =
-        matchesSearch({ label: "Projects", path: "/projects" }) || filteredProjectItems.length > 0;
+        matchesSearch(projectsRoute) || filteredProjectItems.length > 0;
     const projectsExpanded = areProjectsExpanded;
 
     const filteredProfileLinks = profileLinks.filter(matchesSearch);
     const filteredSupportLinks = supportLinks.filter(matchesSearch);
 
     useEffect(() => {
-        setAreProjectsExpanded(pathname.startsWith("/projects/"));
+        setAreProjectsExpanded(isProjectRoute(pathname));
     }, [pathname]);
 
     useEffect(() => {
@@ -193,7 +206,7 @@ const Header = () => {
             <header className={styles.siteHeader}>
                 <NavLink
                     className={styles.brand}
-                    to="/"
+                    to={homeRoute.path}
                     end
                     aria-label="React Mini Projects home"
                 >
@@ -308,15 +321,15 @@ const Header = () => {
                                                 <div className={styles.projectMenuHeader}>
                                                     <NavLink
                                                         className={styles.navLink}
-                                                        to="/projects"
+                                                        to={projectsRoute.path}
                                                         end
                                                         onClick={closeMenu}
                                                     >
                                                         <span className={styles.navLinkLabel}>
-                                                            <FiGrid aria-hidden="true" />
+                                                            <ProjectsIcon aria-hidden="true" />
                                                             <span className={styles.navLinkCopy}>
-                                                                <span>Projects</span>
-                                                                <span className={styles.navLinkUrl}>/projects</span>
+                                                                <span>{projectsRoute.label}</span>
+                                                                <span className={styles.navLinkUrl}>{projectsRoute.path}</span>
                                                             </span>
                                                         </span>
                                                         <FiArrowRight aria-hidden="true" />

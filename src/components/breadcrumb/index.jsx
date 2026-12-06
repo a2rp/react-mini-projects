@@ -1,61 +1,42 @@
 import { FiChevronRight, FiHome } from "react-icons/fi";
 import { NavLink, useLocation } from "react-router-dom";
+import routeConfig from "../../data/routes.json";
 import styles from "./styles.module.css";
 
-const legalPageNames = {
-    "/legal/privacy-policy": "Privacy Policy",
-    "/legal/terms-of-use": "Terms of Use",
-    "/legal/disclaimer": "Disclaimer",
-};
-
-const projectNames = {
-    "password-generator-strength-validator": "Password Generator & Strength Validator",
-};
-
-const formatProjectName = (slug) => {
-    if (projectNames[slug]) return projectNames[slug];
-    const name = slug
-        .split(/[-_]+/)
-        .filter(Boolean)
-        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(" ");
-
-    return name || "Mini Project";
-};
+const homeRoute = routeConfig.find(({ component }) => component === "Home");
+const projectIndexRoute = routeConfig.find(({ navigation }) => navigation === "projectIndex");
+const fallbackRoute = routeConfig.find(({ kind }) => kind === "fallback");
 
 const getBreadcrumbItems = (pathname) => {
     const normalizedPath = pathname.replace(/\/+$/, "") || "/";
+    const currentRoute = routeConfig.find(({ path }) => path === normalizedPath);
 
-    if (normalizedPath === "/" || normalizedPath === "/home") {
-        return [{ label: "Home" }];
+    if (currentRoute?.breadcrumbHome || currentRoute?.component === "Home") {
+        return [{ label: currentRoute.label }];
     }
 
-    if (normalizedPath === "/about") {
-        return [{ label: "Home", to: "/home" }, { label: "About" }];
+    if (!currentRoute || currentRoute.kind === "fallback") {
+        return [{ label: homeRoute.label, to: homeRoute.path }, { label: fallbackRoute.label }];
     }
 
-    if (normalizedPath === "/projects") {
-        return [{ label: "Home", to: "/home" }, { label: "Projects" }];
+    const items = [{ label: homeRoute.label, to: homeRoute.path }];
+
+    if (currentRoute.breadcrumbParentPath) {
+        const parentRoute = routeConfig.find(
+            ({ path }) => path === currentRoute.breadcrumbParentPath,
+        );
+        if (parentRoute) items.push({ label: parentRoute.label, to: parentRoute.path });
+    } else if (currentRoute.breadcrumbSection) {
+        items.push({ label: currentRoute.breadcrumbSection });
     }
 
-    if (legalPageNames[normalizedPath]) {
-        return [
-            { label: "Home", to: "/home" },
-            { label: "Legal" },
-            { label: legalPageNames[normalizedPath] },
-        ];
+    if (currentRoute.path === projectIndexRoute.path) {
+        items.push({ label: currentRoute.label });
+    } else if (currentRoute.component !== "Home") {
+        items.push({ label: currentRoute.label });
     }
 
-    if (normalizedPath.startsWith("/projects/")) {
-        const projectSlug = normalizedPath.slice("/projects/".length).split("/")[0];
-        return [
-            { label: "Home", to: "/home" },
-            { label: "Projects" },
-            { label: formatProjectName(projectSlug) },
-        ];
-    }
-
-    return [{ label: "Home", to: "/home" }, { label: "Page not found" }];
+    return items;
 };
 
 const Breadcrumb = () => {
@@ -69,7 +50,7 @@ const Breadcrumb = () => {
                     const isCurrentPage = index === items.length - 1;
 
                     return (
-                        <li className={styles.item} key={`${label}-${index}`}>
+                        <li className={styles.item} key={label + "-" + index}>
                             {index > 0 && (
                                 <FiChevronRight className={styles.separator} aria-hidden="true" />
                             )}

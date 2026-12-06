@@ -1,0 +1,137 @@
+[
+    {
+        "path":  "/",
+        "label":  "Home",
+        "redirectTo":  "/home",
+        "navigation":  false,
+        "breadcrumbHome":  true
+    },
+    {
+        "path":  "/home",
+        "label":  "Home",
+        "component":  "Home",
+        "icon":  "FiHome",
+        "navigation":  "main",
+        "kind":  "page"
+    },
+    {
+        "path":  "/about",
+        "label":  "About",
+        "component":  "About",
+        "icon":  "FiUser",
+        "navigation":  "main",
+        "kind":  "page"
+    },
+    {
+        "path":  "/projects",
+        "label":  "Projects",
+        "component":  "Projects",
+        "icon":  "FiGrid",
+        "navigation":  "projectIndex",
+        "kind":  "page"
+    },
+    {
+        "path":  "/projects/password-generator-strength-validator",
+        "label":  "Password Generator \u0026 Strength Validator",
+        "navLabel":  "Password Generator",
+        "component":  "PasswordGenerator",
+        "icon":  "FiLayers",
+        "navigation":  "project",
+        "kind":  "project",
+        "description":  "Create a secure password with options for length and character types, then check its strength as you edit it.",
+        "tags":  [
+                     "Security",
+                     "Forms",
+                     "Validation"
+                 ],
+        "breadcrumbParentPath":  "/projects"
+    },
+    {
+        "path":  "/projects/accordions",
+        "label":  "Accordions",
+        "component":  "Accordions",
+        "icon":  "FiList",
+        "navigation":  "project",
+        "kind":  "project",
+        "description":  "Organize expandable content into an accessible accordion with clear open and close states.",
+        "tags":  [
+                     "Interaction",
+                     "Accessible UI"
+                 ],
+        "breadcrumbParentPath":  "/projects"
+    },
+    {
+        "path":  "/projects/star-ratings",
+        "label":  "Star Ratings",
+        "component":  "StarRatings",
+        "icon":  "FiStar",
+        "navigation":  "project",
+        "kind":  "project",
+        "description":  "Collect a rating with an interactive star control that supports keyboard input and helpful feedback.",
+        "tags":  [
+                     "Input",
+                     "Interaction"
+                 ],
+        "breadcrumbParentPath":  "/projects"
+    },
+    {
+        "path":  "/projects/custom-tabs",
+        "label":  "Custom Tabs",
+        "component":  "CustomTabs",
+        "icon":  "FiColumns",
+        "navigation":  "project",
+        "kind":  "project",
+        "description":  "Switch between compact content panels with a tab interface designed for mouse and keyboard use.",
+        "tags":  [
+                     "Navigation",
+                     "Accessible UI"
+                 ],
+        "breadcrumbParentPath":  "/projects"
+    },
+    {
+        "path":  "/projects/modals",
+        "label":  "Modals",
+        "component":  "Modals",
+        "icon":  "FiMessageSquare",
+        "navigation":  "project",
+        "kind":  "project",
+        "description":  "Explore focused dialogs for information, confirmation, and short forms with accessible close behavior.",
+        "tags":  [
+                     "Dialogs",
+                     "Interaction",
+                     "Accessible UI"
+                 ],
+        "breadcrumbParentPath":  "/projects"
+    },
+    {
+        "path":  "/legal/privacy-policy",
+        "label":  "Privacy Policy",
+        "component":  "PrivacyPolicy",
+        "navigation":  false,
+        "kind":  "legal",
+        "breadcrumbSection":  "Legal"
+    },
+    {
+        "path":  "/legal/terms-of-use",
+        "label":  "Terms of Use",
+        "component":  "TermsOfUse",
+        "navigation":  false,
+        "kind":  "legal",
+        "breadcrumbSection":  "Legal"
+    },
+    {
+        "path":  "/legal/disclaimer",
+        "label":  "Disclaimer",
+        "component":  "Disclaimer",
+        "navigation":  false,
+        "kind":  "legal",
+        "breadcrumbSection":  "Legal"
+    },
+    {
+        "path":  "*",
+        "label":  "Page not found",
+        "component":  "NotFound",
+        "navigation":  false,
+        "kind":  "fallback"
+    }
+]

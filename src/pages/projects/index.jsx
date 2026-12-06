@@ -9,50 +9,20 @@ import {
     FiStar,
 } from "react-icons/fi";
 import { NavLink } from "react-router-dom";
+import routeConfig from "../../data/routes.json";
 import styles from "./styles.module.css";
 
-const projects = [
-    {
-        title: "Password Generator & Strength Validator",
-        description:
-            "Create a secure password with options for length and character types, then check its strength as you edit it.",
-        path: "/projects/password-generator-strength-validator",
-        icon: FiKey,
-        tags: ["Security", "Forms", "Validation"],
-    },
-    {
-        title: "Accordions",
-        description:
-            "Organize expandable content into an accessible accordion with clear open and close states.",
-        path: "/projects/accordions",
-        icon: FiList,
-        tags: ["Interaction", "Accessible UI"],
-    },
-    {
-        title: "Star Ratings",
-        description:
-            "Collect a rating with an interactive star control that supports keyboard input and helpful feedback.",
-        path: "/projects/star-ratings",
-        icon: FiStar,
-        tags: ["Input", "Interaction"],
-    },
-    {
-        title: "Custom Tabs",
-        description:
-            "Switch between compact content panels with a tab interface designed for mouse and keyboard use.",
-        path: "/projects/custom-tabs",
-        icon: FiColumns,
-        tags: ["Navigation", "Accessible UI"],
-    },
-    {
-        title: "Modals",
-        description:
-            "Explore focused dialogs for information, confirmation, and short forms with accessible close behavior.",
-        path: "/projects/modals",
-        icon: FiMessageSquare,
-        tags: ["Dialogs", "Interaction", "Accessible UI"],
-    },
-];
+const projectIcons = {
+    FiColumns,
+    FiKey,
+    FiList,
+    FiMessageSquare,
+    FiStar,
+};
+
+const projects = routeConfig
+    .filter(({ kind }) => kind === "project")
+    .map((project) => ({ ...project, title: project.label, icon: projectIcons[project.icon] }));
 
 const PAGE_SIZE = 2;
 

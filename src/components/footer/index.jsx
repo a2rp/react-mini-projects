@@ -1,11 +1,8 @@
 import { NavLink } from "react-router-dom";
+import routeConfig from "../../data/routes.json";
 import styles from "./styles.module.css";
 
-const legalLinks = [
-    { label: "Privacy Policy", path: "/legal/privacy-policy" },
-    { label: "Terms of Use", path: "/legal/terms-of-use" },
-    { label: "Disclaimer", path: "/legal/disclaimer" },
-];
+const legalLinks = routeConfig.filter(({ kind }) => kind === "legal");
 
 const Footer = () => (
     <footer className={styles.footer}>
