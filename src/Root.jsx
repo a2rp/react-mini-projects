@@ -20,7 +20,8 @@ const Root = () => {
     });
 
     useEffect(() => {
-        initializeOverlayScrollbars(document.body);
+        const mainContent = document.getElementById("main-content");
+        if (mainContent) initializeOverlayScrollbars(mainContent);
     }, [initializeOverlayScrollbars]);
 
     return (

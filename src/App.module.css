@@ -2,13 +2,18 @@
     --header-height: 5rem;
 
     display: flex;
-    min-height: 100vh;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
     flex-direction: column;
+    overflow: hidden;
 }
 
 .mainContent {
-    flex: 1;
+    flex: 1 1 auto;
     width: 100%;
-    min-height: 100vh;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
     padding-block-start: var(--header-height);
 }
