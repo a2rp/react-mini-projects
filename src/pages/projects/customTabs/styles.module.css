@@ -1,0 +1,432 @@
+.page {
+    min-height: 100%;
+    padding: clamp(3rem, 7vw, 5rem) 1.25rem;
+    background: var(--color-background);
+}
+
+.container {
+    display: grid;
+    width: min(100%, 76rem);
+    gap: clamp(2rem, 5vw, 3rem);
+    margin-inline: auto;
+}
+
+.hero {
+    max-width: 54rem;
+}
+
+.eyebrow,
+.cardEyebrow,
+.panelEyebrow {
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.title {
+    margin-block-start: 0.9rem;
+    color: var(--color-text);
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 750;
+    letter-spacing: -0.065em;
+    line-height: 1;
+}
+
+.intro {
+    max-width: 44rem;
+    margin-block-start: 1.25rem;
+    color: var(--color-text-muted);
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.75;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(16rem, 0.45fr);
+    align-items: start;
+    gap: 1rem;
+}
+
+.demoCard,
+.guideCard {
+    border: 1px solid var(--color-border);
+    border-radius: 1.25rem;
+    background: var(--color-surface);
+}
+
+.demoCard {
+    overflow: hidden;
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    border-block-end: 1px solid var(--color-border);
+}
+
+.cardEyebrow {
+    font-size: 0.65rem;
+}
+
+.cardTitle {
+    margin-block-start: 0.3rem;
+    color: var(--color-text);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.orientationControls {
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: var(--color-background);
+}
+
+.orientationButton {
+    display: inline-flex;
+    min-height: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding-inline: 0.65rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.orientationButton[aria-pressed="true"] {
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: 0 1px 3px color-mix(in srgb, var(--color-text) 12%, transparent);
+}
+
+.orientationButton svg {
+    width: 0.9rem;
+    height: 0.9rem;
+}
+
+.orientationButton:focus-visible,
+.tab:focus-visible,
+.tabPanel:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.demoLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.demoLayout[data-orientation="vertical"] {
+    grid-template-columns: minmax(10rem, 0.35fr) minmax(0, 1fr);
+}
+
+.tabList {
+    display: flex;
+    gap: 0.3rem;
+    padding: 1rem clamp(1rem, 2.5vw, 1.5rem) 0;
+    border-block-end: 1px solid var(--color-border);
+    background: var(--color-background);
+}
+
+.demoLayout[data-orientation="vertical"] .tabList {
+    flex-direction: column;
+    padding: 1rem;
+    border-block-end: 0;
+    border-inline-end: 1px solid var(--color-border);
+}
+
+.tab {
+    position: relative;
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.75rem 0.9rem;
+    border: 0;
+    border-radius: 0.65rem 0.65rem 0 0;
+    background: transparent;
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    font-weight: 650;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 150ms ease, background-color 150ms ease;
+}
+
+.tab:hover {
+    color: var(--color-text);
+}
+
+.tab[data-active="true"] {
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+.tab[data-active="true"]::after {
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: var(--color-primary);
+    content: "";
+}
+
+.tab svg {
+    width: 1rem;
+    height: 1rem;
+    flex: 0 0 auto;
+}
+
+.tabArrow {
+    display: none;
+    margin-inline-start: auto;
+}
+
+.demoLayout[data-orientation="vertical"] .tab {
+    width: 100%;
+    justify-content: flex-start;
+    border-radius: 0.65rem;
+}
+
+.demoLayout[data-orientation="vertical"] .tab[data-active="true"]::after {
+    inset: 0 auto 0 -1rem;
+    width: 2px;
+    height: auto;
+}
+
+.demoLayout[data-orientation="vertical"] .tabArrow {
+    display: block;
+}
+
+.panelStack {
+    min-width: 0;
+    padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.tabPanel[hidden] {
+    display: none;
+}
+
+.panelHeading {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.panelIcon {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 0.9rem;
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+}
+
+.panelIcon svg {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+.panelEyebrow {
+    font-size: 0.62rem;
+}
+
+.panelTitle {
+    margin-block-start: 0.2rem;
+    color: var(--color-text);
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    font-weight: 700;
+}
+
+.panelDescription {
+    max-width: 42rem;
+    margin-block-start: 1rem;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    line-height: 1.7;
+}
+
+.panelItems {
+    display: grid;
+    gap: 0.65rem;
+    margin-block-start: 1.5rem;
+}
+
+.panelItem {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.85rem;
+    background: var(--color-background);
+}
+
+.itemValue {
+    color: var(--color-text);
+    font-size: 0.95rem;
+    font-weight: 750;
+}
+
+.panelItem h4 {
+    color: var(--color-text);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.panelItem p {
+    margin-block-start: 0.2rem;
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+    line-height: 1.5;
+}
+
+.panelItem > svg {
+    width: 1rem;
+    height: 1rem;
+    color: var(--color-text-muted);
+}
+
+.guideCard {
+    position: sticky;
+    top: 1rem;
+    display: grid;
+    gap: 0.8rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.guideIcon {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-block-end: 0.25rem;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 0.9rem;
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+}
+
+.guideIcon svg {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+.guideTitle {
+    color: var(--color-text);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.guideDescription {
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    line-height: 1.65;
+}
+
+.keyList {
+    display: grid;
+    gap: 0.75rem;
+    margin-block-start: 0.4rem;
+    padding: 0;
+    list-style: none;
+}
+
+.keyList li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--color-text-muted);
+    font-size: 0.73rem;
+}
+
+.keyList li span {
+    margin-inline-start: 0.35rem;
+}
+
+.keyList kbd {
+    display: inline-grid;
+    min-width: 1.7rem;
+    min-height: 1.5rem;
+    padding-inline: 0.35rem;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 0.35rem;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 0.65rem;
+    font-weight: 650;
+}
+
+@media (max-width: 62rem) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .guideCard {
+        position: static;
+    }
+
+    .demoLayout[data-orientation="vertical"] {
+        grid-template-columns: minmax(9rem, 0.3fr) minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 38rem) {
+    .page {
+        padding-inline: 1rem;
+    }
+
+    .cardHeader {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .demoLayout[data-orientation="vertical"] {
+        grid-template-columns: 1fr;
+    }
+
+    .demoLayout[data-orientation="vertical"] .tabList {
+        border-inline-end: 0;
+        border-block-end: 1px solid var(--color-border);
+    }
+
+    .tabList {
+        overflow-x: auto;
+        padding-inline: 0.75rem;
+    }
+
+    .tab {
+        padding-inline: 0.7rem;
+    }
+
+    .panelItem {
+        grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+        gap: 0.6rem;
+        padding-inline: 0.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .orientationButton,
+    .tab {
+        transition: none;
+    }
+}

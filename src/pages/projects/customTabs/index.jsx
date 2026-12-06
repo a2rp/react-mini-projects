@@ -1,0 +1,253 @@
+import { useRef, useState } from "react";
+import {
+    FiActivity,
+    FiAlignLeft,
+    FiArrowRight,
+    FiCheckCircle,
+    FiColumns,
+    FiGrid,
+    FiHelpCircle,
+    FiSettings,
+} from "react-icons/fi";
+import styles from "./styles.module.css";
+
+const tabs = [
+    {
+        id: "overview",
+        label: "Overview",
+        icon: FiGrid,
+        eyebrow: "WORKSPACE SUMMARY",
+        title: "Your workspace at a glance",
+        description: "A clear snapshot of the work you have in progress and what needs attention next.",
+        items: [
+            { value: "12", title: "Projects", description: "Across your workspace" },
+            { value: "04", title: "In progress", description: "Moving forward this week" },
+            { value: "08", title: "Completed", description: "Finished this month" },
+        ],
+    },
+    {
+        id: "activity",
+        label: "Activity",
+        icon: FiActivity,
+        eyebrow: "RECENT UPDATES",
+        title: "Latest workspace activity",
+        description: "A short timeline keeps recent changes easy to find without leaving the current view.",
+        items: [
+            { value: "Today", title: "New project created", description: "A fresh idea was added to the project list." },
+            { value: "Yesterday", title: "Task marked complete", description: "The final review is ready to share." },
+            { value: "Monday", title: "Workspace updated", description: "Project details were refreshed." },
+        ],
+    },
+    {
+        id: "preferences",
+        label: "Preferences",
+        icon: FiSettings,
+        eyebrow: "YOUR SETUP",
+        title: "Preferences that fit your workflow",
+        description: "Group related settings together so people can find and adjust them quickly.",
+        items: [
+            { value: "On", title: "Email updates", description: "Receive a short weekly summary." },
+            { value: "On", title: "Keyboard shortcuts", description: "Move through the workspace faster." },
+            { value: "Dark", title: "Appearance", description: "Use the saved site theme." },
+        ],
+    },
+    {
+        id: "help",
+        label: "Help",
+        icon: FiHelpCircle,
+        eyebrow: "QUICK HELP",
+        title: "A little guidance when you need it",
+        description: "Keep useful instructions close to the feature they explain.",
+        items: [
+            { value: "01", title: "Choose a tab", description: "Select a heading to show its content." },
+            { value: "02", title: "Use your keyboard", description: "Arrow keys move between tabs." },
+            { value: "03", title: "Keep content focused", description: "Each panel should answer one clear need." },
+        ],
+    },
+];
+
+const CustomTabs = () => {
+    const [activeTab, setActiveTab] = useState(tabs[0].id);
+    const [orientation, setOrientation] = useState("horizontal");
+    const tabRefs = useRef([]);
+
+    const handleTabKeyDown = (event, currentIndex) => {
+        let nextIndex = currentIndex;
+
+        if (orientation === "horizontal" && event.key === "ArrowRight") {
+            nextIndex = (currentIndex + 1) % tabs.length;
+        } else if (orientation === "horizontal" && event.key === "ArrowLeft") {
+            nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+        } else if (orientation === "vertical" && event.key === "ArrowDown") {
+            nextIndex = (currentIndex + 1) % tabs.length;
+        } else if (orientation === "vertical" && event.key === "ArrowUp") {
+            nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+        } else if (event.key === "Home") {
+            nextIndex = 0;
+        } else if (event.key === "End") {
+            nextIndex = tabs.length - 1;
+        } else {
+            return;
+        }
+
+        event.preventDefault();
+        setActiveTab(tabs[nextIndex].id);
+        tabRefs.current[nextIndex]?.focus();
+    };
+
+    return (
+        <div className={styles.page}>
+            <div className={styles.container}>
+                <header className={styles.hero}>
+                    <p className={styles.eyebrow}>MINI PROJECT 04</p>
+                    <h1 className={styles.title}>Custom Tabs</h1>
+                    <p className={styles.intro}>
+                        Switch between related views with a flexible tab component.
+                        Try both orientations and use your keyboard to move through the tabs.
+                    </p>
+                </header>
+
+                <div className={styles.workspace}>
+                    <section className={styles.demoCard} aria-labelledby="tabs-demo-title">
+                        <div className={styles.cardHeader}>
+                            <div>
+                                <p className={styles.cardEyebrow}>INTERACTIVE DEMO</p>
+                                <h2 className={styles.cardTitle} id="tabs-demo-title">
+                                    Workspace dashboard
+                                </h2>
+                            </div>
+                            <div className={styles.orientationControls} role="group" aria-label="Tab orientation">
+                                <button
+                                    className={styles.orientationButton}
+                                    type="button"
+                                    aria-pressed={orientation === "horizontal"}
+                                    onClick={() => setOrientation("horizontal")}
+                                >
+                                    <FiColumns aria-hidden="true" />
+                                    <span>Horizontal</span>
+                                </button>
+                                <button
+                                    className={styles.orientationButton}
+                                    type="button"
+                                    aria-pressed={orientation === "vertical"}
+                                    onClick={() => setOrientation("vertical")}
+                                >
+                                    <FiAlignLeft aria-hidden="true" />
+                                    <span>Vertical</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div className={styles.demoLayout} data-orientation={orientation}>
+                            <div
+                                className={styles.tabList}
+                                role="tablist"
+                                aria-label="Workspace sections"
+                                aria-orientation={orientation}
+                            >
+                                {tabs.map(({ id, label, icon: Icon }, index) => {
+                                    const isActive = activeTab === id;
+
+                                    return (
+                                        <button
+                                            className={styles.tab}
+                                            data-active={isActive}
+                                            id={"tab-" + id}
+                                            key={id}
+                                            type="button"
+                                            role="tab"
+                                            aria-selected={isActive}
+                                            aria-controls={"panel-" + id}
+                                            tabIndex={isActive ? 0 : -1}
+                                            onClick={() => setActiveTab(id)}
+                                            onKeyDown={(event) => handleTabKeyDown(event, index)}
+                                            ref={(element) => {
+                                                tabRefs.current[index] = element;
+                                            }}
+                                        >
+                                            <Icon aria-hidden="true" />
+                                            <span>{label}</span>
+                                            <FiArrowRight className={styles.tabArrow} aria-hidden="true" />
+                                        </button>
+                                    );
+                                })}
+                            </div>
+
+                            <div className={styles.panelStack}>
+                                {tabs.map(({ id, label, icon: Icon, eyebrow, title, description, items }) => (
+                                    <section
+                                        className={styles.tabPanel}
+                                        id={"panel-" + id}
+                                        key={id}
+                                        role="tabpanel"
+                                        aria-labelledby={"tab-" + id}
+                                        tabIndex={0}
+                                        hidden={activeTab !== id}
+                                    >
+                                        <div className={styles.panelHeading}>
+                                            <span className={styles.panelIcon} aria-hidden="true">
+                                                <Icon />
+                                            </span>
+                                            <div>
+                                                <p className={styles.panelEyebrow}>{eyebrow}</p>
+                                                <h3 className={styles.panelTitle}>{title}</h3>
+                                            </div>
+                                        </div>
+                                        <p className={styles.panelDescription}>{description}</p>
+
+                                        <div className={styles.panelItems}>
+                                            {items.map(({ value, title: itemTitle, description: itemDescription }) => (
+                                                <article className={styles.panelItem} key={itemTitle}>
+                                                    <span className={styles.itemValue}>{value}</span>
+                                                    <div>
+                                                        <h4>{itemTitle}</h4>
+                                                        <p>{itemDescription}</p>
+                                                    </div>
+                                                    <FiCheckCircle aria-hidden="true" />
+                                                </article>
+                                            ))}
+                                        </div>
+                                    </section>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    <aside className={styles.guideCard} aria-labelledby="keyboard-guide-title">
+                        <span className={styles.guideIcon} aria-hidden="true">
+                            <FiActivity />
+                        </span>
+                        <p className={styles.cardEyebrow}>KEYBOARD GUIDE</p>
+                        <h2 className={styles.guideTitle} id="keyboard-guide-title">
+                            Move through tabs
+                        </h2>
+                        <p className={styles.guideDescription}>
+                            The tab list follows the selected orientation and keeps only the active tab in the Tab order.
+                        </p>
+                        <ul className={styles.keyList}>
+                            <li>
+                                <kbd>{orientation === "horizontal" ? "←" : "↑"}</kbd>
+                                <kbd>{orientation === "horizontal" ? "→" : "↓"}</kbd>
+                                <span>Move between tabs</span>
+                            </li>
+                            <li>
+                                <kbd>Home</kbd>
+                                <span>Go to the first tab</span>
+                            </li>
+                            <li>
+                                <kbd>End</kbd>
+                                <span>Go to the last tab</span>
+                            </li>
+                            <li>
+                                <kbd>Tab</kbd>
+                                <span>Move into the selected panel</span>
+                            </li>
+                        </ul>
+                    </aside>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default CustomTabs;

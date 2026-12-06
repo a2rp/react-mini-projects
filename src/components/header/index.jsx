@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
     FiArrowRight,
     FiArrowUpRight,
+    FiColumns,
     FiHome,
     FiLayers,
     FiList,
@@ -32,6 +33,7 @@ const menuItems = [
     { label: "Password Generator", path: "/projects/password-generator-strength-validator", icon: FiLayers },
     { label: "Accordions", path: "/projects/accordions", icon: FiList },
     { label: "Star Ratings", path: "/projects/star-ratings", icon: FiStar },
+    { label: "Custom Tabs", path: "/projects/custom-tabs", icon: FiColumns },
 ];
 const profileLinks = [
     { label: "Portfolio", href: "https://www.ashishranjan.net/", icon: FaGlobe },
