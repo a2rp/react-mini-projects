@@ -1,1 +1,0 @@
-import{i as e}from"./index-CCmTTUhl.js";var t=e(),n=()=>(0,t.jsx)(`div`,{children:`Home`});export{n as default};

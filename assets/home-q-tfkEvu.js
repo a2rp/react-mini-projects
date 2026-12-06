@@ -1,0 +1,1 @@
+import{i as e}from"./index-Dn5lO4CO.js";var t=e(),n=()=>(0,t.jsx)(`div`,{children:`Home`});export{n as default};
