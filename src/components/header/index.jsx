@@ -1,5 +1,15 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { FiArrowRight, FiArrowUpRight, FiHome, FiMenu, FiSearch, FiUser, FiX } from "react-icons/fi";
+import {
+    FiArrowRight,
+    FiArrowUpRight,
+    FiHome,
+    FiLayers,
+    FiList,
+    FiMenu,
+    FiSearch,
+    FiUser,
+    FiX,
+} from "react-icons/fi";
 import {
     FaCodeBranch,
     FaCodepen,
@@ -18,6 +28,8 @@ import styles from "./styles.module.css";
 const menuItems = [
     { label: "Home", path: "/home", icon: FiHome },
     { label: "About", path: "/about", icon: FiUser },
+    { label: "Password Generator", path: "/projects/password-generator-strength-validator", icon: FiLayers },
+    { label: "Accordions", path: "/projects/accordions", icon: FiList },
 ];
 const profileLinks = [
     { label: "Portfolio", href: "https://www.ashishranjan.net/", icon: FaGlobe },
