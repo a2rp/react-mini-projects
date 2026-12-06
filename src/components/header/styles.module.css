@@ -128,6 +128,12 @@
     transform: translateX(0);
 }
 
+@media (min-width: 64rem) {
+    .drawer {
+        width: clamp(320px, 28vw, 360px);
+    }
+}
+
 .drawerTop {
     flex: 0 0 auto;
 }
