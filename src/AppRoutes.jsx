@@ -7,6 +7,7 @@ import styles from "./AppRoutes.module.css";
 
 const Home = React.lazy(() => import("./pages/home"));
 const About = React.lazy(() => import("./pages/about"));
+const Projects = React.lazy(() => import("./pages/projects"));
 const PasswordGenerator = React.lazy(() => import("./pages/projects/passwordGenerator"));
 const Accordions = React.lazy(() => import("./pages/projects/accordions"));
 const StarRatings = React.lazy(() => import("./pages/projects/starRatings"));
@@ -27,6 +28,7 @@ const AppRoutes = () => {
                     <Route path="/" element={<Navigate to="/home" replace />} />
                     <Route path="/home" element={<Home />} />
                     <Route path="/about" element={<About />} />
+                    <Route path="/projects" element={<Projects />} />
                     <Route path="/projects/password-generator-strength-validator" element={<PasswordGenerator />} />
                     <Route path="/projects/accordions" element={<Accordions />} />
                     <Route path="/projects/star-ratings" element={<StarRatings />} />

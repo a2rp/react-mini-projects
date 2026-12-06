@@ -3,6 +3,7 @@ import {
     FiArrowRight,
     FiArrowUpRight,
     FiColumns,
+    FiGrid,
     FiHome,
     FiLayers,
     FiList,
@@ -30,6 +31,7 @@ import styles from "./styles.module.css";
 const menuItems = [
     { label: "Home", path: "/home", icon: FiHome },
     { label: "About", path: "/about", icon: FiUser },
+    { label: "Projects", path: "/projects", icon: FiGrid },
     { label: "Password Generator", path: "/projects/password-generator-strength-validator", icon: FiLayers },
     { label: "Accordions", path: "/projects/accordions", icon: FiList },
     { label: "Star Ratings", path: "/projects/star-ratings", icon: FiStar },

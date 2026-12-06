@@ -34,6 +34,10 @@ const getBreadcrumbItems = (pathname) => {
         return [{ label: "Home", to: "/home" }, { label: "About" }];
     }
 
+    if (normalizedPath === "/projects") {
+        return [{ label: "Home", to: "/home" }, { label: "Projects" }];
+    }
+
     if (legalPageNames[normalizedPath]) {
         return [
             { label: "Home", to: "/home" },

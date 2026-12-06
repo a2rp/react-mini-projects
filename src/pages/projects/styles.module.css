@@ -1,0 +1,327 @@
+.page {
+    width: min(100% - 2rem, 72rem);
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 4.5rem) 0 clamp(3rem, 7vw, 6rem);
+}
+
+.intro {
+    margin-bottom: 1.75rem;
+}
+
+.eyebrow {
+    margin-bottom: 0.75rem;
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.introRow {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.title {
+    margin: 0;
+    color: var(--color-text);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    letter-spacing: -0.045em;
+    line-height: 1.08;
+    scroll-margin-top: 1.5rem;
+}
+
+.description {
+    max-width: 42rem;
+    margin: 0.9rem 0 0;
+    color: var(--color-text-muted);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.search {
+    display: flex;
+    flex: 0 0 min(100%, 18rem);
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 3rem;
+    padding: 0 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.85rem;
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+}
+
+.search:focus-within {
+    border-color: var(--color-focus);
+    outline: 2px solid color-mix(in srgb, var(--color-focus) 28%, transparent);
+    outline-offset: 2px;
+}
+
+.search svg {
+    flex: 0 0 auto;
+    font-size: 1.1rem;
+}
+
+.search input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+}
+
+.search input::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.85;
+}
+
+.results {
+    margin-top: 1.5rem;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.card {
+    display: flex;
+    min-height: 19rem;
+    flex-direction: column;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    border: 1px solid var(--color-border);
+    border-radius: 1.1rem;
+    background: var(--color-surface);
+    transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--color-primary) 35%, var(--color-border));
+    box-shadow: 0 1rem 2.5rem color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+
+.cardTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.35rem;
+}
+
+.iconWrap,
+.emptyIcon {
+    display: grid;
+    width: 2.8rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 0.85rem;
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+    font-size: 1.2rem;
+}
+
+.projectNumber {
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
+}
+
+.cardTitle {
+    margin: 0;
+    color: var(--color-text);
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+}
+
+.cardDescription {
+    margin: 0.7rem 0 1rem;
+    color: var(--color-text-muted);
+    font-size: 0.925rem;
+    line-height: 1.65;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0 0 1.3rem;
+    padding: 0;
+    list-style: none;
+}
+
+.tag {
+    padding: 0.35rem 0.6rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    line-height: 1;
+}
+
+.cardLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    width: fit-content;
+    margin-top: auto;
+    color: var(--color-text);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.cardLink svg {
+    transition: transform 160ms ease;
+}
+
+.cardLink:hover svg {
+    transform: translateX(3px);
+}
+
+.cardLink:focus-visible,
+.pageButton:focus-visible,
+.pageNumber:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.pageNumbers {
+    display: flex;
+    gap: 0.45rem;
+}
+
+.pageButton,
+.pageNumber {
+    min-height: 2.6rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.7rem;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
+    transition: background 150ms ease, border-color 150ms ease, opacity 150ms ease;
+}
+
+.pageButton {
+    padding: 0 0.9rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.pageNumber {
+    width: 2.6rem;
+    font-size: 0.9rem;
+}
+
+.pageButton:hover:not(:disabled),
+.pageNumber:hover:not(.pageNumberActive) {
+    border-color: var(--color-text-muted);
+    background: var(--color-surface-muted);
+}
+
+.pageNumberActive {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.pageButton:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.emptyState {
+    display: grid;
+    min-height: 18rem;
+    align-content: center;
+    justify-items: center;
+    padding: 2rem;
+    border: 1px dashed var(--color-border);
+    border-radius: 1rem;
+    text-align: center;
+}
+
+.emptyState h2 {
+    margin: 1rem 0 0.35rem;
+    color: var(--color-text);
+    font-size: 1.25rem;
+}
+
+.emptyState p {
+    margin: 0;
+    color: var(--color-text-muted);
+}
+
+.visuallyHidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+@media (max-width: 700px) {
+    .introRow {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .search {
+        flex-basis: auto;
+        width: 100%;
+    }
+}
+
+@media (max-width: 560px) {
+    .page {
+        width: min(100% - 1.25rem, 72rem);
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        min-height: 17rem;
+    }
+
+    .pagination {
+        gap: 0.55rem;
+    }
+
+    .pageButton {
+        padding: 0 0.65rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .cardLink svg,
+    .pageButton,
+    .pageNumber {
+        transition: none;
+    }
+}
