@@ -1,0 +1,473 @@
+.page {
+    min-height: 100%;
+    padding: clamp(3rem, 7vw, 5rem) 1.25rem;
+    background: var(--color-background);
+}
+
+.container {
+    display: grid;
+    width: min(100%, 76rem);
+    gap: clamp(2rem, 5vw, 3rem);
+    margin-inline: auto;
+}
+
+.hero {
+    max-width: 54rem;
+}
+
+.eyebrow,
+.cardEyebrow,
+.dialogEyebrow {
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.title {
+    margin-block-start: 0.9rem;
+    color: var(--color-text);
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 750;
+    letter-spacing: -0.065em;
+    line-height: 1;
+}
+
+.intro {
+    max-width: 46rem;
+    margin-block-start: 1.25rem;
+    color: var(--color-text-muted);
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.75;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(15rem, 0.7fr);
+    align-items: start;
+    gap: 1.25rem;
+}
+
+.demoCard,
+.guideCard {
+    border: 1px solid var(--color-border);
+    border-radius: 1.25rem;
+    background: var(--color-surface);
+    box-shadow: 0 1.5rem 4rem color-mix(in srgb, var(--color-text) 5%, transparent);
+}
+
+.demoCard {
+    overflow: hidden;
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    border-block-end: 1px solid var(--color-border);
+}
+
+.cardEyebrow {
+    margin-block-end: 0.55rem;
+}
+
+.cardTitle {
+    color: var(--color-text);
+    font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+}
+
+.nativeBadge {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.nativeBadge svg {
+    width: 0.9rem;
+    height: 0.9rem;
+    color: var(--color-text);
+}
+
+.modalChoices {
+    display: grid;
+    gap: 0.75rem;
+    padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.choice {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    background: var(--color-background);
+    transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.choice:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-text-muted);
+}
+
+.choiceNumber {
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.choiceIcon,
+.guideIcon,
+.modalIcon {
+    display: grid;
+    width: 2.75rem;
+    aspect-ratio: 1;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 0.85rem;
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+}
+
+.choiceIcon svg,
+.guideIcon svg,
+.modalIcon svg {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+.choiceCopy {
+    min-width: 0;
+}
+
+.choiceCopy h3 {
+    color: var(--color-text);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.choiceCopy p {
+    margin-block-start: 0.25rem;
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+.openButton,
+.primaryButton,
+.secondaryButton,
+.dangerButton {
+    display: inline-flex;
+    min-height: 2.65rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.7rem;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.openButton,
+.secondaryButton {
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+.openButton:hover,
+.secondaryButton:hover {
+    transform: translateY(-1px);
+    border-color: var(--color-text-muted);
+    background: var(--color-surface-muted);
+}
+
+.openButton svg,
+.primaryButton svg,
+.secondaryButton svg,
+.dangerButton svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.primaryButton {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.primaryButton:hover {
+    transform: translateY(-1px);
+    background: var(--color-primary-hover);
+}
+
+.dangerButton {
+    border-color: #b42318;
+    background: #b42318;
+    color: #ffffff;
+}
+
+.dangerButton:hover {
+    transform: translateY(-1px);
+    background: #912018;
+}
+
+.openButton:focus-visible,
+.primaryButton:focus-visible,
+.secondaryButton:focus-visible,
+.dangerButton:focus-visible,
+.iconButton:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.demoFooter {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 3.5rem;
+    padding-inline: clamp(1rem, 3vw, 1.5rem);
+    border-block-start: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+}
+
+.statusDot {
+    width: 0.5rem;
+    height: 0.5rem;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--color-text-muted);
+}
+
+.guideCard {
+    position: sticky;
+    top: 1rem;
+    display: grid;
+    gap: 0.8rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.guideIcon {
+    margin-block-end: 0.25rem;
+}
+
+.guideTitle {
+    color: var(--color-text);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.guideDescription {
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    line-height: 1.65;
+}
+
+.checkList {
+    display: grid;
+    gap: 0.8rem;
+    margin-block-start: 0.35rem;
+    padding: 0;
+    list-style: none;
+}
+
+.checkList li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.checkList svg {
+    width: 1rem;
+    height: 1rem;
+    flex: 0 0 auto;
+    color: var(--color-text);
+}
+
+.dialog {
+    width: min(32rem, calc(100vw - 2rem));
+    max-width: none;
+    max-height: min(90vh, 42rem);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 1.25rem;
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: 0 2rem 6rem rgb(0 0 0 / 35%);
+}
+
+.dialog::backdrop {
+    background: rgb(0 0 0 / 58%);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
+.dialogCard {
+    padding: clamp(1.25rem, 5vw, 2rem);
+}
+
+.dialogTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-block-end: 1.4rem;
+}
+
+.modalIcon {
+    width: 3rem;
+    background: var(--color-background);
+}
+
+.iconButton {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+}
+
+.iconButton:hover {
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+}
+
+.iconButton svg {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.dialogEyebrow {
+    margin-block-end: 0.65rem;
+}
+
+.dialogTitle {
+    color: var(--color-text);
+    font-size: clamp(1.4rem, 4vw, 1.8rem);
+    font-weight: 750;
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+}
+
+.dialogDescription {
+    margin-block-start: 0.75rem;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.dialogActions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.65rem;
+    margin-block-start: 1.5rem;
+}
+
+.emailForm {
+    display: grid;
+    gap: 0.65rem;
+    margin-block-start: 1.25rem;
+}
+
+.emailForm label {
+    color: var(--color-text);
+    font-size: 0.8rem;
+    font-weight: 650;
+}
+
+.emailForm input {
+    width: 100%;
+    min-height: 2.9rem;
+    padding-inline: 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.7rem;
+    outline: 0;
+    background: var(--color-background);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.9rem;
+}
+
+.emailForm input:focus-visible {
+    border-color: var(--color-focus);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus) 20%, transparent);
+}
+
+.emailForm .dialogActions {
+    margin-block-start: 0.55rem;
+}
+
+@media (max-width: 62rem) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .guideCard {
+        position: static;
+    }
+}
+
+@media (max-width: 42rem) {
+    .page {
+        padding-inline: 1rem;
+    }
+
+    .cardHeader {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .choice {
+        grid-template-columns: auto auto minmax(0, 1fr);
+        gap: 0.75rem;
+    }
+
+    .openButton {
+        grid-column: 2 / -1;
+        justify-self: start;
+    }
+
+    .dialogActions {
+        flex-direction: column-reverse;
+    }
+
+    .dialogActions button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .choice,
+    .openButton,
+    .primaryButton,
+    .secondaryButton,
+    .dangerButton {
+        transition: none;
+    }
+}

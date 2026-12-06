@@ -4,6 +4,7 @@ import {
     FiColumns,
     FiKey,
     FiList,
+    FiMessageSquare,
     FiSearch,
     FiStar,
 } from "react-icons/fi";
@@ -42,6 +43,14 @@ const projects = [
         path: "/projects/custom-tabs",
         icon: FiColumns,
         tags: ["Navigation", "Accessible UI"],
+    },
+    {
+        title: "Modals",
+        description:
+            "Explore focused dialogs for information, confirmation, and short forms with accessible close behavior.",
+        path: "/projects/modals",
+        icon: FiMessageSquare,
+        tags: ["Dialogs", "Interaction", "Accessible UI"],
     },
 ];
 

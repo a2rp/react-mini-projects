@@ -9,6 +9,7 @@ import {
     FiLayers,
     FiList,
     FiMenu,
+    FiMessageSquare,
     FiSearch,
     FiStar,
     FiUser,
@@ -38,6 +39,7 @@ const projectMenuItems = [
     { label: "Accordions", path: "/projects/accordions", icon: FiList },
     { label: "Star Ratings", path: "/projects/star-ratings", icon: FiStar },
     { label: "Custom Tabs", path: "/projects/custom-tabs", icon: FiColumns },
+    { label: "Modals", path: "/projects/modals", icon: FiMessageSquare },
 ];
 const profileLinks = [
     { label: "Portfolio", href: "https://www.ashishranjan.net/", icon: FaGlobe },
