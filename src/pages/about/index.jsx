@@ -28,7 +28,7 @@ const About = () => (
                 <figure className={styles.profileCard}>
                     <img
                         className={styles.profileImage}
-                        src="/profile.png"
+                        src={import.meta.env.BASE_URL + "profile.png"}
                         alt="Ashish Ranjan"
                         width="480"
                         height="600"

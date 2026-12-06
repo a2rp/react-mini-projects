@@ -164,7 +164,12 @@ const Header = () => {
                     end
                     aria-label="React Mini Projects home"
                 >
-                    <img src="/logo.png" alt="" width="65" height="46" />
+                    <img
+                        src={import.meta.env.BASE_URL + "logo.png"}
+                        alt=""
+                        width="65"
+                        height="46"
+                    />
                 </NavLink>
 
                 <button
