@@ -234,7 +234,12 @@ const Header = () => {
                                                 >
                                                     <span className={styles.navLinkLabel}>
                                                         <Icon aria-hidden="true" />
-                                                        <span>{label}</span>
+                                                        <span className={styles.navLinkCopy}>
+                                                            <span>{label}</span>
+                                                            <span className={styles.navLinkUrl}>
+                                                                {new URL(path, window.location.origin).href}
+                                                            </span>
+                                                        </span>
                                                     </span>
                                                     <FiArrowRight aria-hidden="true" />
                                                 </NavLink>
