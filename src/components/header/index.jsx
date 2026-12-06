@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
     FiArrowRight,
     FiArrowUpRight,
+    FiChevronDown,
     FiColumns,
     FiGrid,
     FiHome,
@@ -31,7 +32,8 @@ import styles from "./styles.module.css";
 const menuItems = [
     { label: "Home", path: "/home", icon: FiHome },
     { label: "About", path: "/about", icon: FiUser },
-    { label: "Projects", path: "/projects", icon: FiGrid },
+];
+const projectMenuItems = [
     { label: "Password Generator", path: "/projects/password-generator-strength-validator", icon: FiLayers },
     { label: "Accordions", path: "/projects/accordions", icon: FiList },
     { label: "Star Ratings", path: "/projects/star-ratings", icon: FiStar },
@@ -88,6 +90,7 @@ const getInitialTheme = () => {
 const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
+    const [areProjectsExpanded, setAreProjectsExpanded] = useState(true);
     const [theme, setTheme] = useState(getInitialTheme);
 
     useLayoutEffect(() => {
@@ -102,6 +105,10 @@ const Header = () => {
     const matchesSearch = ({ label, href = "", path = "" }) =>
         `${label} ${href} ${path}`.toLowerCase().includes(normalizedSearchQuery);
     const filteredMenuItems = menuItems.filter(matchesSearch);
+    const filteredProjectItems = projectMenuItems.filter(matchesSearch);
+    const showProjectsGroup =
+        matchesSearch({ label: "Projects", path: "/projects" }) || filteredProjectItems.length > 0;
+    const projectsExpanded = areProjectsExpanded;
     const filteredProfileLinks = profileLinks.filter(matchesSearch);
     const filteredSupportLinks = supportLinks.filter(matchesSearch);
 
@@ -254,13 +261,17 @@ const Header = () => {
                                 placeholder="Search menu..."
                                 autoComplete="off"
                                 value={searchQuery}
-                                onChange={(event) => setSearchQuery(event.target.value)}
+                                onChange={(event) => {
+                                    const nextQuery = event.target.value;
+                                    setSearchQuery(nextQuery);
+                                    if (nextQuery.trim()) setAreProjectsExpanded(true);
+                                }}
                             />
                         </label>
                     </div>
 
                     <div className={styles.menuScrollArea}>
-                        {filteredMenuItems.length > 0 && (
+                        {(filteredMenuItems.length > 0 || showProjectsGroup) && (
                             <section className={styles.menuSection} aria-labelledby="pages-heading">
                                 <h3 className={styles.sectionLabel} id="pages-heading">PAGES</h3>
                                 <nav aria-label="Main navigation">
@@ -284,6 +295,65 @@ const Header = () => {
                                                 </NavLink>
                                             </li>
                                         ))}
+                                        {showProjectsGroup && (
+                                            <li className={styles.projectMenuItem}>
+                                                <div className={styles.projectMenuHeader}>
+                                                    <NavLink
+                                                        className={styles.navLink}
+                                                        to="/projects"
+                                                        end
+                                                        onClick={closeMenu}
+                                                    >
+                                                        <span className={styles.navLinkLabel}>
+                                                            <FiGrid aria-hidden="true" />
+                                                            <span className={styles.navLinkCopy}>
+                                                                <span>Projects</span>
+                                                                <span className={styles.navLinkUrl}>/projects</span>
+                                                            </span>
+                                                        </span>
+                                                        <FiArrowRight aria-hidden="true" />
+                                                    </NavLink>
+                                                    <button
+                                                        className={styles.projectToggle}
+                                                        type="button"
+                                                        aria-label={
+                                                            projectsExpanded ? "Collapse projects" : "Expand projects"
+                                                        }
+                                                        aria-expanded={projectsExpanded}
+                                                        aria-controls="project-subnav"
+                                                        onClick={() => setAreProjectsExpanded((expanded) => !expanded)}
+                                                    >
+                                                        <FiChevronDown
+                                                            className={projectsExpanded ? styles.projectToggleExpanded : ""}
+                                                            aria-hidden="true"
+                                                        />
+                                                    </button>
+                                                </div>
+                                                {projectsExpanded && (
+                                                    <ul className={styles.projectSubnav} id="project-subnav" role="list">
+                                                        {filteredProjectItems.map(({ label, path, icon: Icon }) => (
+                                                            <li key={path}>
+                                                                <NavLink
+                                                                    className={styles.navLink + " " + styles.projectChildLink}
+                                                                    to={path}
+                                                                    end
+                                                                    onClick={closeMenu}
+                                                                >
+                                                                    <span className={styles.navLinkLabel}>
+                                                                        <Icon aria-hidden="true" />
+                                                                        <span className={styles.navLinkCopy}>
+                                                                            <span>{label}</span>
+                                                                            <span className={styles.navLinkUrl}>{path}</span>
+                                                                        </span>
+                                                                    </span>
+                                                                    <FiArrowRight aria-hidden="true" />
+                                                                </NavLink>
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                )}
+                                            </li>
+                                        )}
                                     </ul>
                                 </nav>
                             </section>
