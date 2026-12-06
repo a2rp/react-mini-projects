@@ -247,6 +247,7 @@ const Header = () => {
                                                         <Icon aria-hidden="true" />
                                                         <span className={styles.navLinkCopy}>
                                                             <span>{label}</span>
+                                                            <span className={styles.navLinkUrl}>{path}</span>
                                                         </span>
                                                     </span>
                                                     <FiArrowRight aria-hidden="true" />
