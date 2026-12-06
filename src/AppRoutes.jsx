@@ -9,6 +9,7 @@ const Home = React.lazy(() => import("./pages/home"));
 const About = React.lazy(() => import("./pages/about"));
 const PasswordGenerator = React.lazy(() => import("./pages/projects/passwordGenerator"));
 const Accordions = React.lazy(() => import("./pages/projects/accordions"));
+const StarRatings = React.lazy(() => import("./pages/projects/starRatings"));
 const PrivacyPolicy = React.lazy(() => import("./pages/legal/privacyPolicy"));
 const TermsOfUse = React.lazy(() => import("./pages/legal/termsOfUse"));
 const Disclaimer = React.lazy(() => import("./pages/legal/disclaimer"));
@@ -27,6 +28,7 @@ const AppRoutes = () => {
                     <Route path="/about" element={<About />} />
                     <Route path="/projects/password-generator-strength-validator" element={<PasswordGenerator />} />
                     <Route path="/projects/accordions" element={<Accordions />} />
+                    <Route path="/projects/star-ratings" element={<StarRatings />} />
                     <Route path="/legal/privacy-policy" element={<PrivacyPolicy />} />
                     <Route path="/legal/terms-of-use" element={<TermsOfUse />} />
                     <Route path="/legal/disclaimer" element={<Disclaimer />} />

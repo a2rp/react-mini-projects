@@ -1,0 +1,409 @@
+.page {
+    min-height: 100%;
+    padding: clamp(3rem, 7vw, 5rem) 1.25rem;
+    background: var(--color-background);
+}
+
+.container {
+    display: grid;
+    width: min(100%, 72rem);
+    gap: clamp(2rem, 5vw, 3rem);
+    margin-inline: auto;
+}
+
+.hero {
+    max-width: 54rem;
+}
+
+.eyebrow,
+.cardEyebrow {
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.title {
+    margin-block-start: 0.9rem;
+    color: var(--color-text);
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 750;
+    letter-spacing: -0.065em;
+    line-height: 1;
+}
+
+.intro {
+    max-width: 44rem;
+    margin-block-start: 1.25rem;
+    color: var(--color-text-muted);
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.75;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(17rem, 0.55fr);
+    align-items: start;
+    gap: 1rem;
+}
+
+.ratingCard,
+.summaryCard {
+    border: 1px solid var(--color-border);
+    border-radius: 1.25rem;
+    background: var(--color-surface);
+}
+
+.ratingCard {
+    overflow: hidden;
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-block-end: 1px solid var(--color-border);
+}
+
+.cardEyebrow {
+    font-size: 0.65rem;
+}
+
+.cardTitle {
+    margin-block-start: 0.3rem;
+    color: var(--color-text);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.resetButton {
+    display: inline-flex;
+    min-height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding-inline: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.65rem;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-size: 0.8rem;
+    font-weight: 650;
+}
+
+.resetButton:hover:not(:disabled) {
+    background: var(--color-surface-muted);
+}
+
+.resetButton:disabled {
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.resetButton svg {
+    width: 0.95rem;
+    height: 0.95rem;
+}
+
+.resetButton:focus-visible,
+.starButton:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.categoryList {
+    padding-inline: clamp(1rem, 3vw, 2rem);
+}
+
+.categoryCard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1.35rem;
+}
+
+.categoryCard + .categoryCard {
+    border-block-start: 1px solid var(--color-border);
+}
+
+.categoryCopy h3 {
+    color: var(--color-text);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.categoryCopy p {
+    margin-block-start: 0.35rem;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    line-height: 1.55;
+}
+
+.ratingControl {
+    display: grid;
+    justify-items: end;
+    gap: 0.3rem;
+}
+
+.stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.1rem;
+}
+
+.starButton {
+    display: grid;
+    width: 2.25rem;
+    height: 2.5rem;
+    place-items: center;
+    border: 0;
+    border-radius: 0.4rem;
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: color 140ms ease, transform 140ms ease;
+}
+
+.starButton:hover {
+    transform: scale(1.12);
+}
+
+.starButton[data-active="true"] {
+    color: #e8a900;
+}
+
+.starButton svg {
+    width: 1.45rem;
+    height: 1.45rem;
+    fill: transparent;
+    stroke-width: 1.8;
+}
+
+.starButton[data-active="true"] svg {
+    fill: currentColor;
+}
+
+.ratingLabel {
+    min-height: 1rem;
+    color: var(--color-text-muted);
+    font-size: 0.68rem;
+    text-align: end;
+}
+
+.keyboardHint {
+    margin: 0 clamp(1rem, 3vw, 2rem) 1.5rem;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: var(--color-background);
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+    line-height: 1.6;
+}
+
+.summaryCard {
+    position: sticky;
+    top: 1rem;
+    display: grid;
+    gap: 0.75rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.summaryTop {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.summaryIcon {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 0.8rem;
+    background: var(--color-surface-muted);
+    color: #e8a900;
+}
+
+.summaryIcon svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: currentColor;
+}
+
+.summaryTitle {
+    margin-block-start: 0.75rem;
+    color: var(--color-text);
+    font-size: 0.95rem;
+    font-weight: 650;
+}
+
+.averageLine {
+    color: var(--color-text);
+    line-height: 1;
+}
+
+.averageLine strong {
+    font-size: clamp(2.7rem, 5vw, 3.75rem);
+    font-weight: 750;
+    letter-spacing: -0.07em;
+}
+
+.averageLine span {
+    color: var(--color-text-muted);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.summaryCaption,
+.progressLabel {
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+.progressTrack {
+    overflow: hidden;
+    height: 0.45rem;
+    margin-block-start: 0.5rem;
+    border-radius: 999px;
+    background: var(--color-surface-muted);
+}
+
+.progressTrack span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-primary);
+    transition: width 180ms ease;
+}
+
+.progressLabel {
+    font-size: 0.72rem;
+}
+
+.scale {
+    display: grid;
+    gap: 0.6rem;
+    margin-block-start: 0.6rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--color-border);
+}
+
+.scaleTitle {
+    color: var(--color-text);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.scale ul {
+    display: grid;
+    gap: 0.45rem;
+    padding: 0;
+    list-style: none;
+}
+
+.scale li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+}
+
+.scale li span:first-child {
+    display: grid;
+    width: 1.25rem;
+    height: 1.25rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+    font-size: 0.65rem;
+    font-weight: 700;
+}
+
+.privacyNote {
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+@media (max-width: 54rem) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .summaryCard {
+        position: static;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+    }
+
+    .summaryTop,
+    .summaryTitle,
+    .averageLine,
+    .summaryCaption,
+    .progressTrack,
+    .progressLabel,
+    .scale {
+        grid-column: 1 / -1;
+    }
+
+    .summaryTop {
+        grid-column: 1 / -1;
+    }
+
+    .summaryTitle {
+        margin-block-start: 0;
+    }
+
+    .scale {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 36rem) {
+    .page {
+        padding-inline: 1rem;
+    }
+
+    .categoryCard {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .ratingControl {
+        justify-items: start;
+    }
+
+    .ratingLabel {
+        text-align: start;
+    }
+
+    .summaryCard {
+        grid-template-columns: 1fr;
+    }
+
+    .summaryTop,
+    .summaryTitle,
+    .averageLine,
+    .summaryCaption,
+    .progressTrack,
+    .progressLabel,
+    .scale {
+        grid-column: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .starButton,
+    .progressTrack span {
+        transition: none;
+    }
+}

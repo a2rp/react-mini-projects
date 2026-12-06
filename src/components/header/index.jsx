@@ -7,6 +7,7 @@ import {
     FiList,
     FiMenu,
     FiSearch,
+    FiStar,
     FiUser,
     FiX,
 } from "react-icons/fi";
@@ -30,6 +31,7 @@ const menuItems = [
     { label: "About", path: "/about", icon: FiUser },
     { label: "Password Generator", path: "/projects/password-generator-strength-validator", icon: FiLayers },
     { label: "Accordions", path: "/projects/accordions", icon: FiList },
+    { label: "Star Ratings", path: "/projects/star-ratings", icon: FiStar },
 ];
 const profileLinks = [
     { label: "Portfolio", href: "https://www.ashishranjan.net/", icon: FaGlobe },
