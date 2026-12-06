@@ -2,6 +2,8 @@ import React, { Suspense } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Loader from "./components/loader";
 import ScrollToTop from "./components/scrollToTop";
+import Breadcrumb from "./components/breadcrumb";
+import styles from "./AppRoutes.module.css";
 
 const Home = React.lazy(() => import("./pages/home"));
 const About = React.lazy(() => import("./pages/about"));
@@ -13,8 +15,9 @@ const NotFound = React.lazy(() => import("./pages/notFound"));
 const AppRoutes = () => {
     const { pathname } = useLocation();
     return (
-        <>
+        <div className={styles.routeContent}>
             <ScrollToTop />
+            <Breadcrumb />
             <Suspense key={pathname} fallback={<Loader />}>
                 <Routes>
                     <Route path="/" element={<Navigate to="/home" replace />} />
@@ -26,7 +29,7 @@ const AppRoutes = () => {
                     <Route path="*" element={<NotFound />} />
                 </Routes>
             </Suspense>
-        </>
+        </div>
     );
 };
 
