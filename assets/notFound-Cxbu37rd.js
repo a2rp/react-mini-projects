@@ -1,0 +1,1 @@
+import{i as e}from"./index-DHcBpojn.js";var t=e(),n=()=>(0,t.jsx)(`div`,{children:`NotFound`});export{n as default};
