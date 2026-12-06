@@ -3,6 +3,7 @@ import {
     FiArrowRight,
     FiColumns,
     FiKey,
+    FiLayers,
     FiList,
     FiMessageSquare,
     FiSearch,
@@ -15,6 +16,7 @@ import styles from "./styles.module.css";
 const projectIcons = {
     FiColumns,
     FiKey,
+    FiLayers,
     FiList,
     FiMessageSquare,
     FiStar,
