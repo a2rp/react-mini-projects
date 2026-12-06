@@ -25,3 +25,14 @@
     --color-on-primary: #111111;
     --color-focus: #a3a3a3;
 }
+
+.os-theme-react-mini {
+    --os-size: 0.65rem;
+    --os-padding-perpendicular: 0.15rem;
+    --os-padding-axis: 0.15rem;
+    --os-track-bg: transparent;
+    --os-handle-border-radius: 999px;
+    --os-handle-bg: color-mix(in srgb, var(--color-text-muted) 58%, transparent);
+    --os-handle-bg-hover: var(--color-text-muted);
+    --os-handle-bg-active: var(--color-text);
+}
