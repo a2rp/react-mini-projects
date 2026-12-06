@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { FiArrowRight, FiArrowUpRight, FiHome, FiMenu, FiSearch, FiX } from "react-icons/fi";
+import { FiArrowRight, FiArrowUpRight, FiHome, FiMenu, FiSearch, FiUser, FiX } from "react-icons/fi";
 import {
     FaCodeBranch,
     FaCodepen,
@@ -15,7 +15,10 @@ import { SiBuymeacoffee, SiPatreon } from "react-icons/si";
 import { NavLink } from "react-router-dom";
 import styles from "./styles.module.css";
 
-const menuItems = [{ label: "Home", path: "/", icon: FiHome }];
+const menuItems = [
+    { label: "Home", path: "/", icon: FiHome },
+    { label: "About", path: "/about", icon: FiUser },
+];
 const profileLinks = [
     { label: "Portfolio", href: "https://www.ashishranjan.net/", icon: FaGlobe },
     { label: "GitHub", href: "https://github.com/a2rp", icon: FaGithub },

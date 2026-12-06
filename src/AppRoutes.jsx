@@ -2,6 +2,7 @@ import React, { Suspense } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 
 const Home = React.lazy(() => import("./pages/home"));
+const About = React.lazy(() => import("./pages/about"));
 const NotFound = React.lazy(() => import("./pages/notFound"));
 
 const AppRoutes = () => {
@@ -10,6 +11,7 @@ const AppRoutes = () => {
         <Suspense key={pathname} fallback={<div>Loading...</div>}>
             <Routes>
                 <Route path="/" element={<Home />} />
+                <Route path="/about" element={<About />} />
                 <Route path="*" element={<NotFound />} />
             </Routes>
         </Suspense>
