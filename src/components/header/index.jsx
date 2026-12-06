@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { FiArrowRight, FiMenu, FiSearch, FiX } from "react-icons/fi";
 import { NavLink } from "react-router-dom";
 import styles from "./styles.module.css";
 
@@ -103,9 +104,7 @@ const Header = () => {
                 >
                     <span>Menu</span>
                     <span className={styles.menuIcon} aria-hidden="true">
-                        <span />
-                        <span />
-                        <span />
+                        <FiMenu />
                     </span>
                 </button>
             </header>
@@ -140,18 +139,13 @@ const Header = () => {
                                 aria-label="Close menu"
                                 onClick={closeMenu}
                             >
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="m6 6 12 12M18 6 6 18" />
-                                </svg>
+                                <FiX aria-hidden="true" />
                             </button>
                         </div>
 
                         <h2 className={styles.drawerTitle}>Explore</h2>
                         <label className={styles.searchField} htmlFor="menu-search">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <circle cx="10.8" cy="10.8" r="6.8" />
-                                <path d="m16 16 4.2 4.2" />
-                            </svg>
+                            <FiSearch aria-hidden="true" />
                             <input
                                 ref={searchInputRef}
                                 id="menu-search"
@@ -178,9 +172,7 @@ const Header = () => {
                                                 onClick={closeMenu}
                                             >
                                                 <span>{label}</span>
-                                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                                    <path d="M5 12h14m-6-6 6 6-6 6" />
-                                                </svg>
+                                                <FiArrowRight aria-hidden="true" />
                                             </NavLink>
                                         </li>
                                     ))}
