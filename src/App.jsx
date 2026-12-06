@@ -1,7 +1,9 @@
 import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
 import AppRoutes from "./AppRoutes.jsx";
+import Breadcrumb from "./components/breadcrumb";
 import Footer from "./components/footer/index.jsx";
 import Header from "./components/header/index.jsx";
+import ScrollToTop from "./components/scrollToTop";
 import styles from "./App.module.css";
 
 const scrollbarOptions = {
@@ -22,7 +24,11 @@ const App = () => (
             options={scrollbarOptions}
             defer
         >
-            <AppRoutes />
+            <div className={styles.routeContent}>
+                <ScrollToTop />
+                <Breadcrumb />
+                <AppRoutes />
+            </div>
         </OverlayScrollbarsComponent>
         <Footer />
     </div>

@@ -17,3 +17,8 @@
     overscroll-behavior-y: contain;
     padding-block-start: var(--header-height);
 }
+
+.routeContent {
+    position: relative;
+    min-height: 100%;
+}
