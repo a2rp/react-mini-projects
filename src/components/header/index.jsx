@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import styles from "./styles.module.css";
 
 const menuItems = [{ label: "Home", path: "/" }];
@@ -83,13 +83,14 @@ const Header = () => {
     return (
         <>
             <header className={styles.siteHeader}>
-                <Link
+                <NavLink
                     className={styles.brand}
                     to="/"
+                    end
                     aria-label="React Mini Projects home"
                 >
                     <img src="/logo.png" alt="" width="65" height="46" />
-                </Link>
+                </NavLink>
 
                 <button
                     ref={menuButtonRef}
@@ -170,16 +171,17 @@ const Header = () => {
                                 <ul className={styles.navList} role="list">
                                     {filteredMenuItems.map(({ label, path }) => (
                                         <li key={path}>
-                                            <Link
+                                            <NavLink
                                                 className={styles.navLink}
                                                 to={path}
+                                                end
                                                 onClick={closeMenu}
                                             >
                                                 <span>{label}</span>
                                                 <svg viewBox="0 0 24 24" aria-hidden="true">
                                                     <path d="M5 12h14m-6-6 6 6-6 6" />
                                                 </svg>
-                                            </Link>
+                                            </NavLink>
                                         </li>
                                     ))}
                                 </ul>
