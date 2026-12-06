@@ -130,7 +130,7 @@
 
 @media (min-width: 64rem) {
     .drawer {
-        width: clamp(320px, 28vw, 360px);
+        width: min(400px, 88vw);
     }
 }
 
