@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { FiArrowRight, FiMenu, FiSearch, FiX } from "react-icons/fi";
+import { FiArrowRight, FiHome, FiMenu, FiSearch, FiX } from "react-icons/fi";
 import { NavLink } from "react-router-dom";
 import styles from "./styles.module.css";
 
-const menuItems = [{ label: "Home", path: "/" }];
+const menuItems = [{ label: "Home", path: "/", icon: FiHome }];
 
 const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -163,7 +163,7 @@ const Header = () => {
                         {filteredMenuItems.length > 0 ? (
                             <nav aria-label="Main navigation">
                                 <ul className={styles.navList} role="list">
-                                    {filteredMenuItems.map(({ label, path }) => (
+                                    {filteredMenuItems.map(({ label, path, icon: Icon }) => (
                                         <li key={path}>
                                             <NavLink
                                                 className={styles.navLink}
@@ -171,7 +171,10 @@ const Header = () => {
                                                 end
                                                 onClick={closeMenu}
                                             >
-                                                <span>{label}</span>
+                                                <span className={styles.navLinkLabel}>
+                                                    <Icon aria-hidden="true" />
+                                                    <span>{label}</span>
+                                                </span>
                                                 <FiArrowRight aria-hidden="true" />
                                             </NavLink>
                                         </li>
