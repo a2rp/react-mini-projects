@@ -179,9 +179,13 @@ const Header = () => {
                     <img
                         src={import.meta.env.BASE_URL + "logo.png"}
                         alt=""
-                        width="65"
-                        height="46"
+                        width="56"
+                        height="40"
                     />
+                    <span className={styles.brandCopy}>
+                        <span className={styles.brandText}>React Mini Projects</span>
+                        <span className={styles.brandSubtext}>Small builds, practical ideas</span>
+                    </span>
                 </NavLink>
 
                 <button
