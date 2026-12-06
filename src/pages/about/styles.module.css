@@ -95,8 +95,8 @@
 
 .profileImage {
     width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
+    aspect-ratio: 619 / 367;
+    object-fit: contain;
     object-position: center;
 }
 

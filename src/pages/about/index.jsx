@@ -30,8 +30,8 @@ const About = () => (
                         className={styles.profileImage}
                         src={import.meta.env.BASE_URL + "profile.png"}
                         alt="Ashish Ranjan"
-                        width="480"
-                        height="600"
+                        width="619"
+                        height="367"
                     />
                     <figcaption className={styles.profileCaption}>
                         <span className={styles.profileName}>Ashish Ranjan</span>

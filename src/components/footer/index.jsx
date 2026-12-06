@@ -9,14 +9,17 @@ const legalLinks = [
 
 const Footer = () => (
     <footer className={styles.footer}>
-        <a
-            className={styles.copyright}
-            href="https://www.ashishranjan.net/"
-            target="_blank"
-            rel="noreferrer"
-        >
-            &copy; {new Date().getFullYear()} Ashish Ranjan
-        </a>
+        <span className={styles.copyright}>
+            &copy; {new Date().getFullYear()}{" "}
+            <a
+                className={styles.copyrightLink}
+                href="https://www.ashishranjan.net/"
+                target="_blank"
+                rel="noreferrer"
+            >
+                Ashish Ranjan
+            </a>. All rights reserved.
+        </span>
         <nav className={styles.legalLinks} aria-label="Legal pages">
             {legalLinks.map(({ label, path }) => (
                 <NavLink className={styles.link} key={path} to={path}>
