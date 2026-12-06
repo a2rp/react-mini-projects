@@ -26,7 +26,7 @@ import {
     FaYoutube,
 } from "react-icons/fa";
 import { SiBuymeacoffee, SiPatreon } from "react-icons/si";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import styles from "./styles.module.css";
 
 const menuItems = [
@@ -88,9 +88,10 @@ const getInitialTheme = () => {
 };
 
 const Header = () => {
+    const { pathname } = useLocation();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
-    const [areProjectsExpanded, setAreProjectsExpanded] = useState(true);
+    const [areProjectsExpanded, setAreProjectsExpanded] = useState(() => pathname.startsWith("/projects/"));
     const [theme, setTheme] = useState(getInitialTheme);
 
     useLayoutEffect(() => {
@@ -109,8 +110,13 @@ const Header = () => {
     const showProjectsGroup =
         matchesSearch({ label: "Projects", path: "/projects" }) || filteredProjectItems.length > 0;
     const projectsExpanded = areProjectsExpanded;
+
     const filteredProfileLinks = profileLinks.filter(matchesSearch);
     const filteredSupportLinks = supportLinks.filter(matchesSearch);
+
+    useEffect(() => {
+        setAreProjectsExpanded(pathname.startsWith("/projects/"));
+    }, [pathname]);
 
     useEffect(() => {
         if (!isMenuOpen) return undefined;
