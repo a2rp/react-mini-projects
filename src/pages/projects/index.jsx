@@ -7,6 +7,7 @@ import {
     FiList,
     FiMessageSquare,
     FiSearch,
+    FiSun,
     FiStar,
 } from "react-icons/fi";
 import { NavLink } from "react-router-dom";
@@ -20,6 +21,7 @@ const projectIcons = {
     FiList,
     FiMessageSquare,
     FiStar,
+    FiSun,
 };
 
 const projects = routeConfig

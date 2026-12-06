@@ -104,6 +104,21 @@
         "breadcrumbParentPath":  "/projects"
     },
     {
+        "path":  "/projects/theme-switcher",
+        "label":  "Theme Switcher",
+        "component":  "ThemeSwitcher",
+        "icon":  "FiSun",
+        "navigation":  "project",
+        "kind":  "project",
+        "description":  "Explore light and dark modes, switch accent colors, and see your choices update in a live workspace preview.",
+        "tags":  [
+                     "Themes",
+                     "Color",
+                     "Local storage"
+                 ],
+        "breadcrumbParentPath":  "/projects"
+    },
+    {
         "path":  "/legal/privacy-policy",
         "label":  "Privacy Policy",
         "component":  "PrivacyPolicy",

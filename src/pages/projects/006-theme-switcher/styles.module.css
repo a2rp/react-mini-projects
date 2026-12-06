@@ -1,0 +1,451 @@
+.page {
+    min-height: 100%;
+    padding: clamp(3rem, 7vw, 5rem) 1.25rem;
+    background: var(--color-background);
+}
+
+.container {
+    display: grid;
+    width: min(100%, 72rem);
+    gap: clamp(2rem, 5vw, 3rem);
+    margin-inline: auto;
+}
+
+.hero {
+    max-width: 54rem;
+}
+
+.eyebrow,
+.cardEyebrow {
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.title {
+    margin-block-start: 0.9rem;
+    color: var(--color-text);
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 750;
+    letter-spacing: -0.065em;
+    line-height: 1;
+}
+
+.intro {
+    max-width: 44rem;
+    margin-block-start: 1.25rem;
+    color: var(--color-text-muted);
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.75;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(16rem, 0.72fr) minmax(0, 1.28fr);
+    align-items: start;
+    gap: 1.25rem;
+}
+
+.controlsCard,
+.previewSection {
+    min-width: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 1.2rem;
+    background: var(--color-surface);
+}
+
+.controlsCard {
+    display: grid;
+    gap: 1.6rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.sectionHeading {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.cardIcon {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 0.875rem;
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+    font-size: 1.2rem;
+}
+
+.cardTitle,
+.previewTitle {
+    margin-block-start: 0.3rem;
+    color: var(--color-text);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.cardEyebrow {
+    font-size: 0.65rem;
+}
+
+.controlGroup {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.controlLabel {
+    margin-block-end: 0.1rem;
+    color: var(--color-text);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.modeOptions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+}
+
+.modeButton {
+    display: inline-flex;
+    min-height: 2.8rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: var(--color-background);
+    color: var(--color-text-muted);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.modeButton svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.modeButtonActive {
+    border-color: var(--color-primary);
+    background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+    color: var(--color-primary);
+}
+
+.accentOptions {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.35rem;
+}
+
+.accentButton {
+    display: grid;
+    justify-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.1rem;
+    border: 1px solid transparent;
+    border-radius: 0.7rem;
+    background: transparent;
+    color: var(--color-text-muted);
+    font: inherit;
+    font-size: 0.68rem;
+    cursor: pointer;
+}
+
+.accentButton[aria-pressed="true"] {
+    border-color: var(--color-border);
+    background: var(--color-background);
+    color: var(--color-text);
+}
+
+.accentSwatch {
+    display: grid;
+    width: 1.75rem;
+    height: 1.75rem;
+    place-items: center;
+    border: 2px solid var(--color-surface);
+    border-radius: 50%;
+    background: var(--swatch-color);
+    box-shadow: 0 0 0 1px var(--color-border);
+    color: #fff;
+}
+
+.accentSwatch svg {
+    width: 0.85rem;
+    height: 0.85rem;
+    stroke-width: 3;
+}
+
+.savedNote {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+}
+
+.savedNote svg {
+    width: 1rem;
+    height: 1rem;
+    color: var(--color-primary);
+}
+
+.resetButton {
+    display: inline-flex;
+    min-height: 2.7rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: var(--color-background);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.resetButton:hover {
+    background: var(--color-surface-muted);
+}
+
+.resetButton svg {
+    width: 0.95rem;
+    height: 0.95rem;
+}
+
+.previewSection {
+    overflow: hidden;
+}
+
+.previewHeading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem 1.4rem;
+    border-block-end: 1px solid var(--color-border);
+}
+
+.modeBadge {
+    padding: 0.4rem 0.65rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+}
+
+.preview {
+    min-height: 30rem;
+    padding: clamp(1rem, 3vw, 1.6rem);
+    background: var(--preview-background);
+    color: var(--preview-text);
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+.previewNav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block-end: 1rem;
+    border-block-end: 1px solid var(--preview-border);
+}
+
+.previewBrand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.previewLogo {
+    display: grid;
+    width: 1.8rem;
+    height: 1.8rem;
+    place-items: center;
+    border-radius: 0.55rem;
+    background: var(--preview-accent);
+    color: #fff;
+}
+
+.previewLogo svg,
+.notificationButton svg {
+    width: 0.95rem;
+    height: 0.95rem;
+}
+
+.notificationButton {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border: 1px solid var(--preview-border);
+    border-radius: 0.65rem;
+    background: var(--preview-surface);
+    color: var(--preview-muted);
+}
+
+.previewContent {
+    width: min(100%, 28rem);
+    margin: 2rem auto 0;
+}
+
+.previewOverline {
+    color: var(--preview-muted);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.previewGreeting {
+    margin-block-start: 0.55rem;
+    font-size: clamp(1.3rem, 3vw, 1.7rem);
+    letter-spacing: -0.04em;
+}
+
+.previewCaption {
+    margin-block-start: 0.45rem;
+    color: var(--preview-muted);
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.profileCard,
+.statCard {
+    border: 1px solid var(--preview-border);
+    border-radius: 0.9rem;
+    background: var(--preview-surface);
+}
+
+.profileCard {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-block-start: 1.5rem;
+    padding: 0.9rem;
+}
+
+.profileAvatar {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--preview-accent-soft);
+    color: var(--preview-accent);
+}
+
+.profileAvatar svg {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.profileCopy {
+    display: grid;
+    gap: 0.2rem;
+}
+
+.profileName {
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.profileRole {
+    color: var(--preview-muted);
+    font-size: 0.68rem;
+}
+
+.onlineDot {
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-inline-start: auto;
+    border-radius: 50%;
+    background: #32b67a;
+    box-shadow: 0 0 0 3px color-mix(in srgb, #32b67a 18%, transparent);
+}
+
+.previewStats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin-block-start: 0.7rem;
+}
+
+.statCard {
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.85rem;
+}
+
+.statLabel,
+.statChange {
+    color: var(--preview-muted);
+    font-size: 0.66rem;
+}
+
+.statCard strong {
+    font-size: 1.3rem;
+    line-height: 1.1;
+}
+
+.previewAction {
+    min-height: 2.5rem;
+    margin-block-start: 0.9rem;
+    padding-inline: 1rem;
+    border: 0;
+    border-radius: 0.7rem;
+    background: var(--preview-accent);
+    color: #fff;
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.modeButton:focus-visible,
+.accentButton:focus-visible,
+.resetButton:focus-visible,
+.notificationButton:focus-visible,
+.previewAction:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .page {
+        padding-inline: 0.85rem;
+    }
+
+    .controlsCard {
+        gap: 1.25rem;
+    }
+
+    .preview {
+        min-height: 28rem;
+        padding: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modeButton,
+    .preview {
+        transition: none;
+    }
+}

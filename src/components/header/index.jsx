@@ -12,6 +12,7 @@ import {
     FiMessageSquare,
     FiSearch,
     FiStar,
+    FiSun,
     FiUser,
     FiX,
 } from "react-icons/fi";
@@ -40,6 +41,7 @@ const navigationIcons = {
     FiStar,
     FiColumns,
     FiMessageSquare,
+    FiSun,
 };
 
 const menuItems = routeConfig
