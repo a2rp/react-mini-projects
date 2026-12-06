@@ -1,14 +1,27 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FiArrowRight, FiHome, FiMenu, FiSearch, FiX } from "react-icons/fi";
 import { NavLink } from "react-router-dom";
 import styles from "./styles.module.css";
 
 const menuItems = [{ label: "Home", path: "/", icon: FiHome }];
+const THEME_STORAGE_KEY = "react-mini-projects-theme";
+
+const getInitialTheme = () => {
+    try {
+        return window.localStorage.getItem(THEME_STORAGE_KEY) === "dark" ? "dark" : "light";
+    } catch {
+        return "light";
+    }
+};
 
 const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
-    const [theme, setTheme] = useState("light");
+    const [theme, setTheme] = useState(getInitialTheme);
+
+    useLayoutEffect(() => {
+        document.documentElement.dataset.theme = theme;
+    }, [theme]);
     const menuButtonRef = useRef(null);
     const closeButtonRef = useRef(null);
     const searchInputRef = useRef(null);
@@ -77,7 +90,12 @@ const Header = () => {
 
     const toggleTheme = () => {
         const nextTheme = theme === "dark" ? "light" : "dark";
-        document.documentElement.dataset.theme = nextTheme;
+        try {
+            window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+        } catch {
+            // Keep the theme toggle usable when browser storage is unavailable.
+        }
+
         setTheme(nextTheme);
     };
 
