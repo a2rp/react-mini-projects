@@ -43,6 +43,17 @@ const supportLinks = [
     },
     { label: "Patreon", href: "https://www.patreon.com/a2rp", icon: SiPatreon },
 ];
+
+const getLinkSubtext = (href) => {
+    if (href.startsWith("mailto:")) return href.slice("mailto:".length);
+
+    const url = new URL(href);
+    const hostname = url.hostname.replace(/^www\./, "");
+    const pathname = url.pathname.replace(/\/$/, "");
+
+    return `${hostname}${pathname}${url.search}${url.hash}`;
+};
+
 const THEME_STORAGE_KEY = "react-mini-projects-theme";
 
 const getInitialTheme = () => {
@@ -236,9 +247,6 @@ const Header = () => {
                                                         <Icon aria-hidden="true" />
                                                         <span className={styles.navLinkCopy}>
                                                             <span>{label}</span>
-                                                            <span className={styles.navLinkUrl}>
-                                                                {new URL(path, window.location.origin).href}
-                                                            </span>
                                                         </span>
                                                     </span>
                                                     <FiArrowRight aria-hidden="true" />
@@ -264,7 +272,12 @@ const Header = () => {
                                             >
                                                 <span className={styles.externalLinkLabel}>
                                                     <Icon aria-hidden="true" />
-                                                    <span>{label}</span>
+                                                    <span className={styles.externalLinkCopy}>
+                                                        <span>{label}</span>
+                                                        <span className={styles.externalLinkUrl}>
+                                                            {getLinkSubtext(href)}
+                                                        </span>
+                                                    </span>
                                                 </span>
                                                 <FiArrowUpRight aria-hidden="true" />
                                             </a>
@@ -288,7 +301,12 @@ const Header = () => {
                                             >
                                                 <span className={styles.externalLinkLabel}>
                                                     <Icon aria-hidden="true" />
-                                                    <span>{label}</span>
+                                                    <span className={styles.externalLinkCopy}>
+                                                        <span>{label}</span>
+                                                        <span className={styles.externalLinkUrl}>
+                                                            {getLinkSubtext(href)}
+                                                        </span>
+                                                    </span>
                                                 </span>
                                                 <FiArrowUpRight aria-hidden="true" />
                                             </a>
