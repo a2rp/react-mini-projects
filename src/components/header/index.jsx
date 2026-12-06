@@ -1,9 +1,48 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { FiArrowRight, FiHome, FiMenu, FiSearch, FiX } from "react-icons/fi";
+import { FiArrowRight, FiArrowUpRight, FiHome, FiMenu, FiSearch, FiX } from "react-icons/fi";
+import {
+    FaCodeBranch,
+    FaCodepen,
+    FaEnvelope,
+    FaFacebook,
+    FaGithub,
+    FaGlobe,
+    FaHandHoldingHeart,
+    FaLinkedin,
+    FaYoutube,
+} from "react-icons/fa";
+import { SiBuymeacoffee, SiPatreon } from "react-icons/si";
 import { NavLink } from "react-router-dom";
 import styles from "./styles.module.css";
 
 const menuItems = [{ label: "Home", path: "/", icon: FiHome }];
+const profileLinks = [
+    { label: "Portfolio", href: "https://www.ashishranjan.net/", icon: FaGlobe },
+    { label: "GitHub", href: "https://github.com/a2rp", icon: FaGithub },
+    {
+        label: "Public repositories",
+        href: "https://github.com/a2rp?tab=repositories",
+        icon: FaCodeBranch,
+    },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/aashishranjan", icon: FaLinkedin },
+    { label: "Facebook", href: "https://www.facebook.com/theash.ashish/", icon: FaFacebook },
+    { label: "YouTube", href: "https://www.youtube.com/@ashishranjan-ashz", icon: FaYoutube },
+    { label: "CodePen", href: "https://codepen.io/ash1198", icon: FaCodepen },
+    { label: "Email", href: "mailto:ash.ranjan09@gmail.com", icon: FaEnvelope },
+];
+const supportLinks = [
+    {
+        label: "Support page",
+        href: "https://a2rp-donation-page.netlify.app/",
+        icon: FaHandHoldingHeart,
+    },
+    {
+        label: "Buy Me a Coffee",
+        href: "https://buymeacoffee.com/a2rp",
+        icon: SiBuymeacoffee,
+    },
+    { label: "Patreon", href: "https://www.patreon.com/a2rp", icon: SiPatreon },
+];
 const THEME_STORAGE_KEY = "react-mini-projects-theme";
 
 const getInitialTheme = () => {
@@ -27,9 +66,12 @@ const Header = () => {
     const searchInputRef = useRef(null);
     const drawerRef = useRef(null);
 
-    const filteredMenuItems = menuItems.filter(({ label }) =>
-        label.toLowerCase().includes(searchQuery.trim().toLowerCase()),
-    );
+    const normalizedSearchQuery = searchQuery.trim().toLowerCase();
+    const matchesSearch = ({ label, href = "", path = "" }) =>
+        `${label} ${href} ${path}`.toLowerCase().includes(normalizedSearchQuery);
+    const filteredMenuItems = menuItems.filter(matchesSearch);
+    const filteredProfileLinks = profileLinks.filter(matchesSearch);
+    const filteredSupportLinks = supportLinks.filter(matchesSearch);
 
     useEffect(() => {
         if (!isMenuOpen) return undefined;
@@ -168,7 +210,7 @@ const Header = () => {
                                 ref={searchInputRef}
                                 id="menu-search"
                                 type="search"
-                                placeholder="Search pages..."
+                                placeholder="Search menu..."
                                 autoComplete="off"
                                 value={searchQuery}
                                 onChange={(event) => setSearchQuery(event.target.value)}
@@ -177,31 +219,85 @@ const Header = () => {
                     </div>
 
                     <div className={styles.menuScrollArea}>
-                        <p className={styles.sectionLabel}>PAGES</p>
-                        {filteredMenuItems.length > 0 ? (
-                            <nav aria-label="Main navigation">
-                                <ul className={styles.navList} role="list">
-                                    {filteredMenuItems.map(({ label, path, icon: Icon }) => (
-                                        <li key={path}>
-                                            <NavLink
-                                                className={styles.navLink}
-                                                to={path}
-                                                end
-                                                onClick={closeMenu}
+                        {filteredMenuItems.length > 0 && (
+                            <section className={styles.menuSection} aria-labelledby="pages-heading">
+                                <h3 className={styles.sectionLabel} id="pages-heading">PAGES</h3>
+                                <nav aria-label="Main navigation">
+                                    <ul className={styles.navList} role="list">
+                                        {filteredMenuItems.map(({ label, path, icon: Icon }) => (
+                                            <li key={path}>
+                                                <NavLink
+                                                    className={styles.navLink}
+                                                    to={path}
+                                                    end
+                                                    onClick={closeMenu}
+                                                >
+                                                    <span className={styles.navLinkLabel}>
+                                                        <Icon aria-hidden="true" />
+                                                        <span>{label}</span>
+                                                    </span>
+                                                    <FiArrowRight aria-hidden="true" />
+                                                </NavLink>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </nav>
+                            </section>
+                        )}
+
+                        {filteredProfileLinks.length > 0 && (
+                            <section className={styles.menuSection} aria-labelledby="profile-heading">
+                                <h3 className={styles.sectionLabel} id="profile-heading">PROFILE</h3>
+                                <ul className={styles.externalList} role="list">
+                                    {filteredProfileLinks.map(({ label, href, icon: Icon }) => (
+                                        <li key={href}>
+                                            <a
+                                                className={styles.externalLink}
+                                                href={href}
+                                                target={href.startsWith("mailto:") ? undefined : "_blank"}
+                                                rel="noreferrer"
                                             >
-                                                <span className={styles.navLinkLabel}>
+                                                <span className={styles.externalLinkLabel}>
                                                     <Icon aria-hidden="true" />
                                                     <span>{label}</span>
                                                 </span>
-                                                <FiArrowRight aria-hidden="true" />
-                                            </NavLink>
+                                                <FiArrowUpRight aria-hidden="true" />
+                                            </a>
                                         </li>
                                     ))}
                                 </ul>
-                            </nav>
-                        ) : (
-                            <p className={styles.emptyState}>No matching pages.</p>
+                            </section>
                         )}
+
+                        {filteredSupportLinks.length > 0 && (
+                            <section className={styles.menuSection} aria-labelledby="support-heading">
+                                <h3 className={styles.sectionLabel} id="support-heading">SUPPORT</h3>
+                                <ul className={styles.externalList} role="list">
+                                    {filteredSupportLinks.map(({ label, href, icon: Icon }) => (
+                                        <li key={href}>
+                                            <a
+                                                className={styles.externalLink}
+                                                href={href}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                            >
+                                                <span className={styles.externalLinkLabel}>
+                                                    <Icon aria-hidden="true" />
+                                                    <span>{label}</span>
+                                                </span>
+                                                <FiArrowUpRight aria-hidden="true" />
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </section>
+                        )}
+
+                        {filteredMenuItems.length === 0 &&
+                            filteredProfileLinks.length === 0 &&
+                            filteredSupportLinks.length === 0 && (
+                                <p className={styles.emptyState}>No matching links.</p>
+                            )}
                     </div>
 
                     <div className={styles.drawerBottom}>
