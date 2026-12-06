@@ -17,10 +17,6 @@
     animation: spin 700ms linear infinite;
 }
 
-.label {
-    font-size: 0.875rem;
-}
-
 @keyframes spin {
     to {
         transform: rotate(1turn);
