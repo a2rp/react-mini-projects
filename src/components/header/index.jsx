@@ -11,8 +11,16 @@ const Header = () => {
     useEffect(() => {
         if (!isMenuOpen) return undefined;
 
-        const previousOverflow = document.body.style.overflow;
+        const rootElement = document.documentElement;
+        const previousBodyOverflow = document.body.style.overflow;
+        const previousRootOverflow = rootElement.style.overflow;
+        const previousBodyOverscroll = document.body.style.overscrollBehavior;
+        const previousRootOverscroll = rootElement.style.overscrollBehavior;
+
         document.body.style.overflow = "hidden";
+        rootElement.style.overflow = "hidden";
+        document.body.style.overscrollBehavior = "none";
+        rootElement.style.overscrollBehavior = "none";
         closeButtonRef.current?.focus();
 
         const handleKeyDown = (event) => {
@@ -46,7 +54,10 @@ const Header = () => {
         document.addEventListener("keydown", handleKeyDown);
 
         return () => {
-            document.body.style.overflow = previousOverflow;
+            document.body.style.overflow = previousBodyOverflow;
+            rootElement.style.overflow = previousRootOverflow;
+            document.body.style.overscrollBehavior = previousBodyOverscroll;
+            rootElement.style.overscrollBehavior = previousRootOverscroll;
             document.removeEventListener("keydown", handleKeyDown);
             menuButtonRef.current?.focus();
         };
