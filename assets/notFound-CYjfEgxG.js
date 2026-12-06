@@ -1,0 +1,1 @@
+import{c as e}from"./index-DCAjWOTx.js";var t=e(),n=()=>(0,t.jsx)(`div`,{children:`NotFound`});export{n as default};
