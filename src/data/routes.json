@@ -134,6 +134,22 @@
         "breadcrumbParentPath":  "/projects"
     },
     {
+        "path":  "/projects/memory-card-flip-game",
+        "label":  "Memory Card Flip Game",
+        "navLabel":  "Memory Cards",
+        "component":  "MemoryCardFlipGame",
+        "icon":  "FiCopy",
+        "navigation":  "project",
+        "kind":  "project",
+        "description":  "Flip cards to find matching pairs, track your moves, and shuffle the deck for a fresh game.",
+        "tags":  [
+            "Memory",
+            "Array shuffling",
+            "Game state"
+        ],
+        "breadcrumbParentPath":  "/projects"
+    },
+    {
         "path":  "/legal/privacy-policy",
         "label":  "Privacy Policy",
         "component":  "PrivacyPolicy",

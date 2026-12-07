@@ -5,6 +5,7 @@ import {
     FiArrowUpRight,
     FiChevronDown,
     FiColumns,
+    FiCopy,
     FiGrid,
     FiHome,
     FiLayers,
@@ -42,6 +43,7 @@ const navigationIcons = {
     FiList,
     FiStar,
     FiColumns,
+    FiCopy,
     FiMessageSquare,
     FiSun,
 };

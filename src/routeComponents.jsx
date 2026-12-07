@@ -11,6 +11,7 @@ const routeComponents = {
     Modals: React.lazy(() => import("./pages/projects/005-modals")),
     ThemeSwitcher: React.lazy(() => import("./pages/projects/006-theme-switcher")),
     BmiCalculator: React.lazy(() => import("./pages/projects/007-bmi-calculator")),
+    MemoryCardFlipGame: React.lazy(() => import("./pages/projects/008-memory-card-flip-game")),
     PrivacyPolicy: React.lazy(() => import("./pages/legal/privacyPolicy")),
     TermsOfUse: React.lazy(() => import("./pages/legal/termsOfUse")),
     Disclaimer: React.lazy(() => import("./pages/legal/disclaimer")),
