@@ -1,1 +1,0 @@
-import{L as e}from"./index-I2ukUTVs.js";var t=e(),n=()=>(0,t.jsx)(`div`,{children:`NotFound`});export{n as default};
