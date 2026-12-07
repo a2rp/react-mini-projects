@@ -182,6 +182,22 @@
         "breadcrumbParentPath":  "/projects"
     },
     {
+        "path":  "/projects/live-markdown-previewer",
+        "label":  "Live Markdown Previewer",
+        "navLabel":  "Markdown Previewer",
+        "component":  "LiveMarkdownPreviewer",
+        "icon":  "FiFileText",
+        "navigation":  "project",
+        "kind":  "project",
+        "description":  "Write Markdown in a split-screen editor and see headings, lists, links, and code render in a live preview.",
+        "tags":  [
+            "Markdown",
+            "Live preview",
+            "Controlled inputs"
+        ],
+        "breadcrumbParentPath":  "/projects"
+    },
+    {
         "path":  "/legal/privacy-policy",
         "label":  "Privacy Policy",
         "component":  "PrivacyPolicy",

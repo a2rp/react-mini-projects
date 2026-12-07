@@ -27,6 +27,10 @@ const routeComponents = {
         () => import("./pages/projects/010-typing-speed-tester"),
     ),
 
+    LiveMarkdownPreviewer: React.lazy(
+        () => import("./pages/projects/011-live-markdown-previewer"),
+    ),
+
     PrivacyPolicy: React.lazy(() => import("./pages/legal/privacyPolicy")),
     TermsOfUse: React.lazy(() => import("./pages/legal/termsOfUse")),
     Disclaimer: React.lazy(() => import("./pages/legal/disclaimer")),
