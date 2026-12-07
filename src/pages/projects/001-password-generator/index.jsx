@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FiCopy, FiRefreshCw, FiShield } from "react-icons/fi";
 import styles from "./styles.module.css";
+import ReactConcepts from "../../../components/reactConcepts";
 
 const characterGroups = [
     { key: "lowercase", label: "Lowercase letters", example: "a-z", characters: "abcdefghijklmnopqrstuvwxyz" },
@@ -160,6 +161,10 @@ const PasswordGenerator = () => {
                         enter one of your own to get a quick strength estimate.
                     </p>
                 </header>
+                <ReactConcepts
+                    summary="React state keeps the password options and length in sync with the controls. Event handlers generate a new password, while derived strength feedback changes with the current value."
+                    concepts={["Controlled inputs", "Event handlers", "Derived strength feedback"]}
+                />
 
                 <div className={styles.workspace}>
                     <section className={styles.generatorCard} aria-labelledby="generator-title">

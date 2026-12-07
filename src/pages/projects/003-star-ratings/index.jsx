@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { FiRotateCcw, FiStar } from "react-icons/fi";
 import styles from "./styles.module.css";
+import ReactConcepts from "../../../components/reactConcepts";
 
 const ratingCategories = [
     {
@@ -78,6 +79,10 @@ const StarRatings = () => {
                         experience and watch the average update as you go.
                     </p>
                 </header>
+                <ReactConcepts
+                    summary="React state stores ratings and hover previews. Derived values update the average and progress, while refs move keyboard focus between rating buttons."
+                    concepts={["State and event handlers", "Derived values", "Refs and keyboard focus"]}
+                />
 
                 <div className={styles.workspace}>
                     <section className={styles.ratingCard} aria-labelledby="rating-card-title">

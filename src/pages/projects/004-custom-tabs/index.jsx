@@ -10,6 +10,7 @@ import {
     FiSettings,
 } from "react-icons/fi";
 import styles from "./styles.module.css";
+import ReactConcepts from "../../../components/reactConcepts";
 
 const tabs = [
     {
@@ -106,6 +107,10 @@ const CustomTabs = () => {
                         Try both orientations and use your keyboard to move through the tabs.
                     </p>
                 </header>
+                <ReactConcepts
+                    summary="React state controls the active tab and orientation. Data-driven panels update from the selected tab, and refs support keyboard navigation."
+                    concepts={["State-driven UI", "Data-driven rendering", "Refs and keyboard navigation"]}
+                />
 
                 <div className={styles.workspace}>
                     <section className={styles.demoCard} aria-labelledby="tabs-demo-title">

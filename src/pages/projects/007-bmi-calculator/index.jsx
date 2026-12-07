@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FiActivity, FiRefreshCw } from "react-icons/fi";
 import styles from "./styles.module.css";
+import ReactConcepts from "../../../components/reactConcepts";
 
 const initialWeight = "70";
 const initialHeight = "170";
@@ -68,22 +69,10 @@ const BmiCalculator = () => {
                     </p>
                 </header>
 
-                <section className={styles.reactNote} aria-labelledby="react-note-title">
-                    <div className={styles.noteIcon} aria-hidden="true"><FiActivity /></div>
-                    <div className={styles.noteCopy}>
-                        <p className={styles.noteEyebrow}>REACT CONCEPTS IN USE</p>
-                        <h2 id="react-note-title">What this project practices</h2>
-                        <p>
-                            Controlled inputs keep the form in React state. BMI is derived from
-                            those values, and conditional styling updates the result range instantly.
-                        </p>
-                        <ul className={styles.conceptList}>
-                            <li>Controlled inputs</li>
-                            <li>Derived calculations</li>
-                            <li>Conditional styling</li>
-                        </ul>
-                    </div>
-                </section>
+                <ReactConcepts
+                    summary="Controlled inputs keep weight and height in React state. BMI is derived from those values, and conditional styling updates the displayed range."
+                    concepts={["Controlled inputs", "Derived calculations", "Conditional styling"]}
+                />
 
                 <div className={styles.workspace}>
                     <section className={styles.formCard} aria-labelledby="form-title">

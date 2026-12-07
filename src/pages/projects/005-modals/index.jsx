@@ -9,6 +9,7 @@ import {
     FiX,
 } from "react-icons/fi";
 import styles from "./styles.module.css";
+import ReactConcepts from "../../../components/reactConcepts";
 
 const modalTypes = [
     {
@@ -192,6 +193,10 @@ const Modals = () => {
                         Each example uses the browser dialog layer and supports keyboard interaction.
                     </p>
                 </header>
+                <ReactConcepts
+                    summary="React state selects the active dialog. Effects connect the component to the native dialog lifecycle, and event handlers manage form submission and close actions."
+                    concepts={["Component state", "Effects and cleanup", "Form and dialog events"]}
+                />
 
                 <div className={styles.workspace}>
                     <section className={styles.demoCard} aria-labelledby="modal-demo-title">

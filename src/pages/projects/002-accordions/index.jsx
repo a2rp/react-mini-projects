@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FiChevronDown, FiLayers, FiMinus, FiPlus } from "react-icons/fi";
 import styles from "./styles.module.css";
+import ReactConcepts from "../../../components/reactConcepts";
 
 const accordionItems = [
     {
@@ -82,6 +83,10 @@ const Accordions = () => {
                         expand or collapse the list, and navigate every heading with your keyboard.
                     </p>
                 </header>
+                <ReactConcepts
+                    summary="React state tracks which sections are open. Mapping renders each question from data, and conditional attributes keep the expanded state in sync with the interface."
+                    concepts={["State with Set", "Data-driven rendering", "Conditional attributes"]}
+                />
 
                 <section className={styles.demoCard} aria-labelledby="accordion-demo-title">
                     <div className={styles.demoHeader}>

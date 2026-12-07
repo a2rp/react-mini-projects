@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { FiBell, FiCheck, FiLayers, FiMoon, FiRefreshCw, FiSun, FiUser } from "react-icons/fi";
 import styles from "./styles.module.css";
+import ReactConcepts from "../../../components/reactConcepts";
 
 const STORAGE_KEY = "react-mini-projects-theme-switcher";
 const accents = [
@@ -64,6 +65,10 @@ const ThemeSwitcher = () => {
                         as you choose, and your selection is remembered on this device.
                     </p>
                 </header>
+                <ReactConcepts
+                    summary="React state holds the selected mode and accent. An effect saves preferences in localStorage, and derived values update the preview colors."
+                    concepts={["State and effects", "localStorage persistence", "Derived styles"]}
+                />
 
                 <div className={styles.workspace}>
                     <section className={styles.controlsCard} aria-labelledby="controls-title">

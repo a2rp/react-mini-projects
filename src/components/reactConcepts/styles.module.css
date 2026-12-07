@@ -1,0 +1,71 @@
+.section {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: clamp(1.1rem, 3vw, 1.5rem);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    background: var(--color-surface);
+}
+
+.icon {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 0.85rem;
+    background: var(--color-surface-muted);
+    color: var(--color-primary);
+    font-size: 1.2rem;
+}
+
+.content {
+    min-width: 0;
+}
+
+.eyebrow {
+    color: var(--color-text-muted);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.title {
+    margin-block-start: 0.35rem;
+    color: var(--color-text);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.summary {
+    max-width: 54rem;
+    margin-block-start: 0.45rem;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    line-height: 1.65;
+}
+
+.concepts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-block-start: 0.85rem;
+    padding: 0;
+    list-style: none;
+}
+
+.concepts li {
+    padding: 0.4rem 0.65rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+}
+
+@media (max-width: 480px) {
+    .section {
+        gap: 0.75rem;
+    }
+}
