@@ -5,6 +5,7 @@ import {
     FiColumns,
     FiCopy,
     FiClock,
+    FiCloud,
     FiCamera,
     FiFileText,
     FiKey,
@@ -24,6 +25,7 @@ const projectIcons = {
     FiColumns,
     FiCopy,
     FiClock,
+    FiCloud,
     FiCamera,
     FiFileText,
     FiKey,
@@ -40,11 +42,10 @@ const projects = routeConfig
     .filter(({ kind }) => kind === "project")
     .map((project) => ({ ...project, title: project.label, icon: projectIcons[project.icon] }));
 
-const PAGE_SIZE = 2;
-
 const Projects = () => {
     const [searchQuery, setSearchQuery] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
+    const [pageSize, setPageSize] = useState(2);
 
     const filteredProjects = useMemo(() => {
         const query = searchQuery.trim().toLowerCase();
@@ -55,14 +56,14 @@ const Projects = () => {
         );
     }, [searchQuery]);
 
-    const pageCount = Math.max(1, Math.ceil(filteredProjects.length / PAGE_SIZE));
+    const pageCount = Math.max(1, Math.ceil(filteredProjects.length / pageSize));
     const activePage = Math.min(currentPage, pageCount);
     const pageProjects = filteredProjects.slice(
-        (activePage - 1) * PAGE_SIZE,
-        activePage * PAGE_SIZE,
+        (activePage - 1) * pageSize,
+        activePage * pageSize,
     );
-    const firstResult = filteredProjects.length ? (activePage - 1) * PAGE_SIZE + 1 : 0;
-    const lastResult = Math.min(activePage * PAGE_SIZE, filteredProjects.length);
+    const firstResult = filteredProjects.length ? (activePage - 1) * pageSize + 1 : 0;
+    const lastResult = Math.min(activePage * pageSize, filteredProjects.length);
 
     const changePage = (page) => {
         setCurrentPage(page);
@@ -100,8 +101,21 @@ const Projects = () => {
                         />
                     </label>
                 </div>
-                <div className={styles.results} aria-live="polite">
-                    Showing {firstResult}-{lastResult} of {filteredProjects.length} projects
+                <div className={styles.resultsBar}>
+                    <p className={styles.results} aria-live="polite">
+                        Showing {firstResult}-{lastResult} of {filteredProjects.length} projects
+                    </p>
+                    <label className={styles.pageSize}>
+                        <span>Cards per page</span>
+                        <select value={pageSize} onChange={(event) => {
+                            setPageSize(Number(event.target.value));
+                            setCurrentPage(1);
+                        }}>
+                            {[2, 4, 6, 8, 10, 12].map((count) => (
+                                <option value={count} key={count}>{count}</option>
+                            ))}
+                        </select>
+                    </label>
                 </div>
             </section>
 
@@ -109,7 +123,7 @@ const Projects = () => {
                 <>
                     <ul className={styles.grid} role="list">
                         {pageProjects.map(({ title, description, path, icon: Icon, tags }, index) => {
-                            const projectNumber = (activePage - 1) * PAGE_SIZE + index + 1;
+                            const projectNumber = (activePage - 1) * pageSize + index + 1;
 
                             return (
                                 <li className={styles.card} key={path}>
