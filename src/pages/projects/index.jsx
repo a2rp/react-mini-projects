@@ -4,6 +4,7 @@ import {
     FiActivity,
     FiColumns,
     FiCopy,
+    FiClock,
     FiKey,
     FiLayers,
     FiList,
@@ -19,6 +20,7 @@ import styles from "./styles.module.css";
 const projectIcons = {
     FiColumns,
     FiCopy,
+    FiClock,
     FiKey,
     FiLayers,
     FiList,

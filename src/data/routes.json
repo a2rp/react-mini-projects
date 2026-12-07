@@ -150,6 +150,22 @@
         "breadcrumbParentPath":  "/projects"
     },
     {
+        "path":  "/projects/pomodoro-countdown-timer",
+        "label":  "Pomodoro & Countdown Timer",
+        "navLabel":  "Pomodoro Timer",
+        "component":  "PomodoroTimer",
+        "icon":  "FiClock",
+        "navigation":  "project",
+        "kind":  "project",
+        "description":  "Set custom focus and break sessions, control the countdown, and hear an alert when time is up.",
+        "tags":  [
+            "Timers",
+            "React state",
+            "Audio alerts"
+        ],
+        "breadcrumbParentPath":  "/projects"
+    },
+    {
         "path":  "/legal/privacy-policy",
         "label":  "Privacy Policy",
         "component":  "PrivacyPolicy",
