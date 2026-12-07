@@ -119,6 +119,21 @@
         "breadcrumbParentPath":  "/projects"
     },
     {
+        "path":  "/projects/bmi-calculator",
+        "label":  "BMI Calculator",
+        "component":  "BmiCalculator",
+        "icon":  "FiActivity",
+        "navigation":  "project",
+        "kind":  "project",
+        "description":  "Calculate BMI from weight and height, then see the result and range update as you change the inputs.",
+        "tags":  [
+                     "Forms",
+                     "Calculations",
+                     "Conditional UI"
+                 ],
+        "breadcrumbParentPath":  "/projects"
+    },
+    {
         "path":  "/legal/privacy-policy",
         "label":  "Privacy Policy",
         "component":  "PrivacyPolicy",

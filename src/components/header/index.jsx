@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
     FiArrowRight,
+    FiActivity,
     FiArrowUpRight,
     FiChevronDown,
     FiColumns,
@@ -33,6 +34,7 @@ import routeConfig from "../../data/routes.json";
 import styles from "./styles.module.css";
 
 const navigationIcons = {
+    FiActivity,
     FiHome,
     FiUser,
     FiGrid,

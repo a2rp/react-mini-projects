@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import {
     FiArrowRight,
+    FiActivity,
     FiColumns,
     FiKey,
     FiLayers,
@@ -22,6 +23,7 @@ const projectIcons = {
     FiMessageSquare,
     FiStar,
     FiSun,
+    FiActivity,
 };
 
 const projects = routeConfig
