@@ -1,0 +1,20 @@
+import React from "react";
+
+const routeComponents = {
+    Home: React.lazy(() => import("./pages/home")),
+    About: React.lazy(() => import("./pages/about")),
+    Projects: React.lazy(() => import("./pages/projects")),
+    PasswordGenerator: React.lazy(() => import("./pages/projects/001-password-generator")),
+    Accordions: React.lazy(() => import("./pages/projects/002-accordions")),
+    StarRatings: React.lazy(() => import("./pages/projects/003-star-ratings")),
+    CustomTabs: React.lazy(() => import("./pages/projects/004-custom-tabs")),
+    Modals: React.lazy(() => import("./pages/projects/005-modals")),
+    ThemeSwitcher: React.lazy(() => import("./pages/projects/006-theme-switcher")),
+    BmiCalculator: React.lazy(() => import("./pages/projects/007-bmi-calculator")),
+    PrivacyPolicy: React.lazy(() => import("./pages/legal/privacyPolicy")),
+    TermsOfUse: React.lazy(() => import("./pages/legal/termsOfUse")),
+    Disclaimer: React.lazy(() => import("./pages/legal/disclaimer")),
+    NotFound: React.lazy(() => import("./pages/notFound")),
+};
+
+export default routeComponents;
