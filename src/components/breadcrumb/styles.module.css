@@ -5,13 +5,24 @@
     pointer-events: none;
 }
 
-.list {
+.row {
     display: flex;
     width: min(72rem, calc(100% - 2.5rem));
+    min-height: 1.875rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-inline: auto;
+    pointer-events: none;
+}
+
+.list {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
     min-height: 1.5rem;
     align-items: center;
     gap: 0.55rem;
-    margin-inline: auto;
     padding: 0;
     overflow-x: auto;
     list-style: none;
@@ -65,4 +76,57 @@
 .current {
     color: var(--color-text);
     font-weight: 600;
+}
+
+.sourceLink {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.6rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-surface) 78%, transparent);
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+        border-color 160ms ease,
+        background-color 160ms ease,
+        color 160ms ease;
+    pointer-events: auto;
+}
+
+.sourceLink:hover {
+    border-color: var(--color-text-muted);
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+.sourceLink:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.sourceLink > svg {
+    width: 0.95rem;
+    height: 0.95rem;
+    flex: 0 0 auto;
+}
+
+.sourceArrow {
+    opacity: 0.7;
+}
+
+@media (max-width: 35rem) {
+    .row {
+        gap: 0.45rem;
+    }
+
+    .sourceLink {
+        gap: 0.3rem;
+        padding-inline: 0.45rem;
+        font-size: 0.7rem;
+    }
 }

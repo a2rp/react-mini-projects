@@ -1,7 +1,9 @@
 .projectNavigation {
     position: absolute;
     z-index: 2;
-    inset: 2.85rem 0 auto;
+    inset: calc(
+        1rem + var(--breadcrumb-row-height, 1.875rem) + var(--breadcrumb-project-gap, 1.875rem)
+    ) 0 auto;
 }
 
 .list {

@@ -38,6 +38,7 @@
         "icon":  "FiLayers",
         "navigation":  "project",
         "kind":  "project",
+        "sourcePath": "src/pages/projects/001-password-generator",
         "description":  "Create a secure password with options for length and character types, then check its strength as you edit it.",
         "tags":  [
                      "Security",
@@ -53,6 +54,7 @@
         "icon":  "FiList",
         "navigation":  "project",
         "kind":  "project",
+        "sourcePath": "src/pages/projects/002-accordions",
         "description":  "Organize expandable content into an accessible accordion with clear open and close states.",
         "tags":  [
                      "Interaction",
@@ -67,6 +69,7 @@
         "icon":  "FiStar",
         "navigation":  "project",
         "kind":  "project",
+        "sourcePath": "src/pages/projects/003-star-ratings",
         "description":  "Collect a rating with an interactive star control that supports keyboard input and helpful feedback.",
         "tags":  [
                      "Input",
@@ -81,6 +84,7 @@
         "icon":  "FiColumns",
         "navigation":  "project",
         "kind":  "project",
+        "sourcePath": "src/pages/projects/004-custom-tabs",
         "description":  "Switch between compact content panels with a tab interface designed for mouse and keyboard use.",
         "tags":  [
                      "Navigation",
@@ -95,6 +99,7 @@
         "icon":  "FiMessageSquare",
         "navigation":  "project",
         "kind":  "project",
+        "sourcePath": "src/pages/projects/005-modals",
         "description":  "Explore focused dialogs for information, confirmation, and short forms with accessible close behavior.",
         "tags":  [
                      "Dialogs",
@@ -110,6 +115,7 @@
         "icon":  "FiSun",
         "navigation":  "project",
         "kind":  "project",
+        "sourcePath": "src/pages/projects/006-theme-switcher",
         "description":  "Explore light and dark modes, switch accent colors, and see your choices update in a live workspace preview.",
         "tags":  [
                      "Themes",
@@ -125,6 +131,7 @@
         "icon":  "FiActivity",
         "navigation":  "project",
         "kind":  "project",
+        "sourcePath": "src/pages/projects/007-bmi-calculator",
         "description":  "Calculate BMI from weight and height, then see the result and range update as you change the inputs.",
         "tags":  [
                      "Forms",
@@ -141,6 +148,7 @@
         "icon":  "FiCopy",
         "navigation":  "project",
         "kind":  "project",
+        "sourcePath": "src/pages/projects/008-memory-card-flip-game",
         "description":  "Flip cards to find matching pairs, track your moves, and shuffle the deck for a fresh game.",
         "tags":  [
             "Memory",
@@ -157,6 +165,7 @@
         "icon":  "FiClock",
         "navigation":  "project",
         "kind":  "project",
+        "sourcePath": "src/pages/projects/009-pomodoro-countdown-timer",
         "description":  "Set custom focus and break sessions, control the countdown, and hear an alert when time is up.",
         "tags":  [
             "Timers",
@@ -173,6 +182,7 @@
         "icon":  "FiType",
         "navigation":  "project",
         "kind":  "project",
+        "sourcePath": "src/pages/projects/010-typing-speed-tester",
         "description":  "Type a random passage to track words per minute and accuracy, with each correct character and error highlighted as you go.",
         "tags":  [
             "Typing",
@@ -189,6 +199,7 @@
         "icon":  "FiFileText",
         "navigation":  "project",
         "kind":  "project",
+        "sourcePath": "src/pages/projects/011-live-markdown-previewer",
         "description":  "Write Markdown in a split-screen editor and see headings, lists, links, and code render in a live preview.",
         "tags":  [
             "Markdown",
@@ -205,6 +216,7 @@
         "icon":  "FiCamera",
         "navigation":  "project",
         "kind":  "project",
+        "sourcePath": "src/pages/projects/012-qr-code-generator-scanner",
         "description":  "Create and download a QR code for text or a URL, or scan a code with your device camera.",
         "tags":  [
             "QR codes",
@@ -220,12 +232,30 @@
         "icon": "FiCloud",
         "navigation": "project",
         "kind": "project",
+        "sourcePath": "src/pages/projects/013-weather-dashboard",
         "description": "Check current weather by city or device location and compare a five-day forecast.",
         "tags": [
             "Axios",
             "OpenWeatherMap API",
             "Geolocation",
             "Async state"
+        ],
+        "breadcrumbParentPath": "/projects"
+    },
+    {
+        "path": "/projects/github-profile-finder",
+        "label": "GitHub Profile Finder",
+        "component": "GitHubProfileFinder",
+        "icon": "FiGithub",
+        "navigation": "project",
+        "kind": "project",
+        "sourcePath": "src/pages/projects/014-github-profile-finder",
+        "description": "Search GitHub profiles and explore user statistics and most-starred repositories.",
+        "tags": [
+            "GitHub REST API",
+            "Axios",
+            "Async state",
+            "Repository search"
         ],
         "breadcrumbParentPath": "/projects"
     },

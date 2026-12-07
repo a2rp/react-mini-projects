@@ -24,5 +24,8 @@
 }
 
 .routeContent:has([data-project-navigation]) {
-    padding-block-start: 3.5rem;
+    --breadcrumb-row-height: 1.875rem;
+    --breadcrumb-project-gap: 1.875rem;
+
+    padding-block-start: calc(3.5rem + var(--breadcrumb-project-gap));
 }

@@ -38,6 +38,9 @@ const routeComponents = {
     WeatherDashboard: React.lazy(
         () => import("./pages/projects/013-weather-dashboard"),
     ),
+    GitHubProfileFinder: React.lazy(
+        () => import("./pages/projects/014-github-profile-finder"),
+    ),
     PrivacyPolicy: React.lazy(() => import("./pages/legal/privacyPolicy")),
     TermsOfUse: React.lazy(() => import("./pages/legal/termsOfUse")),
     Disclaimer: React.lazy(() => import("./pages/legal/disclaimer")),
