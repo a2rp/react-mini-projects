@@ -198,6 +198,22 @@
         "breadcrumbParentPath":  "/projects"
     },
     {
+        "path":  "/projects/qr-code-generator-scanner",
+        "label":  "QR Code Generator & Scanner",
+        "navLabel":  "QR Code Generator",
+        "component":  "QRCodeProject",
+        "icon":  "FiCamera",
+        "navigation":  "project",
+        "kind":  "project",
+        "description":  "Create and download a QR code for text or a URL, or scan a code with your device camera.",
+        "tags":  [
+            "QR codes",
+            "Camera API",
+            "Download"
+        ],
+        "breadcrumbParentPath":  "/projects"
+    },
+    {
         "path":  "/legal/privacy-policy",
         "label":  "Privacy Policy",
         "component":  "PrivacyPolicy",

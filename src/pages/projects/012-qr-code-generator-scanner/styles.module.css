@@ -1,0 +1,65 @@
+.page { min-height: 100%; padding: clamp(3rem, 7vw, 5rem) 1.25rem; background: var(--color-background); }
+.container { display: grid; width: min(100%, 72rem); gap: clamp(1.5rem, 4vw, 2.5rem); margin-inline: auto; }
+.hero { max-width: 56rem; }
+.eyebrow, .cardEyebrow { color: var(--color-text-muted); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; }
+.title { margin-block-start: 0.9rem; color: var(--color-text); font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 750; letter-spacing: -0.065em; line-height: 1; }
+.intro { max-width: 45rem; margin-block-start: 1.25rem; color: var(--color-text-muted); font-size: clamp(1rem, 2vw, 1.15rem); line-height: 1.75; }
+.workspace { overflow: hidden; border: 1px solid var(--color-border); border-radius: 1.2rem; background: var(--color-surface); }
+.tabs { display: flex; gap: 0.35rem; padding: 0.75rem; border-block-end: 1px solid var(--color-border); background: var(--color-background); }
+.tab, .activeTab { display: inline-flex; min-height: 2.6rem; align-items: center; justify-content: center; gap: 0.5rem; padding-inline: 1rem; border: 1px solid transparent; border-radius: 0.7rem; background: transparent; color: var(--color-text-muted); font: inherit; font-size: 0.8rem; font-weight: 650; cursor: pointer; }
+.activeTab { border-color: var(--color-border); background: var(--color-surface); color: var(--color-text); }
+.tab svg, .activeTab svg { width: 1rem; height: 1rem; }
+.createPanel { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(17rem, 0.75fr); gap: clamp(1.25rem, 4vw, 2.5rem); padding: clamp(1.2rem, 4vw, 2rem); }
+.settings, .scanner { min-width: 0; }
+.sectionHeading { display: flex; align-items: center; gap: 0.8rem; margin-block-end: 1.4rem; }
+.icon { display: grid; width: 2.7rem; height: 2.7rem; flex: 0 0 auto; place-items: center; border: 1px solid var(--color-border); border-radius: 0.85rem; background: var(--color-surface-muted); color: var(--color-primary); font-size: 1.1rem; }
+.cardEyebrow { font-size: 0.64rem; }
+.cardTitle { margin-block-start: 0.3rem; color: var(--color-text); font-size: 1rem; font-weight: 700; }
+.fieldLabel, .optionField > span { display: block; margin-block-end: 0.45rem; color: var(--color-text); font-size: 0.77rem; font-weight: 650; }
+.textInput { display: block; width: 100%; min-height: 7rem; resize: vertical; padding: 0.85rem 0.95rem; border: 1px solid var(--color-border); border-radius: 0.8rem; outline: 0; background: var(--color-background); color: var(--color-text); font: inherit; font-size: 0.88rem; line-height: 1.6; }
+.textInput:focus, .optionField select:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent); }
+.inputMeta { display: flex; justify-content: space-between; gap: 0.75rem; margin-block-start: 0.45rem; color: var(--color-text-muted); font-size: 0.68rem; }
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin-block-start: 1.25rem; }
+.optionField { min-width: 0; }
+.optionField select { width: 100%; min-height: 2.65rem; padding: 0.5rem 0.65rem; border: 1px solid var(--color-border); border-radius: 0.7rem; outline: 0; background: var(--color-background); color: var(--color-text); font: inherit; font-size: 0.75rem; }
+.colors { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-block-start: 1.2rem; }
+.colorField { display: flex; min-width: 10rem; align-items: center; gap: 0.55rem; padding: 0.55rem 0.65rem; border: 1px solid var(--color-border); border-radius: 0.7rem; background: var(--color-background); cursor: pointer; }
+.colorField input { width: 1.8rem; height: 1.8rem; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.colorField span { display: grid; gap: 0.1rem; }
+.colorField strong { color: var(--color-text); font-size: 0.7rem; }
+.colorField small { color: var(--color-text-muted); font-size: 0.63rem; }
+.previewCard, .resultCard { display: flex; min-width: 0; flex-direction: column; align-items: center; padding: 1.1rem; border: 1px solid var(--color-border); border-radius: 1rem; background: var(--color-background); text-align: center; }
+.previewHeader { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 0.8rem; text-align: start; }
+.ready { padding: 0.3rem 0.6rem; border: 1px solid color-mix(in srgb, #22a06b 45%, var(--color-border)); border-radius: 999px; color: #178351; font-size: 0.66rem; }
+.qrFrame { display: grid; width: min(100%, 18rem); aspect-ratio: 1; place-items: center; margin-block: 1.2rem 0.7rem; padding: 0.8rem; border: 1px solid var(--color-border); border-radius: 1rem; background: #fff; }
+.qrImage { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+.qrEmpty { display: grid; justify-items: center; gap: 0.75rem; padding: 1rem; color: #64748b; font-size: 0.78rem; }
+.qrEmpty svg { width: 2.2rem; height: 2.2rem; }
+.previewHint { max-width: 17rem; margin: 0 0 1rem; color: var(--color-text-muted); font-size: 0.7rem; line-height: 1.5; }
+.primaryButton, .secondaryButton { display: inline-flex; min-height: 2.65rem; align-items: center; justify-content: center; gap: 0.5rem; padding-inline: 0.9rem; border: 1px solid var(--color-border); border-radius: 0.75rem; font: inherit; font-size: 0.76rem; font-weight: 650; text-decoration: none; cursor: pointer; }
+.primaryButton { background: var(--color-primary); color: var(--color-on-primary, #fff); }
+.primaryButton:disabled { cursor: not-allowed; opacity: 0.45; }
+.secondaryButton { background: var(--color-surface); color: var(--color-text); }
+.secondaryButton:hover { background: var(--color-surface-muted); }
+.primaryButton svg, .secondaryButton svg { width: 0.95rem; height: 0.95rem; }
+.error { margin-block: 0.8rem; color: #d64545; font-size: 0.75rem; line-height: 1.5; }
+.scanPanel { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr); gap: clamp(1.25rem, 4vw, 2rem); padding: clamp(1.2rem, 4vw, 2rem); }
+.scanHint { margin-block: -0.65rem 1rem; color: var(--color-text-muted); font-size: 0.8rem; line-height: 1.6; }
+.cameraFrame { position: relative; display: grid; width: 100%; min-height: 18rem; overflow: hidden; place-items: center; margin-block-end: 0.9rem; border: 1px solid var(--color-border); border-radius: 1rem; background: #101114; }
+.video { display: block; width: 100%; max-height: 28rem; object-fit: cover; }
+.videoHidden { display: none; }
+.cameraEmpty { display: grid; justify-items: center; gap: 0.5rem; padding: 1.5rem; color: #f2f3f5; text-align: center; }
+.cameraEmpty strong { font-size: 0.9rem; }
+.cameraEmpty > span:last-child { color: #a3a7b0; font-size: 0.72rem; }
+.cameraIcon { display: grid; width: 3rem; height: 3rem; place-items: center; margin-block-end: 0.2rem; border: 1px solid #40434a; border-radius: 1rem; color: #fff; font-size: 1.2rem; }
+.scanFrame { position: absolute; inset: 20% 25%; border: 2px solid #79e0aa; border-radius: 1rem; box-shadow: 0 0 0 999px rgb(0 0 0 / 18%); pointer-events: none; }
+.scanner > .primaryButton, .scanner > .secondaryButton { width: 100%; }
+.resultCard { min-height: 15rem; align-items: stretch; text-align: start; }
+.resultText { overflow-wrap: anywhere; margin-block: 1rem; padding: 0.9rem; border: 1px solid var(--color-border); border-radius: 0.75rem; background: var(--color-surface); color: var(--color-text); font-size: 0.8rem; line-height: 1.6; }
+.resultActions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.resultEmpty { display: grid; flex: 1; align-content: center; justify-items: center; gap: 0.65rem; color: var(--color-text-muted); text-align: center; }
+.resultEmpty svg { width: 2rem; height: 2rem; color: var(--color-primary); }
+.resultEmpty p { max-width: 15rem; margin: 0; font-size: 0.75rem; line-height: 1.5; }
+.visuallyHidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+@media (max-width: 50rem) { .createPanel, .scanPanel { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 36rem) { .page { padding-inline: 1rem; } .workspaceHeader { align-items: flex-start; flex-direction: column; } .options { grid-template-columns: minmax(0, 1fr); } .tabs > button { flex: 1; } .cameraFrame { min-height: 14rem; } }

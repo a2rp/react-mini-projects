@@ -31,6 +31,10 @@ const routeComponents = {
         () => import("./pages/projects/011-live-markdown-previewer"),
     ),
 
+    QRCodeProject: React.lazy(
+        () => import("./pages/projects/012-qr-code-generator-scanner"),
+    ),
+
     PrivacyPolicy: React.lazy(() => import("./pages/legal/privacyPolicy")),
     TermsOfUse: React.lazy(() => import("./pages/legal/termsOfUse")),
     Disclaimer: React.lazy(() => import("./pages/legal/disclaimer")),
