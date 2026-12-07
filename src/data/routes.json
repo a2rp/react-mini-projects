@@ -166,6 +166,22 @@
         "breadcrumbParentPath":  "/projects"
     },
     {
+        "path":  "/projects/typing-speed-tester",
+        "label":  "Typing Speed Tester",
+        "navLabel":  "Typing Tester",
+        "component":  "TypingSpeedTester",
+        "icon":  "FiType",
+        "navigation":  "project",
+        "kind":  "project",
+        "description":  "Type a random passage to track words per minute and accuracy, with each correct character and error highlighted as you go.",
+        "tags":  [
+            "Typing",
+            "Live metrics",
+            "Input feedback"
+        ],
+        "breadcrumbParentPath":  "/projects"
+    },
+    {
         "path":  "/legal/privacy-policy",
         "label":  "Privacy Policy",
         "component":  "PrivacyPolicy",

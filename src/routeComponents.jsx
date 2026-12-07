@@ -23,6 +23,9 @@ const routeComponents = {
     PomodoroTimer: React.lazy(
         () => import("./pages/projects/009-pomodoro-countdown-timer"),
     ),
+    TypingSpeedTester: React.lazy(
+        () => import("./pages/projects/010-typing-speed-tester"),
+    ),
 
     PrivacyPolicy: React.lazy(() => import("./pages/legal/privacyPolicy")),
     TermsOfUse: React.lazy(() => import("./pages/legal/termsOfUse")),

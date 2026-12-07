@@ -1,0 +1,422 @@
+.page {
+    min-height: 100%;
+    padding: clamp(3rem, 7vw, 5rem) 1.25rem;
+    background: var(--color-background);
+}
+
+.container {
+    display: grid;
+    width: min(100%, 72rem);
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+    margin-inline: auto;
+}
+
+.hero {
+    max-width: 54rem;
+}
+
+.eyebrow,
+.cardEyebrow {
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.title {
+    margin-block-start: 0.9rem;
+    color: var(--color-text);
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 750;
+    letter-spacing: -0.065em;
+    line-height: 1;
+}
+
+.intro {
+    max-width: 44rem;
+    margin-block-start: 1.25rem;
+    color: var(--color-text-muted);
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.75;
+}
+
+.testCard {
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 1.2rem;
+    background: var(--color-surface);
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: clamp(1.1rem, 3vw, 1.5rem);
+    border-block-end: 1px solid var(--color-border);
+}
+
+.headingGroup {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.cardIcon,
+.resultIcon {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 0.85rem;
+    background: var(--color-surface-muted);
+    color: var(--color-primary);
+    font-size: 1.15rem;
+}
+
+.cardEyebrow {
+    font-size: 0.65rem;
+}
+
+.cardTitle,
+.passageTitle {
+    margin-block-start: 0.3rem;
+    color: var(--color-text);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.newTestButton,
+.resultBanner button {
+    display: inline-flex;
+    min-height: 2.5rem;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding-inline: 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: var(--color-background);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.newTestButton:hover,
+.resultBanner button:hover {
+    background: var(--color-surface-muted);
+}
+
+.newTestButton svg {
+    width: 0.95rem;
+    height: 0.95rem;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding: 1rem clamp(1.1rem, 3vw, 1.5rem);
+}
+
+.statCard {
+    display: grid;
+    min-width: 0;
+    gap: 0.2rem;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.8rem;
+    background: var(--color-background);
+}
+
+.statLabel {
+    overflow: hidden;
+    color: var(--color-text-muted);
+    font-size: 0.67rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.statValue {
+    color: var(--color-text);
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    font-variant-numeric: tabular-nums;
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+.statUnit {
+    margin-inline-start: 0.12rem;
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.statHint {
+    color: var(--color-text-muted);
+    font-size: 0.65rem;
+}
+
+.progressRow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-inline: clamp(1.1rem, 3vw, 1.5rem);
+}
+
+.progressTrack {
+    height: 0.45rem;
+    flex: 1;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--color-surface-muted);
+}
+
+.progressFill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-primary);
+    transition: width 140ms ease;
+}
+
+.progressLabel {
+    min-width: 2.5rem;
+    color: var(--color-text-muted);
+    font-size: 0.7rem;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+}
+
+.passageSection {
+    padding: clamp(1.1rem, 3vw, 1.5rem);
+}
+
+.passageHeading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block-end: 0.85rem;
+}
+
+.passageTitle {
+    font-size: 0.9rem;
+}
+
+.characterCount {
+    flex: 0 0 auto;
+    color: var(--color-text-muted);
+    font-size: 0.7rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.passageText {
+    min-height: 8.5rem;
+    padding: clamp(1rem, 3vw, 1.35rem);
+    border: 1px solid var(--color-border);
+    border-radius: 0.9rem;
+    background: var(--color-background);
+    color: var(--color-text-muted);
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.pendingCharacter {
+    color: var(--color-text-muted);
+}
+
+.correctCharacter {
+    color: color-mix(in srgb, var(--color-text) 18%, #22a06b);
+}
+
+.incorrectCharacter {
+    border-radius: 0.15rem;
+    background: color-mix(in srgb, #dc3545 18%, transparent);
+    color: color-mix(in srgb, var(--color-text) 20%, #d52d3a);
+    text-decoration: underline wavy;
+    text-decoration-color: #d52d3a;
+    text-underline-offset: 0.2em;
+}
+
+.currentCharacter {
+    border-radius: 0.15rem;
+    background: color-mix(in srgb, var(--color-primary) 18%, transparent);
+    box-shadow: 0 2px 0 var(--color-primary);
+    color: var(--color-text);
+}
+
+.inputLabel {
+    display: block;
+    margin-block: 1rem 0.45rem;
+    color: var(--color-text);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.typingInput {
+    display: block;
+    width: 100%;
+    min-height: 7.5rem;
+    resize: vertical;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.85rem;
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.65;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.typingInput::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.8;
+}
+
+.typingInput:focus-visible,
+.newTestButton:focus-visible,
+.resultBanner button:focus-visible {
+    border-color: var(--color-focus);
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+.typingInput:disabled {
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+.inputFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block-start: 0.75rem;
+}
+
+.statusMessage,
+.keyboardHint {
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+    line-height: 1.5;
+}
+
+.keyboardHint {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.keyboardHint svg {
+    width: 0.9rem;
+    height: 0.9rem;
+}
+
+.resultBanner {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin: 0 clamp(1.1rem, 3vw, 1.5rem) clamp(1.1rem, 3vw, 1.5rem);
+    padding: 1rem;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 32%, var(--color-border));
+    border-radius: 0.9rem;
+    background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
+}
+
+.resultIcon {
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+.resultBanner > div {
+    min-width: 0;
+    flex: 1;
+}
+
+.resultBanner strong {
+    color: var(--color-text);
+    font-size: 0.82rem;
+}
+
+.resultBanner p {
+    margin-block-start: 0.2rem;
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 680px) {
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .resultBanner {
+        flex-wrap: wrap;
+    }
+
+    .resultBanner button {
+        margin-inline-start: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .page {
+        padding-inline: 0.85rem;
+    }
+
+    .cardHeader {
+        align-items: flex-start;
+    }
+
+    .newTestButton {
+        min-height: 2.3rem;
+        gap: 0.35rem;
+        padding-inline: 0.6rem;
+        font-size: 0.7rem;
+    }
+
+    .newTestButton svg {
+        width: 0.85rem;
+        height: 0.85rem;
+    }
+
+    .stats {
+        gap: 0.5rem;
+    }
+
+    .statCard {
+        padding: 0.7rem;
+    }
+
+    .passageHeading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
+    .inputFooter {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .progressFill,
+    .newTestButton,
+    .typingInput {
+        transition: none;
+    }
+}
