@@ -22,3 +22,7 @@
     position: relative;
     min-height: 100%;
 }
+
+.routeContent:has([data-project-navigation]) {
+    padding-block-start: 2.25rem;
+}
