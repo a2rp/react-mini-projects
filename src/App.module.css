@@ -24,5 +24,5 @@
 }
 
 .routeContent:has([data-project-navigation]) {
-    padding-block-start: 2.25rem;
+    padding-block-start: 3.5rem;
 }

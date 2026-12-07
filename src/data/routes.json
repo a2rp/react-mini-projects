@@ -214,6 +214,22 @@
         "breadcrumbParentPath":  "/projects"
     },
     {
+        "path": "/projects/weather-dashboard",
+        "label": "Weather Dashboard",
+        "component": "WeatherDashboard",
+        "icon": "FiCloud",
+        "navigation": "project",
+        "kind": "project",
+        "description": "Check current weather by city or device location and compare a five-day forecast.",
+        "tags": [
+            "Axios",
+            "OpenWeatherMap API",
+            "Geolocation",
+            "Async state"
+        ],
+        "breadcrumbParentPath": "/projects"
+    },
+    {
         "path":  "/legal/privacy-policy",
         "label":  "Privacy Policy",
         "component":  "PrivacyPolicy",

@@ -35,6 +35,9 @@ const routeComponents = {
         () => import("./pages/projects/012-qr-code-generator-scanner"),
     ),
 
+    WeatherDashboard: React.lazy(
+        () => import("./pages/projects/013-weather-dashboard"),
+    ),
     PrivacyPolicy: React.lazy(() => import("./pages/legal/privacyPolicy")),
     TermsOfUse: React.lazy(() => import("./pages/legal/termsOfUse")),
     Disclaimer: React.lazy(() => import("./pages/legal/disclaimer")),
