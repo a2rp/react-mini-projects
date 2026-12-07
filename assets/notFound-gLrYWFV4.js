@@ -1,0 +1,1 @@
+import{ft as e}from"./index-Cekkk7oo.js";var t=e(),n=()=>(0,t.jsx)(`div`,{children:`NotFound`});export{n as default};

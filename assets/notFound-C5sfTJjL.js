@@ -1,1 +1,0 @@
-import{Q as e}from"./index-0Pwxc0uJ.js";var t=e(),n=()=>(0,t.jsx)(`div`,{children:`NotFound`});export{n as default};
