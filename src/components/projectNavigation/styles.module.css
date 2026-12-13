@@ -8,7 +8,8 @@
 
 .list {
     display: flex;
-    width: min(72rem, calc(100% - 2.5rem));
+    width: calc(100% - 2.5rem);
+    max-width: var(--content-max-width);
     min-height: 2.2rem;
     align-items: center;
     justify-content: space-between;

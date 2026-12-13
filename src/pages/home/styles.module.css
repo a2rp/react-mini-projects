@@ -6,7 +6,8 @@
 
 .container {
     display: grid;
-    width: min(100%, 68rem);
+    width: 100%;
+    max-width: var(--content-max-width);
     gap: clamp(4rem, 9vw, 7rem);
     margin-inline: auto;
 }

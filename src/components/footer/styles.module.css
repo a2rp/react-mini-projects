@@ -5,7 +5,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.75rem clamp(1rem, 5vw, 4rem);
+    padding: 0.75rem max(1.25rem, calc((100vw - var(--content-max-width)) / 2 + 1.25rem));
     border-top: 1px solid var(--color-border);
     background: var(--color-background);
     color: var(--color-text-muted);

@@ -7,7 +7,7 @@
     height: var(--header-height, 5rem);
     align-items: center;
     justify-content: space-between;
-    padding-inline: clamp(1rem, 5vw, 4rem);
+    padding-inline: max(1.25rem, calc((100vw - var(--content-max-width)) / 2 + 1.25rem));
     border-bottom: 1px solid color-mix(in srgb, var(--color-border) 75%, transparent);
     background-color: color-mix(in srgb, var(--color-background) 88%, transparent);
     -webkit-backdrop-filter: blur(14px);

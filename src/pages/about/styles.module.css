@@ -5,7 +5,8 @@
 }
 
 .container {
-    width: min(100%, 68rem);
+    width: 100%;
+    max-width: var(--content-max-width);
     margin-inline: auto;
 }
 
