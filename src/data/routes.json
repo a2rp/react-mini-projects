@@ -355,6 +355,18 @@
         "breadcrumbParentPath": "/projects"
     },
     {
+        "path": "/projects/stopwatch",
+        "label": "Stopwatch",
+        "component": "Stopwatch",
+        "icon": "FiClock",
+        "navigation": "project",
+        "kind": "project",
+        "sourcePath": "src/pages/projects/021-stopwatch",
+        "description": "Track elapsed time, record lap splits, and compare fastest, slowest, and average laps in a live stopwatch session.",
+        "tags": ["Timers", "Refs and intervals", "Lap splits", "State cleanup"],
+        "breadcrumbParentPath": "/projects"
+    },
+    {
         "path":  "/legal/privacy-policy",
         "label":  "Privacy Policy",
         "component":  "PrivacyPolicy",
