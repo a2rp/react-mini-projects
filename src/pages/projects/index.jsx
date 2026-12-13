@@ -40,6 +40,7 @@ const projectIcons = {
     FiSun,
     FiType,
     FiActivity,
+    FiSearch,
 };
 
 const projects = routeConfig

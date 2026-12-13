@@ -58,6 +58,7 @@ const navigationIcons = {
     FiCloud,
     FiGithub,
     FiMessageSquare,
+    FiSearch,
     FiSun,
     FiType,
 };

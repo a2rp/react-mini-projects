@@ -276,19 +276,19 @@
         "breadcrumbParentPath": "/projects"
     },
     {
-        "path": "/projects/star-rating-accordion",
-        "label": "Star Rating & Accordion",
-        "component": "StarRatingAccordion",
-        "navLabel": "Star Rating & Accordion",
-        "icon": "FiStar",
+        "path": "/projects/search-autocomplete",
+        "label": "Search Autocomplete",
+        "component": "SearchAutocomplete",
+        "icon": "FiSearch",
         "navigation": "project",
         "kind": "project",
-        "sourcePath": "src/pages/projects/015-star-rating-accordion",
-        "description": "Build reusable, accessible rating and accordion widgets with keyboard navigation and component composition.",
+        "sourcePath": "src/pages/projects/015-search-autocomplete",
+        "description": "Find recipes with debounced API suggestions, keyboard selection, and click-outside behavior powered by reusable custom hooks.",
         "tags": [
-            "Accessible UI",
-            "Reusable components",
-            "Keyboard navigation"
+            "Custom hooks",
+            "Debouncing",
+            "Keyboard navigation",
+            "Axios"
         ],
         "breadcrumbParentPath": "/projects"
     },
