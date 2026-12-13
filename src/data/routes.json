@@ -330,6 +330,19 @@
         "breadcrumbParentPath": "/projects"
     },
     {
+        "path": "/projects/rock-paper-scissors",
+        "label": "Rock Paper Scissors",
+        "navLabel": "RPS Duel",
+        "component": "RockPaperScissors",
+        "icon": "FiTarget",
+        "navigation": "project",
+        "kind": "project",
+        "sourcePath": "src/pages/projects/019-rock-paper-scissors",
+        "description": "Challenge the computer to a quick best-of match, read the round results, and build a winning streak.",
+        "tags": ["Game logic", "Random choice", "Match state", "Conditional UI"],
+        "breadcrumbParentPath": "/projects"
+    },
+    {
         "path":  "/legal/privacy-policy",
         "label":  "Privacy Policy",
         "component":  "PrivacyPolicy",

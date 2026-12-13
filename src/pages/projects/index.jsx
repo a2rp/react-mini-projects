@@ -18,6 +18,7 @@ import {
     FiSun,
     FiType,
     FiStar,
+    FiTarget,
 } from "react-icons/fi";
 import { NavLink } from "react-router-dom";
 import routeConfig from "../../data/routes.json";
@@ -41,6 +42,7 @@ const projectIcons = {
     FiType,
     FiActivity,
     FiSearch,
+    FiTarget,
 };
 
 const projects = routeConfig

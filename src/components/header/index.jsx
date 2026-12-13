@@ -21,6 +21,7 @@ import {
     FiSearch,
     FiStar,
     FiSun,
+    FiTarget,
     FiType,
     FiUser,
     FiX,
@@ -60,6 +61,7 @@ const navigationIcons = {
     FiMessageSquare,
     FiSearch,
     FiSun,
+    FiTarget,
     FiType,
 };
 

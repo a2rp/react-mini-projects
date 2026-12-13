@@ -48,6 +48,9 @@ const routeComponents = {
     KanbanBoard: React.lazy(() => import("./pages/projects/016-kanban-board")),
     DiceArena: React.lazy(() => import("./pages/projects/017-dice-arena")),
     FlipLab: React.lazy(() => import("./pages/projects/018-flip-lab")),
+    RockPaperScissors: React.lazy(
+        () => import("./pages/projects/019-rock-paper-scissors"),
+    ),
     PrivacyPolicy: React.lazy(() => import("./pages/legal/privacyPolicy")),
     TermsOfUse: React.lazy(() => import("./pages/legal/termsOfUse")),
     Disclaimer: React.lazy(() => import("./pages/legal/disclaimer")),
