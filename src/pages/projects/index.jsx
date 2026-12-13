@@ -3,6 +3,7 @@ import {
     FiArrowRight,
     FiActivity,
     FiColumns,
+    FiCode,
     FiCopy,
     FiClock,
     FiCloud,
@@ -24,6 +25,7 @@ import styles from "./styles.module.css";
 
 const projectIcons = {
     FiColumns,
+    FiCode,
     FiCopy,
     FiClock,
     FiCloud,
@@ -124,8 +126,8 @@ const Projects = () => {
             {pageProjects.length > 0 ? (
                 <>
                     <ul className={styles.grid} role="list">
-                        {pageProjects.map(({ title, description, path, icon: Icon, tags }, index) => {
-                            const projectNumber = (activePage - 1) * pageSize + index + 1;
+                        {pageProjects.map(({ title, description, path, icon: Icon, tags, sourcePath }) => {
+                            const projectNumber = Number(sourcePath?.match(/(\d{3})-/)?.[1] ?? 0);
 
                             return (
                                 <li className={styles.card} key={path}>

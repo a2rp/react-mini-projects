@@ -31,6 +31,22 @@
         "kind":  "page"
     },
     {
+        "path": "/projects/hello-world",
+        "label": "Hello World",
+        "component": "HelloWorld",
+        "icon": "FiCode",
+        "navigation": "project",
+        "kind": "project",
+        "sourcePath": "src/pages/projects/000-hello-world",
+        "description": "Build your first React greeting and see how JSX, components, props, and state bring a small interface to life.",
+        "tags": [
+            "React basics",
+            "JSX",
+            "State and props"
+        ],
+        "breadcrumbParentPath": "/projects"
+    },
+    {
         "path":  "/projects/password-generator-strength-validator",
         "label":  "Password Generator \u0026 Strength Validator",
         "navLabel":  "Password Generator",

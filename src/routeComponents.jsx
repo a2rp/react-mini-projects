@@ -4,6 +4,7 @@ const routeComponents = {
     Home: React.lazy(() => import("./pages/home")),
     About: React.lazy(() => import("./pages/about")),
     Projects: React.lazy(() => import("./pages/projects")),
+    HelloWorld: React.lazy(() => import("./pages/projects/000-hello-world")),
     PasswordGenerator: React.lazy(
         () => import("./pages/projects/001-password-generator"),
     ),
