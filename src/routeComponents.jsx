@@ -42,6 +42,7 @@ const routeComponents = {
     GitHubProfileFinder: React.lazy(
         () => import("./pages/projects/014-github-profile-finder"),
     ),
+    StarRatingAccordion: React.lazy(() => import("./pages/projects/015-star-rating-accordion")),
     PrivacyPolicy: React.lazy(() => import("./pages/legal/privacyPolicy")),
     TermsOfUse: React.lazy(() => import("./pages/legal/termsOfUse")),
     Disclaimer: React.lazy(() => import("./pages/legal/disclaimer")),

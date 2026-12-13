@@ -67,7 +67,12 @@ const menuItems = routeConfig
     .map((route) => ({ ...route, icon: navigationIcons[route.icon] }));
 const projectMenuItems = routeConfig
     .filter(({ navigation }) => navigation === "project")
-    .map((route) => ({ ...route, label: route.navLabel || route.label, icon: navigationIcons[route.icon] }));
+    .map((route) => ({
+        ...route,
+        label: route.navLabel || route.label,
+        projectNumber: route.sourcePath?.match(/(\d{3})-/)?.[1] || "",
+        icon: navigationIcons[route.icon],
+    }));
 const projectsRoute = routeConfig.find(({ navigation }) => navigation === "projectIndex");
 const homeRoute = routeConfig.find(({ component }) => component === "Home");
 const isProjectRoute = (pathname) =>
@@ -138,8 +143,9 @@ const Header = () => {
     const drawerRef = useRef(null);
 
     const normalizedSearchQuery = searchQuery.trim().toLowerCase();
-    const matchesSearch = ({ label, navLabel = "", href = "", path = "" }) =>
-        `${label} ${navLabel} ${href} ${path}`.toLowerCase().includes(normalizedSearchQuery);
+    const matchesSearch = ({ label, navLabel = "", href = "", path = "", projectNumber = "" }) =>
+        [label, navLabel, projectNumber, href, path].join(" ").toLowerCase().includes(normalizedSearchQuery);
+
     const filteredMenuItems = menuItems.filter(matchesSearch);
     const filteredProjectItems = projectMenuItems.filter(matchesSearch);
     const showProjectsGroup =
@@ -372,7 +378,7 @@ const Header = () => {
                                                 </div>
                                                 {projectsExpanded && (
                                                     <ul className={styles.projectSubnav} id="project-subnav" role="list">
-                                                        {filteredProjectItems.map(({ label, path, icon: Icon }) => (
+                                                        {filteredProjectItems.map(({ label, path, icon: Icon, projectNumber }) => (
                                                             <li key={path}>
                                                                 <NavLink
                                                                     className={styles.navLink + " " + styles.projectChildLink}
@@ -383,7 +389,10 @@ const Header = () => {
                                                                     <span className={styles.navLinkLabel}>
                                                                         <Icon aria-hidden="true" />
                                                                         <span className={styles.navLinkCopy}>
-                                                                            <span>{label}</span>
+                                                                            <span className={styles.projectTitle}>
+                                                                                <span className={styles.projectNumber}>{projectNumber}</span>
+                                                                                <span>{label}</span>
+                                                                            </span>
                                                                             <span className={styles.navLinkUrl}>{path}</span>
                                                                         </span>
                                                                     </span>

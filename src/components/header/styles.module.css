@@ -350,6 +350,28 @@
     gap: 0.125rem;
 }
 
+.projectTitle {
+    display: flex;
+    min-width: 0;
+    align-items: baseline;
+    gap: 0.45rem;
+}
+
+.projectTitle > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.projectNumber {
+    flex: 0 0 auto;
+    color: var(--color-text-muted);
+    font-size: 0.65rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+
 .navLinkUrl {
     color: var(--color-text-muted);
     font-size: 0.7rem;

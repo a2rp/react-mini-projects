@@ -276,6 +276,23 @@
         "breadcrumbParentPath": "/projects"
     },
     {
+        "path": "/projects/star-rating-accordion",
+        "label": "Star Rating & Accordion",
+        "component": "StarRatingAccordion",
+        "navLabel": "Star Rating & Accordion",
+        "icon": "FiStar",
+        "navigation": "project",
+        "kind": "project",
+        "sourcePath": "src/pages/projects/015-star-rating-accordion",
+        "description": "Build reusable, accessible rating and accordion widgets with keyboard navigation and component composition.",
+        "tags": [
+            "Accessible UI",
+            "Reusable components",
+            "Keyboard navigation"
+        ],
+        "breadcrumbParentPath": "/projects"
+    },
+    {
         "path":  "/legal/privacy-policy",
         "label":  "Privacy Policy",
         "component":  "PrivacyPolicy",
