@@ -11,9 +11,9 @@ import ReactConcepts from "../../../components/reactConcepts";
 import styles from "./styles.module.css";
 
 const MOVES = [
-    { id: "rock", label: "Rock", emoji: "âœŠ", beats: "Scissors" },
-    { id: "paper", label: "Paper", emoji: "âœ‹", beats: "Rock" },
-    { id: "scissors", label: "Scissors", emoji: "âœŒï¸", beats: "Paper" },
+    { id: "rock", label: "Rock", symbol: "R", beats: "Scissors" },
+    { id: "paper", label: "Paper", symbol: "P", beats: "Rock" },
+    { id: "scissors", label: "Scissors", symbol: "S", beats: "Paper" },
 ];
 const BEST_OF_OPTIONS = [3, 5, 7];
 const HISTORY_LIMIT = 7;
@@ -222,7 +222,7 @@ const RockPaperScissors = () => {
                             <div className={styles.contender}>
                                 <span className={styles.contenderLabel}>YOUR MOVE</span>
                                 <div className={styles.moveDisplay} data-active={playerMove ? "true" : "false"}>
-                                    {playerMoveInfo ? <span className={styles.moveEmoji} aria-hidden="true">{playerMoveInfo.emoji}</span> : <span className={styles.moveQuestion} aria-hidden="true">?</span>}
+                                    {playerMoveInfo ? <span className={styles.moveSymbol} aria-hidden="true">{playerMoveInfo.symbol}</span> : <span className={styles.moveQuestion} aria-hidden="true">?</span>}
                                 </div>
                                 <strong>{playerMoveInfo?.label || "You"}</strong>
                             </div>
@@ -230,7 +230,7 @@ const RockPaperScissors = () => {
                             <div className={styles.contender}>
                                 <span className={styles.contenderLabel}>COMPUTER</span>
                                 <div className={styles.moveDisplay} data-active={computerMove ? "true" : "false"}>
-                                    {computerMoveInfo ? <span className={styles.moveEmoji} aria-hidden="true">{computerMoveInfo.emoji}</span> : isBusy ? <span className={styles.thinkingSpinner} aria-hidden="true" /> : <span className={styles.moveQuestion} aria-hidden="true">?</span>}
+                                    {computerMoveInfo ? <span className={styles.moveSymbol} aria-hidden="true">{computerMoveInfo.symbol}</span> : isBusy ? <span className={styles.thinkingSpinner} aria-hidden="true" /> : <span className={styles.moveQuestion} aria-hidden="true">?</span>}
                                 </div>
                                 <strong>{computerMoveInfo?.label || (isBusy ? "Choosing..." : "Waiting")}</strong>
                             </div>
@@ -271,7 +271,7 @@ const RockPaperScissors = () => {
                                     aria-pressed={playerMove === move.id}
                                     onClick={() => playRound(move.id)}
                                 >
-                                    <span className={styles.choiceEmoji} aria-hidden="true">{move.emoji}</span>
+                                    <span className={styles.choiceSymbol} aria-hidden="true">{move.symbol}</span>
                                     <span className={styles.choiceCopy}><strong>{move.label}</strong><small>Beats {move.beats}</small></span>
                                     <span className={styles.choiceShortcut} aria-hidden="true">{move.id === "rock" ? "R" : move.id === "paper" ? "P" : "S"}</span>
                                 </button>
@@ -307,16 +307,16 @@ const RockPaperScissors = () => {
                                 return (
                                     <li className={styles.historyItem} key={item.id}>
                                         <span className={styles.historyRound}>R{String(item.round).padStart(2, "0")}</span>
-                                        <span className={styles.historyMove}><i aria-hidden="true">{player.emoji}</i> {player.label}</span>
+                                        <span className={styles.historyMove}><i aria-hidden="true">{player.symbol}</i> {player.label}</span>
                                         <span className={styles.historyVs}>vs</span>
-                                        <span className={styles.historyMove}><i aria-hidden="true">{computer.emoji}</i> {computer.label}</span>
+                                        <span className={styles.historyMove}><i aria-hidden="true">{computer.symbol}</i> {computer.label}</span>
                                         <span className={styles.historyResult} data-result={item.result}>{item.result === "win" ? "Win" : item.result === "loss" ? "Loss" : "Draw"}</span>
                                     </li>
                                 );
                             })}
                         </ol>
                     ) : (
-                        <div className={styles.historyEmpty}><span aria-hidden="true">R Â· P Â· S</span><p>Your rounds will appear here.</p><small>Choose a move to begin the duel.</small></div>
+                        <div className={styles.historyEmpty}><span aria-hidden="true">R / P / S</span><p>Your rounds will appear here.</p><small>Choose a move to begin the duel.</small></div>
                     )}
                 </section>
                 <p className={styles.srOnly} role="status" aria-live="polite">{announcement}</p>
