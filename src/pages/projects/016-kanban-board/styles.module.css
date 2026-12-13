@@ -1,0 +1,108 @@
+.page { min-height: 100%; padding: clamp(3rem, 7vw, 5rem) 1.25rem; background: var(--color-background); }
+.container { display: grid; width: 100%; max-width: var(--content-max-width); gap: clamp(2rem, 5vw, 3rem); margin-inline: auto; }
+.hero { max-width: 54rem; }
+.eyebrow, .cardEyebrow { color: var(--color-text-muted); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em; }
+.title { margin-block-start: 0.9rem; color: var(--color-text); font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 750; letter-spacing: -0.065em; line-height: 1; }
+.intro { max-width: 46rem; margin-block-start: 1.15rem; color: var(--color-text-muted); font-size: clamp(1rem, 2vw, 1.15rem); line-height: 1.75; }
+.boardSection { display: grid; gap: 1.2rem; min-width: 0; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--color-border); border-radius: 1.2rem; background: var(--color-surface); }
+.boardHeader { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.boardTitle { margin-block-start: 0.3rem; color: var(--color-text); font-size: 1.3rem; font-weight: 700; }
+.boardActions, .formActions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; }
+.primaryButton, .secondaryButton { display: inline-flex; min-height: 2.55rem; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.55rem 0.85rem; border: 1px solid var(--color-border); border-radius: 0.7rem; font: inherit; font-size: 0.78rem; font-weight: 650; cursor: pointer; transition: background 140ms ease, border-color 140ms ease, transform 140ms ease; }
+.primaryButton { border-color: var(--color-text); background: var(--color-text); color: var(--color-background); }
+.primaryButton:hover { transform: translateY(-1px); opacity: 0.9; }
+.secondaryButton { background: var(--color-background); color: var(--color-text); }
+.secondaryButton:hover { background: var(--color-surface-muted); }
+.primaryButton svg, .secondaryButton svg { width: 0.95rem; height: 0.95rem; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; }
+.stats > div { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.75rem 0.9rem; border: 1px solid var(--color-border); border-radius: 0.8rem; background: var(--color-background); }
+.stats span { color: var(--color-text-muted); font-size: 0.75rem; }
+.stats strong { color: var(--color-text); font-size: 1rem; font-variant-numeric: tabular-nums; }
+.taskForm { display: grid; gap: 1rem; padding: clamp(1rem, 2.5vw, 1.35rem); border: 1px solid var(--color-border); border-radius: 0.95rem; background: var(--color-background); }
+.formHeading { display: flex; justify-content: space-between; gap: 1rem; }
+.formHeading h3 { margin-block-start: 0.3rem; color: var(--color-text); font-size: 1rem; }
+.formClose { display: grid; width: 2rem; height: 2rem; place-items: center; border: 1px solid var(--color-border); border-radius: 0.6rem; background: var(--color-surface); color: var(--color-text-muted); cursor: pointer; }
+.field { display: grid; gap: 0.4rem; color: var(--color-text); font-size: 0.75rem; font-weight: 650; }
+.field small { margin-inline-start: 0.25rem; color: var(--color-text-muted); font-size: 0.7rem; font-weight: 400; }
+.field input, .field textarea, .field select { width: 100%; min-height: 2.7rem; padding: 0.7rem 0.8rem; border: 1px solid var(--color-border); border-radius: 0.65rem; outline: none; background: var(--color-surface); color: var(--color-text); font: inherit; font-size: 0.82rem; }
+.field textarea { resize: vertical; line-height: 1.5; }
+.field input:focus, .field textarea:focus, .field select:focus { border-color: var(--color-text-muted); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-text-muted) 18%, transparent); }
+.field input::placeholder, .field textarea::placeholder { color: var(--color-text-muted); opacity: 0.7; }
+.formRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+.formActions { justify-content: flex-end; }
+.board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 0.8rem; min-width: 0; }
+.column { min-width: 0; min-height: 19rem; overflow: hidden; border: 1px solid var(--color-border); border-radius: 0.9rem; background: var(--color-background); transition: border-color 140ms ease, background 140ms ease; }
+.columnDragOver { border-color: var(--column-color); background: color-mix(in srgb, var(--column-color) 6%, var(--color-background)); }
+.columnHeader { display: flex; min-height: 3.5rem; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.7rem 0.8rem; border-block-end: 1px solid var(--color-border); }
+.columnTitleWrap { display: flex; min-width: 0; align-items: center; gap: 0.5rem; }
+.columnDot { width: 0.58rem; height: 0.58rem; flex: 0 0 auto; border-radius: 50%; background: var(--column-color); box-shadow: 0 0 0 0.22rem color-mix(in srgb, var(--column-color) 16%, transparent); }
+.columnTitleWrap h3 { overflow: hidden; color: var(--color-text); font-size: 0.82rem; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.taskCount { display: grid; min-width: 1.45rem; height: 1.45rem; place-items: center; border: 1px solid var(--color-border); border-radius: 999px; color: var(--color-text-muted); font-size: 0.65rem; font-variant-numeric: tabular-nums; }
+.columnAdd { display: grid; width: 1.9rem; height: 1.9rem; flex: 0 0 auto; place-items: center; border: 1px solid transparent; border-radius: 0.5rem; background: transparent; color: var(--color-text-muted); cursor: pointer; }
+.columnAdd:hover { border-color: var(--color-border); background: var(--color-surface-muted); color: var(--color-text); }
+.taskList { display: grid; min-height: 14rem; align-content: start; gap: 0.6rem; padding: 0.65rem; }
+.taskCard { min-width: 0; padding: 0.8rem; border: 1px solid var(--color-border); border-radius: 0.75rem; background: var(--color-surface); box-shadow: 0 0.2rem 0.7rem rgb(0 0 0 / 5%); cursor: grab; transition: opacity 140ms ease, border-color 140ms ease, transform 140ms ease; }
+.taskCard:active { cursor: grabbing; }
+.taskCard:hover { border-color: color-mix(in srgb, var(--column-color) 50%, var(--color-border)); transform: translateY(-1px); }
+.taskCard[data-dragging="true"] { opacity: 0.42; }
+.taskTopline { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-block-end: 0.6rem; }
+.dragHint { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--color-text-muted); font-size: 0.62rem; }
+.dragHint svg { width: 0.7rem; height: 0.7rem; }
+.priority { padding: 0.23rem 0.45rem; border: 1px solid var(--color-border); border-radius: 999px; color: var(--color-text-muted); font-size: 0.62rem; font-weight: 650; }
+.priority[data-priority="high"] { border-color: color-mix(in srgb, #e05d58 36%, var(--color-border)); background: color-mix(in srgb, #e05d58 10%, var(--color-surface)); color: #d85c58; }
+.priority[data-priority="medium"] { border-color: color-mix(in srgb, #d59a2d 35%, var(--color-border)); background: color-mix(in srgb, #d59a2d 10%, var(--color-surface)); color: #bd8421; }
+.taskCard h4 { color: var(--color-text); font-size: 0.82rem; font-weight: 700; line-height: 1.45; }
+.taskDescription { margin-block-start: 0.35rem; color: var(--color-text-muted); font-size: 0.72rem; line-height: 1.55; }
+.taskFooter { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-block-start: 0.75rem; padding-block-start: 0.6rem; border-block-start: 1px solid var(--color-border); }
+.taskActions { display: inline-flex; align-items: center; gap: 0.18rem; }
+.taskActions button { display: grid; width: 1.65rem; height: 1.65rem; place-items: center; border: 1px solid transparent; border-radius: 0.4rem; background: transparent; color: var(--color-text-muted); cursor: pointer; }
+.taskActions button:hover:not(:disabled) { border-color: var(--color-border); background: var(--color-surface-muted); color: var(--color-text); }
+.taskActions button:disabled { cursor: not-allowed; opacity: 0.35; }
+.taskActions button svg { width: 0.8rem; height: 0.8rem; }
+.taskActions .deleteButton:hover:not(:disabled) { border-color: color-mix(in srgb, #d85c58 35%, var(--color-border)); color: #d85c58; }
+.taskStatus { display: inline-flex; min-width: 0; align-items: center; gap: 0.25rem; color: var(--color-text-muted); font-size: 0.62rem; }
+.taskStatus svg { width: 0.75rem; height: 0.75rem; flex: 0 0 auto; color: var(--column-color); }
+.emptyColumn { display: grid; min-height: 8rem; align-content: center; justify-items: center; gap: 0.45rem; border: 1px dashed var(--color-border); border-radius: 0.7rem; color: var(--color-text-muted); }
+.emptyColumn span { display: grid; width: 1.8rem; height: 1.8rem; place-items: center; border: 1px solid var(--color-border); border-radius: 50%; }
+.emptyColumn svg { width: 0.85rem; height: 0.85rem; }
+.emptyColumn p { font-size: 0.72rem; }
+.boardHint { color: var(--color-text-muted); font-size: 0.72rem; line-height: 1.6; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+@media (max-width: 760px) {
+    .boardHeader { align-items: flex-start; flex-direction: column; }
+    .board { grid-template-columns: 1fr; }
+    .column { min-height: 0; }
+    .taskList { min-height: 7rem; }
+}
+@media (max-width: 480px) {
+    .page { padding-inline: 1rem; }
+    .boardSection { padding: 0.85rem; }
+    .boardActions { width: 100%; }
+    .boardActions button { flex: 1; }
+    .stats > div { align-items: flex-start; flex-direction: column-reverse; }
+    .formRow { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .primaryButton, .taskCard, .column { transition: none; }
+}
+.deleteOverlay { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 1rem; }
+.deleteBackdrop { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: rgb(0 0 0 / 62%); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); cursor: default; }
+.deleteDialog { position: relative; z-index: 1; width: min(30rem, 100%); max-height: calc(100dvh - 2rem); overflow: auto; border: 1px solid var(--color-border); border-radius: 1.2rem; background: var(--color-surface); color: var(--color-text); box-shadow: 0 2rem 6rem rgb(0 0 0 / 38%); animation: dialogEnter 160ms ease-out; }
+@keyframes dialogEnter { from { opacity: 0; transform: translateY(0.55rem) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.deleteDialogCard { padding: clamp(1.25rem, 5vw, 1.8rem); }
+.deleteDialogTop { display: flex; align-items: center; justify-content: space-between; margin-block-end: 1.25rem; }
+.deleteDialogIcon { display: grid; width: 3rem; height: 3rem; place-items: center; border: 1px solid color-mix(in srgb, #d84b4b 28%, var(--color-border)); border-radius: 0.9rem; background: color-mix(in srgb, #d84b4b 10%, var(--color-surface)); color: #d84b4b; }
+.deleteDialogIcon svg { width: 1.2rem; height: 1.2rem; }
+.deleteDialogClose { display: grid; width: 2.4rem; height: 2.4rem; place-items: center; border: 1px solid var(--color-border); border-radius: 50%; background: transparent; color: var(--color-text-muted); cursor: pointer; }
+.deleteDialogClose:hover { background: var(--color-surface-muted); color: var(--color-text); }
+.deleteDialogClose svg { width: 1rem; height: 1rem; }
+.deleteDialogTitle { margin-block-start: 0.45rem; color: var(--color-text); font-size: clamp(1.35rem, 4vw, 1.7rem); font-weight: 750; letter-spacing: -0.04em; }
+.deleteDialogDescription { margin-block-start: 0.65rem; color: var(--color-text-muted); font-size: 0.86rem; line-height: 1.65; overflow-wrap: anywhere; }
+.deleteDialogDescription strong { color: var(--color-text); font-weight: 700; }
+.deleteDialogActions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.6rem; margin-block-start: 1.4rem; }
+.deleteConfirmButton { display: inline-flex; min-height: 2.55rem; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.55rem 0.85rem; border: 1px solid #b42318; border-radius: 0.7rem; background: #b42318; color: #fff; font: inherit; font-size: 0.78rem; font-weight: 680; cursor: pointer; transition: background 140ms ease, transform 140ms ease; }
+.deleteConfirmButton:hover { transform: translateY(-1px); background: #912018; }
+.deleteConfirmButton svg { width: 0.9rem; height: 0.9rem; }
+.deleteDialogClose:focus-visible, .deleteConfirmButton:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+@media (max-width: 30rem) { .deleteDialogActions { flex-direction: column-reverse; } .deleteDialogActions button { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .deleteDialog { animation: none; } .deleteConfirmButton { transition: none; } }

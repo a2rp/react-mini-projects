@@ -293,6 +293,18 @@
         "breadcrumbParentPath": "/projects"
     },
     {
+        "path": "/projects/kanban-board",
+        "label": "Kanban Board",
+        "component": "KanbanBoard",
+        "icon": "FiColumns",
+        "navigation": "project",
+        "kind": "project",
+        "sourcePath": "src/pages/projects/016-kanban-board",
+        "description": "Organize tasks across draggable columns, reorder cards, and practice immutable updates to nested React state.",
+        "tags": ["Drag and drop", "Nested state", "Immutable updates", "Local storage"],
+        "breadcrumbParentPath": "/projects"
+    },
+    {
         "path":  "/legal/privacy-policy",
         "label":  "Privacy Policy",
         "component":  "PrivacyPolicy",
