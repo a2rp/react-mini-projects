@@ -39,7 +39,7 @@
 .contenderLabel { color: #aaa9a5; font-size: 0.56rem; font-weight: 750; letter-spacing: 0.16em; }
 .moveDisplay { display: grid; width: clamp(5.5rem, 12vw, 7.25rem); aspect-ratio: 1; place-items: center; border: 1px solid rgb(255 255 255 / 13%); border-radius: 1.6rem; background: linear-gradient(145deg, rgb(255 255 255 / 8%), rgb(255 255 255 / 2%)); box-shadow: inset 0 1px rgb(255 255 255 / 7%), 0 1rem 2.4rem rgb(0 0 0 / 22%); transition: border-color 160ms ease, transform 160ms ease, background 160ms ease; }
 .moveDisplay[data-active="true"] { transform: translateY(-2px); border-color: rgb(211 167 106 / 54%); background: radial-gradient(circle at 50% 34%, rgb(211 167 106 / 22%), rgb(255 255 255 / 3%) 70%); }
-.moveSymbol { font-size: clamp(2.65rem, 6vw, 3.6rem); line-height: 1; filter: drop-shadow(0 0.35rem 0.6rem rgb(0 0 0 / 22%)); }
+.moveGlyph { width: clamp(2.65rem, 6vw, 3.6rem); height: clamp(2.65rem, 6vw, 3.6rem); color: #e4bd83; filter: drop-shadow(0 0.35rem 0.6rem rgb(0 0 0 / 22%)); }
 .moveQuestion { color: #5d5e60; font-size: 2.8rem; font-weight: 300; line-height: 1; }
 .contender > strong { color: #f5f4f1; font-size: 0.82rem; }
 .versus { position: relative; display: grid; width: 3rem; aspect-ratio: 1; place-items: center; border: 1px solid rgb(255 255 255 / 13%); border-radius: 50%; background: rgb(0 0 0 / 20%); color: #d3a76a; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em; }
@@ -62,7 +62,8 @@
 .moveButton:focus-visible, .resetButton:focus-visible, .lengthButton:focus-visible, .playAgainButton:focus-visible { outline: 2px solid #e4bd83; outline-offset: 3px; }
 .moveButton:disabled { cursor: not-allowed; opacity: 0.5; }
 .moveButtonSelected { border-color: rgb(211 167 106 / 60%); background: rgb(211 167 106 / 10%); }
-.choiceSymbol { display: grid; width: 2.35rem; height: 2.35rem; flex: 0 0 auto; place-items: center; border: 1px solid rgb(255 255 255 / 12%); border-radius: 0.65rem; background: rgb(0 0 0 / 15%); font-size: 1.3rem; }
+.choiceIcon { display: grid; width: 2.35rem; height: 2.35rem; flex: 0 0 auto; place-items: center; border: 1px solid rgb(255 255 255 / 12%); border-radius: 0.65rem; background: rgb(0 0 0 / 15%); color: #e4bd83; }
+.choiceIcon svg { width: 1.3rem; height: 1.3rem; }
 .choiceCopy { display: grid; min-width: 0; gap: 0.18rem; }
 .choiceCopy strong { color: #f4f3ef; font-size: 0.72rem; }
 .choiceCopy small { color: #a9a8a4; font-size: 0.58rem; }
@@ -87,13 +88,14 @@
 .historyItem { display: grid; grid-template-columns: 2.8rem minmax(0, 1fr) 1.2rem minmax(0, 1fr) 3.5rem; align-items: center; gap: 0.65rem; padding: 0.55rem 0.7rem; border: 1px solid var(--color-border); border-radius: 0.7rem; background: var(--color-background); }
 .historyRound { color: var(--color-text-muted); font-size: 0.61rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .historyMove { display: inline-flex; min-width: 0; align-items: center; gap: 0.35rem; color: var(--color-text); font-size: 0.66rem; font-weight: 600; }
-.historyMove i { font-size: 0.9rem; font-style: normal; }
+.historyMove svg { width: 0.9rem; height: 0.9rem; flex: 0 0 auto; color: var(--color-primary); }
 .historyVs { color: var(--color-text-muted); font-size: 0.57rem; text-align: center; }
 .historyResult { padding: 0.3rem 0.45rem; border: 1px solid var(--color-border); border-radius: 999px; color: var(--color-text-muted); font-size: 0.56rem; font-weight: 700; text-align: center; }
 .historyResult[data-result="win"] { border-color: rgb(107 163 119 / 35%); background: rgb(107 163 119 / 10%); color: #79a984; }
 .historyResult[data-result="loss"] { border-color: rgb(183 99 90 / 35%); background: rgb(183 99 90 / 10%); color: #b87670; }
 .historyEmpty { display: grid; min-height: 7rem; align-content: center; justify-items: center; gap: 0.35rem; padding: 1rem; color: var(--color-text-muted); text-align: center; }
-.historyEmpty > span { color: var(--color-primary); font-size: 1.1rem; font-weight: 750; letter-spacing: 0.15em; }
+.emptyMoves { display: flex; align-items: center; gap: 0.65rem; color: var(--color-primary); }
+.emptyMoves svg { width: 1.3rem; height: 1.3rem; }
 .historyEmpty p { font-size: 0.73rem; }
 .historyEmpty small { font-size: 0.63rem; }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
