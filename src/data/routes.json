@@ -343,6 +343,18 @@
         "breadcrumbParentPath": "/projects"
     },
     {
+        "path": "/projects/guess-the-number",
+        "label": "Guess the Number",
+        "component": "GuessTheNumber",
+        "icon": "FiTarget",
+        "navigation": "project",
+        "kind": "project",
+        "sourcePath": "src/pages/projects/020-guess-the-number",
+        "description": "Find a hidden number with higher and lower clues, manage limited attempts, and track your best round.",
+        "tags": ["Number game", "Controlled inputs", "Conditional feedback", "Game state"],
+        "breadcrumbParentPath": "/projects"
+    },
+    {
         "path":  "/legal/privacy-policy",
         "label":  "Privacy Policy",
         "component":  "PrivacyPolicy",

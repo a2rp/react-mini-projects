@@ -51,6 +51,7 @@ const routeComponents = {
     RockPaperScissors: React.lazy(
         () => import("./pages/projects/019-rock-paper-scissors"),
     ),
+    GuessTheNumber: React.lazy(() => import("./pages/projects/020-guess-the-number")),
     PrivacyPolicy: React.lazy(() => import("./pages/legal/privacyPolicy")),
     TermsOfUse: React.lazy(() => import("./pages/legal/termsOfUse")),
     Disclaimer: React.lazy(() => import("./pages/legal/disclaimer")),
