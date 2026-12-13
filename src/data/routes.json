@@ -317,6 +317,19 @@
         "breadcrumbParentPath": "/projects"
     },
     {
+        "path": "/projects/flip-lab",
+        "label": "Flip Lab",
+        "navLabel": "Coin Flip",
+        "component": "FlipLab",
+        "icon": "FiActivity",
+        "navigation": "project",
+        "kind": "project",
+        "sourcePath": "src/pages/projects/018-flip-lab",
+        "description": "Call heads or tails, flip one coin or a whole batch, and keep an eye on streaks and results.",
+        "tags": ["Coin flips", "Batch simulation", "Streak tracking", "Probability"],
+        "breadcrumbParentPath": "/projects"
+    },
+    {
         "path":  "/legal/privacy-policy",
         "label":  "Privacy Policy",
         "component":  "PrivacyPolicy",
