@@ -46,6 +46,7 @@ const routeComponents = {
         () => import("./pages/projects/015-search-autocomplete"),
     ),
     KanbanBoard: React.lazy(() => import("./pages/projects/016-kanban-board")),
+    DiceArena: React.lazy(() => import("./pages/projects/017-dice-arena")),
     PrivacyPolicy: React.lazy(() => import("./pages/legal/privacyPolicy")),
     TermsOfUse: React.lazy(() => import("./pages/legal/termsOfUse")),
     Disclaimer: React.lazy(() => import("./pages/legal/disclaimer")),

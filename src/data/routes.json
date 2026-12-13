@@ -305,6 +305,18 @@
         "breadcrumbParentPath": "/projects"
     },
     {
+        "path": "/projects/dice-arena",
+        "label": "Dice Arena",
+        "component": "DiceArena",
+        "icon": "FiLayers",
+        "navigation": "project",
+        "kind": "project",
+        "sourcePath": "src/pages/projects/017-dice-arena",
+        "description": "Roll a custom set of dice, hold the faces you want to keep, and track your best totals and recent throws.",
+        "tags": ["Dice game", "Interactive state", "Randomization", "Roll history"],
+        "breadcrumbParentPath": "/projects"
+    },
+    {
         "path":  "/legal/privacy-policy",
         "label":  "Privacy Policy",
         "component":  "PrivacyPolicy",
