@@ -1,0 +1,622 @@
+.page {
+    min-height: 100%;
+    padding: clamp(3rem, 7vw, 5rem) 1.25rem;
+    background: var(--color-background);
+}
+
+.container {
+    display: grid;
+    width: 100%;
+    max-width: var(--content-max-width);
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+    margin-inline: auto;
+}
+
+.hero {
+    max-width: 54rem;
+}
+
+.eyebrow,
+.cardEyebrow {
+    color: var(--color-text-muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.title {
+    margin-block-start: 0.9rem;
+    color: var(--color-text);
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 750;
+    letter-spacing: -0.065em;
+    line-height: 1;
+}
+
+.intro {
+    max-width: 47rem;
+    margin-block-start: 1.15rem;
+    color: var(--color-text-muted);
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.75;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(20rem, 0.8fr);
+    align-items: start;
+    gap: 1rem;
+}
+
+.editorCard,
+.analysisCard {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 1.15rem;
+    background: var(--color-surface);
+}
+
+.cardHeader {
+    display: flex;
+    min-height: 5.2rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: clamp(1rem, 3vw, 1.3rem);
+    border-block-end: 1px solid var(--color-border);
+}
+
+.headingGroup {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.iconBox {
+    display: grid;
+    width: 2.65rem;
+    height: 2.65rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 0.8rem;
+    background: var(--color-surface-muted);
+    color: var(--color-primary);
+}
+
+.iconBox svg {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.cardEyebrow {
+    font-size: 0.62rem;
+}
+
+.cardTitle {
+    margin-block-start: 0.3rem;
+    color: var(--color-text);
+    font-size: 1rem;
+    font-weight: 720;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.4rem;
+}
+
+.actionButton {
+    display: inline-flex;
+    min-height: 2.35rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding-inline: 0.65rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.65rem;
+    background: var(--color-background);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.66rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
+}
+
+.actionButton:hover:not(:disabled) {
+    transform: translateY(-1px);
+    border-color: var(--color-text-muted);
+    background: var(--color-surface-muted);
+}
+
+.actionButton:focus-visible,
+.goalHeader select:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+.actionButton:disabled {
+    cursor: not-allowed;
+    opacity: 0.42;
+}
+
+.actionButton svg {
+    width: 0.82rem;
+    height: 0.82rem;
+}
+
+.editorBody {
+    padding: clamp(1rem, 3vw, 1.3rem);
+}
+
+.inputLabel {
+    display: block;
+    margin-block-end: 0.55rem;
+    color: var(--color-text);
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.textarea {
+    display: block;
+    width: 100%;
+    min-height: 22rem;
+    resize: vertical;
+    padding: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.8rem;
+    outline: none;
+    background: var(--color-background);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.textarea::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.72;
+}
+
+.textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 16%, transparent);
+}
+
+.editorFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block-start: 0.7rem;
+}
+
+.editorHint,
+.characterTotal {
+    color: var(--color-text-muted);
+    font-size: 0.65rem;
+}
+
+.characterTotal {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.feedback {
+    min-height: 1.1rem;
+    margin-block-start: 0.4rem;
+    color: var(--color-primary);
+    font-size: 0.66rem;
+}
+
+.analysisBody {
+    display: grid;
+    gap: 1.1rem;
+    padding: clamp(1rem, 3vw, 1.3rem);
+}
+
+.liveBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.35rem 0.55rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    color: var(--color-text-muted);
+    font-size: 0.54rem;
+    font-weight: 750;
+    letter-spacing: 0.1em;
+}
+
+.liveBadge i {
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 50%;
+    background: #62b984;
+    box-shadow: 0 0 0 3px rgb(98 185 132 / 12%);
+}
+
+.wordSummary {
+    display: grid;
+    min-height: 9rem;
+    align-content: center;
+    justify-items: center;
+    padding: 1rem;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 30%, var(--color-border));
+    border-radius: 0.9rem;
+    background: color-mix(in srgb, var(--color-primary) 7%, var(--color-background));
+    text-align: center;
+}
+
+.summaryLabel {
+    color: var(--color-text-muted);
+    font-size: 0.6rem;
+    font-weight: 750;
+    letter-spacing: 0.14em;
+}
+
+.wordValue {
+    margin-block-start: 0.15rem;
+    color: var(--color-text);
+    font-size: clamp(3rem, 6vw, 4.2rem);
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.07em;
+    line-height: 1.1;
+}
+
+.wordCaption {
+    color: var(--color-text-muted);
+    font-size: 0.68rem;
+}
+
+.readingTime {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.8rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.8rem;
+    background: var(--color-background);
+}
+
+.readingIcon,
+.metricIcon {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    color: var(--color-primary);
+}
+
+.readingIcon {
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.7rem;
+    background: var(--color-surface-muted);
+}
+
+.readingIcon svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.readingTime > div {
+    display: grid;
+    gap: 0.15rem;
+}
+
+.readingLabel {
+    color: var(--color-text-muted);
+    font-size: 0.6rem;
+}
+
+.readingTime strong {
+    color: var(--color-text);
+    font-size: 0.76rem;
+}
+
+.goalBlock {
+    display: grid;
+    gap: 0.55rem;
+}
+
+.goalHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.7rem;
+}
+
+.goalHeader label {
+    color: var(--color-text);
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.goalHeader select {
+    min-height: 2.15rem;
+    padding: 0 0.55rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.6rem;
+    background: var(--color-background);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.65rem;
+}
+
+.progressTrack {
+    height: 0.55rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--color-surface-muted);
+}
+
+.progressTrack span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-primary);
+    transition: width 180ms ease;
+}
+
+.goalCaption {
+    color: var(--color-text-muted);
+    font-size: 0.6rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.metricGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+}
+
+.metric {
+    display: grid;
+    min-width: 0;
+    min-height: 5.2rem;
+    grid-template-columns: 1.1rem minmax(0, 1fr);
+    align-content: center;
+    align-items: center;
+    gap: 0.2rem 0.45rem;
+    padding: 0.7rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: var(--color-background);
+}
+
+.metricIcon {
+    grid-row: span 2;
+}
+
+.metricIcon svg {
+    width: 0.9rem;
+    height: 0.9rem;
+}
+
+.metricLabel {
+    overflow: hidden;
+    color: var(--color-text-muted);
+    font-size: 0.56rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.metricValue {
+    overflow: hidden;
+    color: var(--color-text);
+    font-size: 0.88rem;
+    font-variant-numeric: tabular-nums;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.note {
+    padding-block-start: 0.8rem;
+    border-block-start: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 0.62rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 64rem) {
+    .workspace {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .analysisBody {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+
+    .wordSummary,
+    .note {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 40rem) {
+    .page {
+        padding-inline: 1rem;
+    }
+
+    .cardHeader {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .analysisBody {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wordSummary,
+    .note {
+        grid-column: auto;
+    }
+
+    .textarea {
+        min-height: 17rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .actionButton,
+    .progressTrack span {
+        transition: none;
+    }
+}
+
+.modalOverlay {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow-y: auto;
+    padding: 1.25rem;
+    background: rgb(0 0 0 / 66%);
+    backdrop-filter: blur(7px);
+    animation: overlayIn 150ms ease-out;
+}
+
+.confirmDialog {
+    width: min(100%, 27rem);
+    padding: clamp(1.25rem, 4vw, 1.75rem);
+    border: 1px solid var(--color-border);
+    border-radius: 1.15rem;
+    background: var(--color-surface);
+    box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 42%);
+    animation: dialogIn 170ms ease-out;
+}
+
+.confirmIcon {
+    display: grid;
+    width: 2.8rem;
+    height: 2.8rem;
+    place-items: center;
+    margin-block-end: 1.1rem;
+    border: 1px solid color-mix(in srgb, #dc7a7a 34%, var(--color-border));
+    border-radius: 0.85rem;
+    background: color-mix(in srgb, #dc7a7a 10%, var(--color-surface));
+    color: #d98780;
+}
+
+.confirmIcon svg {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.modalEyebrow {
+    color: var(--color-text-muted);
+    font-size: 0.6rem;
+    font-weight: 750;
+    letter-spacing: 0.14em;
+}
+
+.confirmTitle {
+    margin-block-start: 0.45rem;
+    color: var(--color-text);
+    font-size: 1.35rem;
+    font-weight: 720;
+    letter-spacing: -0.03em;
+}
+
+.confirmDescription {
+    max-width: 23rem;
+    margin-block-start: 0.55rem;
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    line-height: 1.6;
+}
+
+.modalActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.55rem;
+    margin-block-start: 1.35rem;
+}
+
+.keepButton,
+.confirmClearButton {
+    display: inline-flex;
+    min-height: 2.55rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding-inline: 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.68rem;
+    font: inherit;
+    font-size: 0.69rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.keepButton {
+    background: var(--color-background);
+    color: var(--color-text);
+}
+
+.keepButton:hover {
+    background: var(--color-surface-muted);
+}
+
+.confirmClearButton {
+    border-color: rgb(220 122 122 / 45%);
+    background: #b95f59;
+    color: #fff;
+}
+
+.confirmClearButton:hover {
+    background: #c66c65;
+}
+
+.confirmClearButton svg {
+    width: 0.85rem;
+    height: 0.85rem;
+}
+
+.keepButton:focus-visible,
+.confirmClearButton:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+@keyframes overlayIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes dialogIn {
+    from { transform: translateY(0.5rem) scale(0.98); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@media (max-width: 30rem) {
+    .modalActions {
+        flex-direction: column-reverse;
+    }
+
+    .keepButton,
+    .confirmClearButton {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modalOverlay,
+    .confirmDialog {
+        animation: none;
+    }
+}

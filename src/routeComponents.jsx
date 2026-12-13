@@ -53,6 +53,7 @@ const routeComponents = {
     ),
     GuessTheNumber: React.lazy(() => import("./pages/projects/020-guess-the-number")),
     Stopwatch: React.lazy(() => import("./pages/projects/021-stopwatch")),
+    WordAndLetterCounter: React.lazy(() => import("./pages/projects/022-word-and-letter-counter")),
     PrivacyPolicy: React.lazy(() => import("./pages/legal/privacyPolicy")),
     TermsOfUse: React.lazy(() => import("./pages/legal/termsOfUse")),
     Disclaimer: React.lazy(() => import("./pages/legal/disclaimer")),

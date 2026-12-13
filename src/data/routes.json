@@ -367,6 +367,19 @@
         "breadcrumbParentPath": "/projects"
     },
     {
+        "path": "/projects/word-and-letter-counter",
+        "label": "Word and Letter Counter",
+        "navLabel": "Word Counter",
+        "component": "WordAndLetterCounter",
+        "icon": "FiType",
+        "navigation": "project",
+        "kind": "project",
+        "sourcePath": "src/pages/projects/022-word-and-letter-counter",
+        "description": "Count words, letters, characters, sentences, and paragraphs while tracking a custom word goal.",
+        "tags": ["Text analysis", "Unicode counting", "Derived state", "Clipboard API"],
+        "breadcrumbParentPath": "/projects"
+    },
+    {
         "path":  "/legal/privacy-policy",
         "label":  "Privacy Policy",
         "component":  "PrivacyPolicy",
