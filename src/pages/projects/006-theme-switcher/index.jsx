@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import { FiBell, FiCheck, FiLayers, FiMoon, FiRefreshCw, FiSun, FiUser } from "react-icons/fi";
+import { FiArrowRight, FiBell, FiCheck, FiLayers, FiMoon, FiRefreshCw, FiSun, FiUser } from "react-icons/fi";
 import styles from "./styles.module.css";
-import heroArtwork from "./images/theme-switcher-hero.webp";
 import heroArtwork from "./images/theme-switcher-hero.webp";
 import ReactConcepts from "../../../components/reactConcepts";
 
