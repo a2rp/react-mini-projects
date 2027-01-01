@@ -1,5 +1,5 @@
-import { useState } from "react";
-import {
+import { FiArrowRight, useState } from "react";
+import { FiArrowRight,
     FiAlertCircle,
     FiCloud,
     FiDroplet,
@@ -13,8 +13,9 @@ import {
     FiThermometer,
     FiWind,
 } from "react-icons/fi";
+import heroArtwork from "./images/weather-horizon-hero.webp";
 import ReactConcepts from "../../../components/reactConcepts";
-import {
+import { FiArrowRight,
     findCityCoordinates,
     getCurrentWeather,
     getFiveDayForecast,
@@ -195,11 +196,14 @@ const WeatherDashboard = () => {
         <div className={styles.page}>
             <main className={styles.container}>
                 <header className={styles.hero}>
-                    <p className={styles.eyebrow}>MINI PROJECT 13</p>
-                    <h1 className={styles.title}>Weather Dashboard</h1>
-                    <p className={styles.intro}>
-                        Check current conditions and a five-day forecast for any city, or use your device location to see the weather nearby.
-                    </p>
+                    <div className={styles.heroCopy}>
+                        <p className={styles.eyebrow}><FiCloud /> MINI PROJECT 13 <span className={styles.heroDot} /> WEATHER, AT A GLANCE</p>
+                        <h1 className={styles.title}>Find your <span>clear skies.</span></h1>
+                        <p className={styles.intro}>See the conditions around you and the days ahead. Search any city or let your location bring the local forecast into view.</p>
+                        <a className={styles.heroAction} href="#weather-workspace">Check the forecast <FiArrowRight /></a>
+                        <div className={styles.heroProof}><span><FiMapPin /> Any city</span><span><FiSunrise /> Five-day outlook</span></div>
+                    </div>
+                    <div className={styles.heroVisual}><div className={styles.heroVisualTop}><span>LOCAL CONDITIONS</span><span><i /> LIVE FORECAST</span></div><img className={styles.heroImage} src={heroArtwork} alt="A glowing sunrise breaking through clouds above a mountain horizon" /><div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiSunrise /></span><span><strong>Your day, in view</strong><small>Current weather and what comes next</small></span></div></div>
                 </header>
 
                 <ReactConcepts
@@ -207,7 +211,7 @@ const WeatherDashboard = () => {
                     concepts={["Shared Axios instance", "Async state and error handling", "Geolocation API", "Conditional rendering"]}
                 />
 
-                <section className={styles.workspace} aria-label="Weather dashboard">
+                <section className={styles.workspace} id="weather-workspace" aria-label="Weather dashboard">
                     <div className={styles.searchPanel}>
                         <div className={styles.panelHeading}>
                             <span className={styles.icon}><FiCloud aria-hidden="true" /></span>
