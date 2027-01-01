@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { FiBell, FiCheck, FiLayers, FiMoon, FiRefreshCw, FiSun, FiUser } from "react-icons/fi";
 import styles from "./styles.module.css";
+import heroArtwork from "./images/theme-switcher-hero.webp";
+import heroArtwork from "./images/theme-switcher-hero.webp";
 import ReactConcepts from "../../../components/reactConcepts";
 
 const STORAGE_KEY = "react-mini-projects-theme-switcher";
@@ -57,13 +59,24 @@ const ThemeSwitcher = () => {
     return (
         <div className={styles.page}>
             <main className={styles.container}>
+
                 <header className={styles.hero}>
-                    <p className={styles.eyebrow}>MINI PROJECT 06</p>
-                    <h1 className={styles.title}>Theme Switcher</h1>
-                    <p className={styles.intro}>
-                        Try light and dark modes with a set of accent colors. The preview updates
-                        as you choose, and your selection is remembered on this device.
-                    </p>
+                    <div className={styles.heroCopy}>
+                        <p className={styles.eyebrow}><FiLayers aria-hidden="true" /> MINI PROJECT 06 <span className={styles.heroDot} /> YOUR DISPLAY, YOUR WAY</p>
+                        <h1 className={styles.title}>Find your <span>favorite mode.</span></h1>
+                        <p className={styles.intro}>Shape the interface around your day. Compare light and dark themes, pick an accent color, and see your saved preferences update the workspace preview.</p>
+                        <a className={styles.heroAction} href="#controls-title"><span>Customize appearance</span><FiArrowRight aria-hidden="true" /></a>
+                        <div className={styles.heroProof} aria-label="Theme features">
+                            <span><FiSun aria-hidden="true" /> Light and dark</span>
+                            <span><FiCheck aria-hidden="true" /> Five accents</span>
+                            <span><FiRefreshCw aria-hidden="true" /> Saved locally</span>
+                        </div>
+                    </div>
+                    <div className={styles.heroVisual}>
+                        <div className={styles.heroVisualTop}><span><FiLayers aria-hidden="true" /> THEME STUDIO</span><span><i /> LIVE PREVIEW</span></div>
+                        <img className={styles.heroImage} src={heroArtwork} alt="Light and dark interface panels with a central theme toggle and color swatches" />
+                        <div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiCheck aria-hidden="true" /></span><span><strong>Make it yours</strong><small>Your choice stays on this device</small></span></div>
+                    </div>
                 </header>
                 <ReactConcepts
                     summary="React state holds the selected mode and accent. An effect saves preferences in localStorage, and derived values update the preview colors."
