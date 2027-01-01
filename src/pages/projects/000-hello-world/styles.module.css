@@ -1,6 +1,6 @@
 .page {
     min-height: 100%;
-    padding: clamp(3rem, 7vw, 5rem) 1.25rem;
+    padding: clamp(2.5rem, 6vw, 5rem) 1.25rem;
     background: var(--color-background);
 }
 
@@ -13,7 +13,21 @@
 }
 
 .hero {
-    max-width: 54rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    padding: clamp(1.5rem, 4.5vw, 4.25rem);
+    border: 1px solid var(--color-border);
+    border-radius: 1.6rem;
+    background:
+        radial-gradient(ellipse at 0% 0%, color-mix(in srgb, #4778da 6%, transparent), transparent 45%),
+        var(--color-surface);
+    box-shadow: 0 1.2rem 3.5rem color-mix(in srgb, var(--color-text) 7%, transparent);
+}
+
+.heroCopy {
+    min-width: 0;
 }
 
 .eyebrow,
@@ -24,21 +38,211 @@
     letter-spacing: 0.15em;
 }
 
-.title {
-    margin-block-start: 0.9rem;
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    line-height: 1.5;
+}
+
+.eyebrow svg {
+    width: 0.95rem;
+    height: 0.95rem;
+    flex: 0 0 auto;
     color: var(--color-text);
-    font-size: clamp(2.5rem, 7vw, 5rem);
-    font-weight: 750;
-    letter-spacing: -0.065em;
-    line-height: 1;
+}
+
+.eyebrowIcon {
+    display: grid;
+    width: 1.8rem;
+    height: 1.8rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 0.6rem;
+    background: var(--color-surface-muted);
+}
+
+.eyebrowDivider {
+    color: var(--color-border);
+}
+
+.title {
+    margin-block-start: 1.25rem;
+    color: var(--color-text);
+    font-size: clamp(3rem, 7vw, 6.2rem);
+    font-weight: 760;
+    letter-spacing: -0.075em;
+    line-height: 0.94;
+}
+
+.title span {
+    color: color-mix(in srgb, #4778da 75%, var(--color-text));
 }
 
 .intro {
-    max-width: 46rem;
-    margin-block-start: 1.15rem;
+    max-width: 39rem;
+    margin-block-start: 1.35rem;
     color: var(--color-text-muted);
-    font-size: clamp(1rem, 2vw, 1.15rem);
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
     line-height: 1.75;
+}
+
+.heroAction {
+    display: inline-flex;
+    min-height: 3.1rem;
+    align-items: center;
+    gap: 0.7rem;
+    margin-block-start: 1.65rem;
+    padding: 0.8rem 1.05rem;
+    border: 1px solid var(--color-primary);
+    border-radius: 0.85rem;
+    background: var(--color-primary);
+    color: var(--color-background);
+    font-size: 0.9rem;
+    font-weight: 650;
+    text-decoration: none;
+    transition: box-shadow 180ms ease;
+}
+
+.heroAction:hover {
+    box-shadow: 0 0.7rem 1.8rem color-mix(in srgb, var(--color-text) 20%, transparent);
+}
+
+.heroAction:focus-visible,
+.resetButton:focus-visible {
+    outline: 3px solid color-mix(in srgb, #4778da 65%, transparent);
+    outline-offset: 3px;
+}
+
+.heroAction svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.heroAction svg:last-child {
+    margin-inline-start: 0.25rem;
+}
+
+.heroHighlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem 1.1rem;
+    margin-block-start: 1.75rem;
+    padding: 0;
+    color: var(--color-text-muted);
+    font-size: 0.76rem;
+    list-style: none;
+}
+
+.heroHighlights li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.heroHighlights svg {
+    width: 0.95rem;
+    height: 0.95rem;
+    color: var(--color-text);
+}
+
+.heroVisual {
+    position: relative;
+    display: grid;
+    min-width: 0;
+    min-height: clamp(23rem, 38vw, 34rem);
+    place-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
+    border-radius: 1.3rem;
+    background:
+        radial-gradient(ellipse at 50% 42%, color-mix(in srgb, #4b7ff0 18%, var(--color-surface)), transparent 68%),
+        var(--color-surface-muted);
+    box-shadow: 0 0.8rem 2.6rem color-mix(in srgb, var(--color-text) 9%, transparent);
+    transition: box-shadow 180ms ease;
+}
+
+.heroVisual:hover {
+    box-shadow: 0 1.25rem 3.2rem color-mix(in srgb, var(--color-text) 16%, transparent);
+}
+
+.artGlow {
+    position: absolute;
+    z-index: -1;
+    width: 72%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, #4778da 18%, transparent), transparent 68%);
+    filter: blur(1rem);
+    pointer-events: none;
+}
+
+.heroArtwork {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 34rem;
+    padding: clamp(0.5rem, 2vw, 1.25rem);
+    object-fit: contain;
+    filter: drop-shadow(0 1rem 1.8rem rgb(11 20 45 / 22%));
+}
+
+.artCaption {
+    position: absolute;
+    right: clamp(0.75rem, 2vw, 1.3rem);
+    bottom: clamp(0.75rem, 2vw, 1.3rem);
+    left: clamp(0.75rem, 2vw, 1.3rem);
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid color-mix(in srgb, var(--color-border) 75%, transparent);
+    border-radius: 0.95rem;
+    background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+    box-shadow: 0 0.7rem 1.8rem color-mix(in srgb, var(--color-text) 14%, transparent);
+    backdrop-filter: blur(16px);
+}
+
+.artCaptionIcon {
+    display: grid;
+    width: 2.4rem;
+    height: 2.4rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+}
+
+.artCaptionIcon svg,
+.artCaptionArrow {
+    width: 1rem;
+    height: 1rem;
+}
+
+.artCaptionText {
+    display: grid;
+    min-width: 0;
+    gap: 0.2rem;
+}
+
+.artCaptionText strong {
+    color: var(--color-text);
+    font-size: 0.8rem;
+}
+
+.artCaptionText > span {
+    color: var(--color-text-muted);
+    font-size: 0.7rem;
+}
+
+.artCaptionArrow {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+    color: var(--color-text-muted);
 }
 
 .demo {
@@ -46,6 +250,12 @@
     border: 1px solid var(--color-border);
     border-radius: 1.15rem;
     background: var(--color-surface);
+    box-shadow: 0 0.5rem 1.6rem color-mix(in srgb, var(--color-text) 5%, transparent);
+    transition: box-shadow 180ms ease;
+}
+
+.demo:hover {
+    box-shadow: 0 1rem 2.4rem color-mix(in srgb, var(--color-text) 11%, transparent);
 }
 
 .demoHeader {
@@ -96,10 +306,11 @@
     font-size: 0.78rem;
     font-weight: 650;
     cursor: pointer;
+    transition: box-shadow 180ms ease;
 }
 
 .resetButton:hover {
-    background: var(--color-surface-muted);
+    box-shadow: 0 0.45rem 1.2rem color-mix(in srgb, var(--color-text) 14%, transparent);
 }
 
 .resetButton svg {
@@ -169,6 +380,11 @@
     border: 1px solid var(--color-border);
     border-radius: 0.95rem;
     background: var(--color-background);
+    transition: box-shadow 180ms ease;
+}
+
+.previewCard:hover {
+    box-shadow: 0 0.75rem 1.8rem color-mix(in srgb, var(--color-text) 9%, transparent);
 }
 
 .previewBar {
@@ -227,6 +443,21 @@
     line-height: 1.6;
 }
 
+@media (max-width: 64rem) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .heroCopy {
+        max-width: 48rem;
+    }
+
+    .heroVisual {
+        min-height: clamp(22rem, 58vw, 32rem);
+    }
+}
+
 @media (max-width: 44rem) {
     .workspace {
         grid-template-columns: 1fr;
@@ -238,8 +469,37 @@
         padding-inline: 1rem;
     }
 
+    .hero {
+        padding: 1.2rem;
+        border-radius: 1.2rem;
+    }
+
+    .title {
+        font-size: clamp(2.7rem, 14vw, 4rem);
+    }
+
+    .heroVisual {
+        min-height: 18.5rem;
+        border-radius: 1rem;
+    }
+
+    .artCaption {
+        gap: 0.5rem;
+        padding: 0.65rem;
+    }
+
     .demoHeader {
         align-items: flex-start;
         flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .heroAction,
+    .heroVisual,
+    .demo,
+    .resetButton,
+    .previewCard {
+        transition: none;
     }
 }

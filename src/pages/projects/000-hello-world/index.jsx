@@ -1,6 +1,15 @@
 import { useState } from "react";
-import { FiCode, FiRefreshCw, FiSmile } from "react-icons/fi";
+import {
+    FiArrowRight,
+    FiArrowUpRight,
+    FiCode,
+    FiMessageCircle,
+    FiRefreshCw,
+    FiSmile,
+    FiZap,
+} from "react-icons/fi";
 import ReactConcepts from "../../../components/reactConcepts";
+import heroArtwork from "./hello-world-hero.webp";
 import styles from "./styles.module.css";
 
 const greetings = ["Hello", "Hi", "Welcome", "Good morning"];
@@ -42,13 +51,64 @@ const HelloWorld = () => {
     return (
         <div className={styles.page}>
             <div className={styles.container}>
-                <header className={styles.hero}>
-                    <p className={styles.eyebrow}>MINI PROJECT 00</p>
-                    <h1 className={styles.title}>Hello World</h1>
-                    <p className={styles.intro}>
-                        Start with the classic first React app. Choose a greeting and enter a name
-                        to see your component update instantly.
-                    </p>
+                <header className={styles.hero} aria-labelledby="hello-world-title">
+                    <div className={styles.heroCopy}>
+                        <p className={styles.eyebrow}>
+                            <span className={styles.eyebrowIcon} aria-hidden="true">
+                                <FiCode />
+                            </span>
+                            MINI PROJECT 000
+                            <span className={styles.eyebrowDivider}>/</span>
+                            FIRST STEPS
+                        </p>
+                        <h1 className={styles.title} id="hello-world-title">
+                            Hello, <span>world.</span>
+                        </h1>
+                        <p className={styles.intro}>
+                            Meet React with a tiny interactive greeting. Choose a hello,
+                            enter a name, and watch a reusable component respond to state
+                            changes in real time.
+                        </p>
+                        <a className={styles.heroAction} href="#interactive-demo">
+                            <FiCode aria-hidden="true" />
+                            <span>Try the greeting</span>
+                            <FiArrowUpRight aria-hidden="true" />
+                        </a>
+                        <ul className={styles.heroHighlights} aria-label="What you will explore">
+                            <li>
+                                <FiCode aria-hidden="true" />
+                                <span>JSX and components</span>
+                            </li>
+                            <li>
+                                <FiMessageCircle aria-hidden="true" />
+                                <span>Props in action</span>
+                            </li>
+                            <li>
+                                <FiZap aria-hidden="true" />
+                                <span>State updates live</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div className={styles.heroVisual}>
+                        <span className={styles.artGlow} aria-hidden="true" />
+                        <img
+                            className={styles.heroArtwork}
+                            src={heroArtwork}
+                            alt="A playful 3D speech bubble beside a code panel, with colorful accents."
+                            fetchPriority="high"
+                        />
+                        <div className={styles.artCaption}>
+                            <span className={styles.artCaptionIcon} aria-hidden="true">
+                                <FiMessageCircle />
+                            </span>
+                            <span className={styles.artCaptionText}>
+                                <strong>Your first interactive component</strong>
+                                <span>One small idea, brought to life</span>
+                            </span>
+                            <FiArrowRight className={styles.artCaptionArrow} aria-hidden="true" />
+                        </div>
+                    </div>
                 </header>
 
                 <ReactConcepts
@@ -56,7 +116,11 @@ const HelloWorld = () => {
                     concepts={["JSX and components", "Props", "State and controlled inputs"]}
                 />
 
-                <section className={styles.demo} aria-labelledby="demo-title">
+                <section
+                    className={styles.demo}
+                    id="interactive-demo"
+                    aria-labelledby="demo-title"
+                >
                     <div className={styles.demoHeader}>
                         <span className={styles.demoIcon} aria-hidden="true">
                             <FiCode />
@@ -102,7 +166,7 @@ const HelloWorld = () => {
                             </label>
 
                             <p className={styles.controlHint}>
-                                Try changing either field and watch the preview respond.
+                                Change either field and watch the preview respond.
                             </p>
                         </form>
 
