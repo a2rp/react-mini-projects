@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { FiClock, FiDownload, FiFileText, FiMusic, FiPause, FiPlay, FiPlus, FiRepeat, FiSearch, FiSkipBack, FiSkipForward, FiTrash2, FiUpload, FiX } from "react-icons/fi";
+import { FiArrowRight, FiClock, FiDownload, FiFileText, FiMusic, FiPause, FiPlay, FiPlus, FiRepeat, FiSearch, FiSkipBack, FiSkipForward, FiTrash2, FiUpload, FiX } from "react-icons/fi";
+import heroArtwork from "./images/wavenote-studio-hero.webp";
 import ReactConcepts from "../../../components/reactConcepts";
 import styles from "./styles.module.css";
 
@@ -211,18 +212,20 @@ const WaveNote = () => {
         <div className={styles.page}>
             <main className={styles.container}>
                 <header className={styles.hero}>
-                    <p className={styles.eyebrow}>MINI PROJECT 23</p>
-                    <h1 className={styles.title}>WaveNote</h1>
-                    <p className={styles.intro}>
-                        Turn an audio recording into a workspace for ideas. Mark exact moments,
-                        leave searchable notes, and replay a section while everything stays on your device.
-                    </p>
-                </header>
+           <div className={styles.heroCopy}>
+               <p className={styles.eyebrow}><FiMusic /> MINI PROJECT 23 <span className={styles.heroDot} /> WAVENOTE STUDIO</p>
+               <h1 className={styles.title}>Listen closely. <span>Mark every moment.</span></h1>
+               <p className={styles.intro}>Bring an audio file into a focused workspace, follow its waveform, and place timestamped notes exactly where ideas happen.</p>
+               <a className={styles.heroAction} href="#wavenote-workspace">Open the studio <FiArrowRight /></a>
+               <div className={styles.heroProof}><span><FiClock /> Timestamped notes</span><span><FiFileText /> Export annotations</span></div>
+           </div>
+           <div className={styles.heroVisual}><div className={styles.heroVisualTop}><span>AUDIO ANNOTATION</span><span><i /> STUDIO READY</span></div><img className={styles.heroImage} src={heroArtwork} alt="A flowing audio waveform marked with glowing annotation pins" /><div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiMusic /></span><span><strong>Every sound has a story</strong><small>Capture the moment while you listen</small></span></div></div>
+       </header>
                 <ReactConcepts
                     summary="A local audio file is decoded in the browser to draw a compact waveform. React state tracks playback position, timestamp notes, search, and loop boundaries, while browser download APIs export your annotations."
                     concepts={["Web Audio API", "Local object URLs", "Accessible waveform seeking", "CSV and JSON export"]}
                 />
-                <section className={styles.workspace} aria-label="WaveNote audio workspace">
+                <section className={styles.workspace} id="wavenote-workspace" aria-label="WaveNote audio workspace">
                     <article className={styles.audioCard} aria-labelledby="audio-title">
                         <header className={styles.cardHeader}>
                             <div className={styles.cardHeading}>
@@ -252,7 +255,7 @@ const WaveNote = () => {
                                 <>
                                     <div className={styles.fileSummary}>
                                         <span className={styles.fileIcon} aria-hidden="true"><FiFileText /></span>
-                                        <div className={styles.fileDetails}><strong title={fileName}>{fileName}</strong><span>{(fileSize / (1024 * 1024)).toFixed(1)} MB <i aria-hidden="true">•</i> {duration ? formatTime(duration) : "Reading duration"}</span></div>
+                                        <div className={styles.fileDetails}><strong title={fileName}>{fileName}</strong><span>{(fileSize / (1024 * 1024)).toFixed(1)} MB <i aria-hidden="true">â€¢</i> {duration ? formatTime(duration) : "Reading duration"}</span></div>
                                         <button className={styles.replaceButton} type="button" onClick={() => inputRef.current?.click()}>Replace</button>
                                     </div>
                                     <div className={styles.waveSection}>
