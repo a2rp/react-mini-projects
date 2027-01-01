@@ -10,6 +10,7 @@ import {
     FiSettings,
 } from "react-icons/fi";
 import styles from "./styles.module.css";
+import heroArtwork from "./images/custom-tabs-hero.webp";
 import ReactConcepts from "../../../components/reactConcepts";
 
 const tabs = [
@@ -100,12 +101,22 @@ const CustomTabs = () => {
         <div className={styles.page}>
             <div className={styles.container}>
                 <header className={styles.hero}>
-                    <p className={styles.eyebrow}>MINI PROJECT 04</p>
-                    <h1 className={styles.title}>Custom Tabs</h1>
-                    <p className={styles.intro}>
-                        Switch between related views with a flexible tab component.
-                        Try both orientations and use your keyboard to move through the tabs.
-                    </p>
+                    <div className={styles.heroCopy}>
+                        <p className={styles.eyebrow}><FiColumns aria-hidden="true" /> MINI PROJECT 04 <span className={styles.heroDot} /> FLEXIBLE WORKSPACE</p>
+                        <h1 className={styles.title}>Keep every view <span>within reach.</span></h1>
+                        <p className={styles.intro}>Move between related views without losing your place. Switch the tab orientation, explore workspace panels, and use the arrow keys to navigate.</p>
+                        <a className={styles.heroAction} href="#tabs-demo-title"><span>Explore the tabs</span><FiArrowRight aria-hidden="true" /></a>
+                        <div className={styles.heroProof} aria-label="Tab features">
+                            <span><FiGrid aria-hidden="true" /> Focused views</span>
+                            <span><FiColumns aria-hidden="true" /> Two layouts</span>
+                            <span><FiCheckCircle aria-hidden="true" /> Keyboard ready</span>
+                        </div>
+                    </div>
+                    <div className={styles.heroVisual}>
+                        <div className={styles.heroVisualTop}><span><FiGrid aria-hidden="true" /> WORKSPACE OVERVIEW</span><span><i /> 4 VIEWS</span></div>
+                        <img className={styles.heroImage} src={heroArtwork} alt="Layered workspace panels with tabs, charts and a small calendar grid" />
+                        <div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiCheckCircle aria-hidden="true" /></span><span><strong>Everything in its place</strong><small>Switch views without losing context</small></span></div>
+                    </div>
                 </header>
                 <ReactConcepts
                     summary="React state controls the active tab and orientation. Data-driven panels update from the selected tab, and refs support keyboard navigation."
