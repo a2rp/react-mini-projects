@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import QRCode from "qrcode";
 import { BrowserMultiFormatReader } from "@zxing/browser";
-import { FiCamera, FiCheck, FiCopy, FiDownload, FiGrid, FiLink, FiRefreshCw, FiType } from "react-icons/fi";
+import { FiArrowRight, FiCamera, FiCheck, FiCopy, FiDownload, FiGrid, FiLink, FiRefreshCw, FiType } from "react-icons/fi";
+import heroArtwork from "./images/qr-studio-hero.webp";
 import ReactConcepts from "../../../components/reactConcepts";
 import styles from "./styles.module.css";
 
@@ -95,15 +96,20 @@ const QRCodeProject = () => {
         <div className={styles.page}>
             <main className={styles.container}>
                 <header className={styles.hero}>
-                    <p className={styles.eyebrow}>MINI PROJECT 12</p>
-                    <h1 className={styles.title}>QR Code Generator &amp; Scanner</h1>
-                    <p className={styles.intro}>Create a downloadable QR code from a link or message, or scan a code with your device camera and read its contents here.</p>
+                    <div className={styles.heroCopy}>
+                        <p className={styles.eyebrow}><FiGrid /> MINI PROJECT 12 <span className={styles.heroDot} /> QR STUDIO</p>
+                        <h1 className={styles.title}>Make a little <span>link go a long way.</span></h1>
+                        <p className={styles.intro}>Turn a link or message into a ready-to-share QR code, then scan codes straight from your camera in one tidy workspace.</p>
+                        <a className={styles.heroAction} href="#qr-workspace">Explore QR tools <FiArrowRight /></a>
+                        <div className={styles.heroProof}><span><FiDownload /> Download PNG</span><span><FiCamera /> Scan with camera</span></div>
+                    </div>
+                    <div className={styles.heroVisual}><div className={styles.heroVisualTop}><span>QR STUDIO</span><span><i /> READY TO SHARE</span></div><img className={styles.heroImage} src={heroArtwork} alt="A geometric QR tile framed by a glass scanning lens" /><div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiCheck /></span><span><strong>One scan away</strong><small>Make every destination easy to reach</small></span></div></div>
                 </header>
                 <ReactConcepts
                     summary="Controlled inputs update QR settings, an effect regenerates the image when options change, and camera scan results flow into React state."
                     concepts={["Controlled inputs", "Effects and async updates", "Camera stream"]}
                 />
-                <section className={styles.workspace} aria-label="QR code tools">
+                <section className={styles.workspace} id="qr-workspace" aria-label="QR code tools">
                     <div className={styles.tabs} role="tablist" aria-label="Choose QR tool">
                         <button className={mode === "create" ? styles.activeTab : styles.tab} type="button" role="tab" aria-selected={mode === "create"} aria-controls="create-panel" onClick={() => { setIsScanning(false); setMode("create"); }}>
                             <FiGrid aria-hidden="true" /> Create QR
