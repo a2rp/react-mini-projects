@@ -19,7 +19,7 @@
 .sectionLabel, .guessLabel { color: var(--color-text-muted); font-size: 0.58rem; font-weight: 730; letter-spacing: 0.13em; }
 .difficultyOptions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem; }
 .difficultyButton { display: grid; min-width: 0; gap: 0.2rem; padding: 0.65rem 0.7rem; border: 1px solid var(--color-border); border-radius: 0.72rem; background: var(--color-background); color: var(--color-text-muted); text-align: start; cursor: pointer; transition: border-color 140ms ease, background 140ms ease, transform 140ms ease; }
-.difficultyButton:hover { transform: translateY(-1px); border-color: var(--color-text-muted); }
+.difficultyButton:hover {  border-color: var(--color-text-muted); }
 .difficultyButton strong { color: var(--color-text); font-size: 0.72rem; }
 .difficultyButton span { font-size: 0.62rem; }
 .difficultyButton small { color: var(--color-text-muted); font-size: 0.56rem; }
@@ -44,7 +44,7 @@
 .guessInput::placeholder { color: #777875; }
 .guessInput:disabled { opacity: 0.62; }
 .guessButton { display: inline-flex; min-width: 9.5rem; min-height: 2.9rem; align-items: center; justify-content: center; gap: 0.45rem; padding-inline: 0.8rem; border: 1px solid #e6bd84; border-radius: 0.7rem; background: #d7a66e; color: #2b211b; font: inherit; font-size: 0.7rem; font-weight: 750; cursor: pointer; transition: background 140ms ease, transform 140ms ease; }
-.guessButton:hover:not(:disabled) { transform: translateY(-1px); background: #e7bb87; }
+.guessButton:hover:not(:disabled) {  background: #e7bb87; }
 .guessButton:disabled { cursor: not-allowed; opacity: 0.5; }
 .guessButton svg { width: 0.9rem; height: 0.9rem; transform: rotate(45deg); }
 .inputHelp { color: #92918e; font-size: 0.58rem; line-height: 1.45; }
@@ -121,3 +121,6 @@
 @media (max-width: 48rem) { .hero { grid-template-columns: minmax(0, 1fr); } .heroVisual { max-width: 34rem; } }
 @media (prefers-reduced-motion: reduce) { .heroAction, .heroVisual, .actionButton { transition: none; } }
 
+
+.page button, .page a { transition: box-shadow 180ms ease; }
+.page button:hover:not(:disabled), .page a:hover { box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14); }
