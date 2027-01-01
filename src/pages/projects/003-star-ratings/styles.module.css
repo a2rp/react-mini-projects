@@ -170,7 +170,7 @@
 }
 
 .starButton:hover {
-    transform: scale(1.12);
+    
 }
 
 .starButton[data-active="true"] {
@@ -444,7 +444,7 @@
 .resetButton { transition:box-shadow 160ms ease; }
 .resetButton:hover:not(:disabled) { background:var(--color-background); box-shadow:0 6px 16px color-mix(in srgb,var(--color-text) 12%,transparent); }
 .starButton { transition:box-shadow 160ms ease; }
-.starButton:hover { transform:none; box-shadow:0 5px 14px color-mix(in srgb,#e8a900 25%,transparent); }
+.starButton:hover {  box-shadow:0 5px 14px color-mix(in srgb,#e8a900 25%,transparent); }
 @media (max-width:54rem) { .hero { grid-template-columns:minmax(0,1fr) minmax(16rem,.8fr); gap:1.5rem; } }
 @media (max-width:42rem) { .hero { grid-template-columns:1fr; padding:1.25rem; } .heroCopy { padding-block:.5rem 0; } .heroVisual { max-width:34rem; width:100%; margin-inline:auto; } }
 @media (prefers-reduced-motion:reduce) { .hero,.heroAction,.heroVisual,.heroVisualNote,.ratingCard,.summaryCard,.resetButton,.starButton { transition:none; } }
@@ -483,7 +483,10 @@
 .resetButton { transition:box-shadow 160ms ease; }
 .resetButton:hover:not(:disabled) { background:var(--color-background); box-shadow:0 6px 16px color-mix(in srgb,var(--color-text) 12%,transparent); }
 .starButton { transition:box-shadow 160ms ease; }
-.starButton:hover { transform:none; box-shadow:0 5px 14px color-mix(in srgb,#e8a900 25%,transparent); }
+.starButton:hover {  box-shadow:0 5px 14px color-mix(in srgb,#e8a900 25%,transparent); }
 @media (max-width:54rem) { .hero { grid-template-columns:minmax(0,1fr) minmax(16rem,.8fr); gap:1.5rem; } }
 @media (max-width:42rem) { .hero { grid-template-columns:1fr; padding:1.25rem; } .heroCopy { padding-block:.5rem 0; } .heroVisual { max-width:34rem; width:100%; margin-inline:auto; } }
 @media (prefers-reduced-motion:reduce) { .hero,.heroAction,.heroVisual,.heroVisualNote,.ratingCard,.summaryCard,.resetButton,.starButton { transition:none; } }
+
+.page button, .page a { transition: box-shadow 180ms ease; }
+.page button:hover:not(:disabled), .page a:hover { box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14); }
