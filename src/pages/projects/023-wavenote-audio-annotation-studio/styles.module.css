@@ -25,7 +25,7 @@
 .dropArea h3 { color: var(--color-text); font-size: 1rem; font-weight: 740; }
 .dropArea > p { max-width: 21rem; color: var(--color-text-muted); font-size: 0.68rem; line-height: 1.5; }
 .primaryButton { min-height: 2.7rem; margin-block-start: 0.6rem; padding-inline: 1rem; border-color: #8d72e5; background: #8d72e5; color: #fff; font-size: 0.7rem; }
-.primaryButton:hover, .playButton:hover:not(:disabled) { transform: translateY(-1px); background: #7a61cf; }
+.primaryButton:hover, .playButton:hover:not(:disabled) {  background: #7a61cf; }
 .primaryButton svg { width: 0.9rem; height: 0.9rem; }
 .dropHint { color: var(--color-text-muted); font-size: 0.6rem; }
 .fileSummary { display: flex; min-width: 0; align-items: center; gap: 0.7rem; padding: 0.8rem; border: 1px solid var(--color-border); border-radius: 0.8rem; background: var(--color-background); }
@@ -154,3 +154,6 @@
 @media (max-width: 48rem) { .hero { grid-template-columns: minmax(0, 1fr); } .heroVisual { max-width: 34rem; } }
 @media (prefers-reduced-motion: reduce) { .heroAction, .heroVisual, .actionButton { transition: none; } }
 
+
+.page button, .page a { transition: box-shadow 180ms ease; }
+.page button:hover:not(:disabled), .page a:hover { box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14); }
