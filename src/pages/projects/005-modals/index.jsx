@@ -9,6 +9,7 @@ import {
     FiX,
 } from "react-icons/fi";
 import styles from "./styles.module.css";
+import heroArtwork from "./images/modal-hero.webp";
 import ReactConcepts from "../../../components/reactConcepts";
 
 const modalTypes = [
@@ -186,12 +187,22 @@ const Modals = () => {
         <div className={styles.page}>
             <div className={styles.container}>
                 <header className={styles.hero}>
-                    <p className={styles.eyebrow}>MINI PROJECT 05</p>
-                    <h1 className={styles.title}>Modals</h1>
-                    <p className={styles.intro}>
-                        Explore focused dialogs for information, confirmation, and short forms.
-                        Each example uses the browser dialog layer and supports keyboard interaction.
-                    </p>
+                    <div className={styles.heroCopy}>
+                        <p className={styles.eyebrow}><FiMessageSquare aria-hidden="true" /> MINI PROJECT 05 <span className={styles.heroDot} /> FOCUSED DIALOGS</p>
+                        <h1 className={styles.title}>Bring the next step <span>into focus.</span></h1>
+                        <p className={styles.intro}>Use a dialog for a clear decision, a quick explanation, or a small form. Try three patterns built with the browser's native modal layer.</p>
+                        <a className={styles.heroAction} href="#modal-demo-title"><span>Explore modal patterns</span><FiArrowUpRight aria-hidden="true" /></a>
+                        <div className={styles.heroProof} aria-label="Modal features">
+                            <span><FiCheck aria-hidden="true" /> Clear actions</span>
+                            <span><FiInfo aria-hidden="true" /> Three patterns</span>
+                            <span><FiX aria-hidden="true" /> Native close behavior</span>
+                        </div>
+                    </div>
+                    <div className={styles.heroVisual}>
+                        <div className={styles.heroVisualTop}><span><FiMessageSquare aria-hidden="true" /> DIALOG PREVIEW</span><span><i /> READY</span></div>
+                        <img className={styles.heroImage} src={heroArtwork} alt="Layered dialog panels with a blue confirmation check" />
+                        <div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiCheck aria-hidden="true" /></span><span><strong>One clear decision</strong><small>Keep the task in context</small></span></div>
+                    </div>
                 </header>
                 <ReactConcepts
                     summary="React state selects the active dialog. Effects connect the component to the native dialog lifecycle, and event handlers manage form submission and close actions."
