@@ -135,7 +135,7 @@ const LiveMarkdownPreviewer = () => {
                     <p className={styles.eyebrow}><FiEdit3 /> MINI PROJECT 11 <span className={styles.heroDot} /> LIVE MARKDOWN</p>
                     <h1 className={styles.title}>Write in Markdown. <span>See it take shape.</span></h1>
                     <p className={styles.intro}>A calm workspace to draft, format, and preview your ideas in real time. Your words stay in focus while the finished page comes together beside them.</p>
-                    <a className={styles.heroAction} href="#workspace">Open the editor <FiArrowRight /></a>
+                    <a className={`${styles.heroAction} projectHeroButton`} href="#workspace">Open the editor <FiArrowRight /></a>
                     <div className={styles.heroProof}><span><FiZap /> Instant preview</span><span><FiEye /> Clear side-by-side view</span></div>
                 </div>
                 <div className={styles.heroVisual}><div className={styles.heroVisualTop}><span>LIVE DOCUMENT</span><span><i /> PREVIEW READY</span></div><img className={styles.heroImage} src={heroArtwork} alt="An open book transforming Markdown notes into a polished page" /><div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiEye /></span><span><strong>Words, beautifully rendered</strong><small>Markdown made visible</small></span></div></div>

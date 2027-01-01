@@ -210,7 +210,7 @@ const PomodoroTimer = () => {
                         <p className={styles.eyebrow}><FiZap aria-hidden="true" /> MINI PROJECT 09 <span className={styles.heroDot} /> FOCUS, THEN RESET</p>
                         <h1 className={styles.title}>Make time for <span>one thing.</span></h1>
                         <p className={styles.intro}>Set a focus session, choose a break length, and let the timer keep your rhythm. Pause when you need to and return when you are ready.</p>
-                        <a className={styles.heroAction} href="#timer-title"><span>Start a focus session</span><FiArrowRight aria-hidden="true" /></a>
+                        <a className={`${styles.heroAction} projectHeroButton`} href="#timer-title"><span>Start a focus session</span><FiArrowRight aria-hidden="true" /></a>
                         <div className={styles.heroProof} aria-label="Timer features">
                             <span><FiZap aria-hidden="true" /> Focus and break modes</span>
                             <span><FiCoffee aria-hidden="true" /> Custom durations</span>

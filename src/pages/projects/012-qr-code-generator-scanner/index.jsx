@@ -100,7 +100,7 @@ const QRCodeProject = () => {
                         <p className={styles.eyebrow}><FiGrid /> MINI PROJECT 12 <span className={styles.heroDot} /> QR STUDIO</p>
                         <h1 className={styles.title}>Make a little <span>link go a long way.</span></h1>
                         <p className={styles.intro}>Turn a link or message into a ready-to-share QR code, then scan codes straight from your camera in one tidy workspace.</p>
-                        <a className={styles.heroAction} href="#qr-workspace">Explore QR tools <FiArrowRight /></a>
+                        <a className={`${styles.heroAction} projectHeroButton`} href="#qr-workspace">Explore QR tools <FiArrowRight /></a>
                         <div className={styles.heroProof}><span><FiDownload /> Download PNG</span><span><FiCamera /> Scan with camera</span></div>
                     </div>
                     <div className={styles.heroVisual}><div className={styles.heroVisualTop}><span>QR STUDIO</span><span><i /> READY TO SHARE</span></div><img className={styles.heroImage} src={heroArtwork} alt="A geometric QR tile framed by a glass scanning lens" /><div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiCheck /></span><span><strong>One scan away</strong><small>Make every destination easy to reach</small></span></div></div>

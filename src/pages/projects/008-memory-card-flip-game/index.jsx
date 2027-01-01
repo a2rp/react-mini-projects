@@ -4,7 +4,7 @@ import ReactConcepts from "../../../components/reactConcepts";
 import styles from "./styles.module.css";
 import heroArtwork from "./images/memory-game-hero.webp";
 
-const symbols = ["🍋", "🍇", "🍉", "🍓", "🍊", "🍒", "🥝", "🍍"];
+const symbols = ["ðŸ‹", "ðŸ‡", "ðŸ‰", "ðŸ“", "ðŸŠ", "ðŸ’", "ðŸ¥", "ðŸ"];
 
 const createDeck = () => {
     const deck = symbols.flatMap((symbol, pairId) => [
@@ -103,7 +103,7 @@ const MemoryCardFlipGame = () => {
                         <p className={styles.eyebrow}><FiCopy aria-hidden="true" /> MINI PROJECT 08 <span className={styles.heroDot} /> PLAY A MATCHING ROUND</p>
                         <h1 className={styles.title}>Flip, focus, <span>find the pair.</span></h1>
                         <p className={styles.intro}>Turn over two cards at a time and remember what you see. Find every pair, keep your move count low, and try to beat your time.</p>
-                        <a className={styles.heroAction} href="#game-title"><span>Start matching</span><FiArrowRight aria-hidden="true" /></a>
+                        <a className={`${styles.heroAction} projectHeroButton`} href="#game-title"><span>Start matching</span><FiArrowRight aria-hidden="true" /></a>
                         <div className={styles.heroProof} aria-label="Game features">
                             <span><FiTarget aria-hidden="true" /> Eight pairs</span>
                             <span><FiClock aria-hidden="true" /> Live timer</span>
@@ -172,7 +172,7 @@ const MemoryCardFlipGame = () => {
                                         aria-pressed={isRevealed}
                                     >
                                         <span className={styles.cardInner}>
-                                            <span className={styles.cardBack} aria-hidden="true">✦</span>
+                                            <span className={styles.cardBack} aria-hidden="true">âœ¦</span>
                                             <span className={styles.cardFace} aria-hidden="true">{card.symbol}</span>
                                         </span>
                                     </button>

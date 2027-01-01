@@ -110,7 +110,7 @@ const TypingSpeedTester = () => {
                         <p className={styles.eyebrow}><FiType aria-hidden="true" /> MINI PROJECT 10 <span className={styles.heroDot} /> FIND YOUR RHYTHM</p>
                         <h1 className={styles.title}>A minute to build <span>momentum.</span></h1>
                         <p className={styles.intro}>Type a short passage and follow your speed as it changes. Track words per minute, accuracy, and the seconds left in your round.</p>
-                        <a className={styles.heroAction} href="#test-title"><span>Try a typing round</span><FiArrowRight aria-hidden="true" /></a>
+                        <a className={`${styles.heroAction} projectHeroButton`} href="#test-title"><span>Try a typing round</span><FiArrowRight aria-hidden="true" /></a>
                         <div className={styles.heroProof} aria-label="Typing test features">
                             <span><FiActivity aria-hidden="true" /> Live WPM</span>
                             <span><FiTarget aria-hidden="true" /> Accuracy score</span>

@@ -195,7 +195,7 @@ const KanbanBoard = () => {
                         <p className={styles.eyebrow}><FiColumns /> MINI PROJECT 16 <span className={styles.heroDot} /> WORK IN MOTION</p>
                         <h1 className={styles.title}>A clear path from <span>idea to done.</span></h1>
                         <p className={styles.intro}>Give every task a place to land. Organize your work across three stages and move cards with drag and drop or simple controls.</p>
-                        <a className={styles.heroAction} href="#kanban-board">Open the board <FiArrowRight /></a>
+                        <a className={`${styles.heroAction} projectHeroButton`} href="#kanban-board">Open the board <FiArrowRight /></a>
                         <div className={styles.heroProof}><span><FiColumns /> Three work stages</span><span><FiClock /> Keep momentum visible</span></div>
                     </div>
                     <div className={styles.heroVisual}><div className={styles.heroVisualTop}><span>YOUR WORKFLOW</span><span><i /> BOARD READY</span></div><img className={styles.heroImage} src={heroArtwork} alt="Three organized task lanes with colorful task cards" /><div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiCheckCircle /></span><span><strong>Progress at a glance</strong><small>Move tasks forward, one card at a time</small></span></div></div>

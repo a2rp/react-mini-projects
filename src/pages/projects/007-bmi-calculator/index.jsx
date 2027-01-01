@@ -67,7 +67,7 @@ const BmiCalculator = () => {
                         <p className={styles.eyebrow}><FiActivity aria-hidden="true" /> MINI PROJECT 07 <span className={styles.heroDot} /> WELLNESS TOOLKIT</p>
                         <h1 className={styles.title}>Understand the <span>number.</span></h1>
                         <p className={styles.intro}>Enter a height and weight to explore how the BMI formula works. See the calculation and its broad range update as you change either measurement.</p>
-                        <a className={styles.heroAction} href="#form-title"><span>Calculate your BMI</span><FiArrowRight aria-hidden="true" /></a>
+                        <a className={`${styles.heroAction} projectHeroButton`} href="#form-title"><span>Calculate your BMI</span><FiArrowRight aria-hidden="true" /></a>
                         <div className={styles.heroProof} aria-label="Calculator features">
                             <span><FiActivity aria-hidden="true" /> Instant calculation</span>
                             <span><FiCheckCircle aria-hidden="true" /> Clear range guide</span>

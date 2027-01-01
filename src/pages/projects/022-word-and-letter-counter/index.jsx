@@ -147,7 +147,7 @@ const WordAndLetterCounter = () => {
                         <p className={styles.eyebrow}><FiType /> MINI PROJECT 22 <span className={styles.heroDot} /> WRITING STATS</p>
                         <h1 className={styles.title}>Know what your <span>words are doing.</span></h1>
                         <p className={styles.intro}>Paste or draft your text and get an instant count of words, characters, sentences, and reading time, all in one clear view.</p>
-                        <a className={styles.heroAction} href="#counter-workspace">Count your text <FiArrowRight /></a>
+                        <a className={`${styles.heroAction} projectHeroButton`} href="#counter-workspace">Count your text <FiArrowRight /></a>
                         <div className={styles.heroProof}><span><FiHash /> Live word count</span><span><FiClock /> Reading time</span></div>
                     </div>
                     <div className={styles.heroVisual}><div className={styles.heroVisualTop}><span>TEXT ANALYTICS</span><span><i /> LIVE COUNTING</span></div><img className={styles.heroImage} src={heroArtwork} alt="Ink strokes becoming tidy writing metrics and typographic forms" /><div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiFileText /></span><span><strong>Every draft, in perspective</strong><small>Words, letters, and reading pace</small></span></div></div>

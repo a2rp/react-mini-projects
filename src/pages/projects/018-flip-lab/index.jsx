@@ -114,7 +114,7 @@ const FlipLab = () => {
                         <p className={styles.eyebrow}><FiActivity /> MINI PROJECT 18 <span className={styles.heroDot} /> FLIP LAB</p>
                         <h1 className={styles.title}>Test your hunch. <span>Track the odds.</span></h1>
                         <p className={styles.intro}>Flip a coin, call the outcome, and watch your streak take shape. A little probability experiment with a satisfying toss.</p>
-                        <a className={styles.heroAction} href="#flip-table">Start flipping <FiArrowRight /></a>
+                        <a className={`${styles.heroAction} projectHeroButton`} href="#flip-table">Start flipping <FiArrowRight /></a>
                         <div className={styles.heroProof}><span><FiActivity /> Track your record</span><span><FiZap /> Keep a streak alive</span></div>
                     </div>
                     <div className={styles.heroVisual}><div className={styles.heroVisualTop}><span>PROBABILITY PLAYGROUND</span><span><i /> SESSION READY</span></div><img className={styles.heroImage} src={heroArtwork} alt="A brass coin poised on edge above a glowing probability field" /><div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiZap /></span><span><strong>Heads or tails?</strong><small>Make a call, then see how it lands</small></span></div></div>
@@ -195,7 +195,7 @@ const FlipLab = () => {
                             <article className={styles.scoreCard}><span className={styles.scoreIcon}><FiTarget aria-hidden="true" /></span><span className={styles.scoreLabel}>CALL ACCURACY</span><strong>{callAccuracy === null ? "-" : `${callAccuracy}%`}</strong><small>{stats.calls ? `${stats.correctCalls} correct calls` : "Call heads or tails"}</small></article>
                             <article className={styles.scoreCard}><span className={styles.scoreIcon}><FiClock aria-hidden="true" /></span><span className={styles.scoreLabel}>CURRENT RUN</span><strong>{stats.streak || 0}</strong><small>{stats.streakSide ? `${stats.streakSide} in a row` : "Waiting for a result"}</small></article>
                         </div>
-                        <div className={styles.probabilityNote}><span className={styles.probabilityRing} aria-hidden="true">Â½</span><p><strong>Chance stays even</strong><span>Heads and tails each have a 50% chance on every fair flip.</span></p></div>
+                        <div className={styles.probabilityNote}><span className={styles.probabilityRing} aria-hidden="true">Ã‚Â½</span><p><strong>Chance stays even</strong><span>Heads and tails each have a 50% chance on every fair flip.</span></p></div>
                     </aside>
 
                     <section className={styles.historyPanel} aria-labelledby="history-title">

@@ -85,7 +85,7 @@ const GitHubProfileFinder = () => {
                         <p className={styles.eyebrow}><FiGithub /> MINI PROJECT 14 <span className={styles.heroDot} /> DEVELOPER DISCOVERY</p>
                         <h1 className={styles.title}>Every profile has a <span>story to explore.</span></h1>
                         <p className={styles.intro}>Look up a GitHub username and get a quick read on their work, community, and standout repositories.</p>
-                        <a className={styles.heroAction} href="#github-workspace">Find a profile <FiArrowRight /></a>
+                        <a className={`${styles.heroAction} projectHeroButton`} href="#github-workspace">Find a profile <FiArrowRight /></a>
                         <div className={styles.heroProof}><span><FiUsers /> People and projects</span><span><FiStar /> Starred work</span></div>
                     </div>
                     <div className={styles.heroVisual}><div className={styles.heroVisualTop}><span>PROFILE EXPLORER</span><span><i /> PUBLIC DATA</span></div><img className={styles.heroImage} src={heroArtwork} alt="A profile card connected to orbiting repository tiles" /><div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiGithub /></span><span><strong>Discover the work behind the handle</strong><small>Profiles, activity, and repositories</small></span></div></div>

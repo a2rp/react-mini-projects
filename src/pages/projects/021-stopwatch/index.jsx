@@ -133,7 +133,7 @@ const Stopwatch = () => {
                         <p className={styles.eyebrow}><FiClock /> MINI PROJECT 21 <span className={styles.heroDot} /> TIME, IN FOCUS</p>
                         <h1 className={styles.title}>Make every second <span>count.</span></h1>
                         <p className={styles.intro}>Start a precise timer, mark each lap, and compare your splits as they happen. Keep your focus on the moment and the pace.</p>
-                        <a className={styles.heroAction} href="#stopwatch-workspace">Start timing <FiArrowRight /></a>
+                        <a className={`${styles.heroAction} projectHeroButton`} href="#stopwatch-workspace">Start timing <FiArrowRight /></a>
                         <div className={styles.heroProof}><span><FiFlag /> Save lap times</span><span><FiActivity /> Track your pace</span></div>
                     </div>
                     <div className={styles.heroVisual}><div className={styles.heroVisualTop}><span>PRECISION TIMER</span><span><i /> READY TO RUN</span></div><img className={styles.heroImage} src={heroArtwork} alt="A brushed silver stopwatch with a mint timing hand" /><div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiTarget /></span><span><strong>Your next interval starts here</strong><small>Time it, lap it, review every split</small></span></div></div>

@@ -77,7 +77,7 @@ const StarRatings = () => {
                         <p className={styles.eyebrow}><FiStar aria-hidden="true" /> MINI PROJECT 03 <span className={styles.heroDot} /> SHARE YOUR EXPERIENCE</p>
                         <h1 className={styles.title}>A little feedback goes <span>a long way.</span></h1>
                         <p className={styles.intro}>Rate the details that shape an experience. Explore an accessible five star control and watch every review update the overall picture.</p>
-                        <a className={styles.heroAction} href="#rating-card-title"><span>Leave a rating</span><FiArrowRight aria-hidden="true" /></a>
+                        <a className={`${styles.heroAction} projectHeroButton`} href="#rating-card-title"><span>Leave a rating</span><FiArrowRight aria-hidden="true" /></a>
                         <div className={styles.heroProof} aria-label="Rating features">
                             <span><FiStar aria-hidden="true" /> Five point scale</span>
                             <span><FiCheckCircle aria-hidden="true" /> Live average</span>

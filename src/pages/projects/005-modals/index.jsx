@@ -191,7 +191,7 @@ const Modals = () => {
                         <p className={styles.eyebrow}><FiMessageSquare aria-hidden="true" /> MINI PROJECT 05 <span className={styles.heroDot} /> FOCUSED DIALOGS</p>
                         <h1 className={styles.title}>Bring the next step <span>into focus.</span></h1>
                         <p className={styles.intro}>Use a dialog for a clear decision, a quick explanation, or a small form. Try three patterns built with the browser's native modal layer.</p>
-                        <a className={styles.heroAction} href="#modal-demo-title"><span>Explore modal patterns</span><FiArrowUpRight aria-hidden="true" /></a>
+                        <a className={`${styles.heroAction} projectHeroButton`} href="#modal-demo-title"><span>Explore modal patterns</span><FiArrowUpRight aria-hidden="true" /></a>
                         <div className={styles.heroProof} aria-label="Modal features">
                             <span><FiCheck aria-hidden="true" /> Clear actions</span>
                             <span><FiInfo aria-hidden="true" /> Three patterns</span>

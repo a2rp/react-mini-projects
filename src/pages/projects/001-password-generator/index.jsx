@@ -157,7 +157,7 @@ const PasswordGenerator = () => {
                         <p className={styles.eyebrow}><FiShield aria-hidden="true" /> MINI PROJECT 01 <span className={styles.eyebrowDot} /> PRIVATE BY DESIGN</p>
                         <h1 className={styles.title}>Make every login <span>harder to guess.</span></h1>
                         <p className={styles.intro}>Build a strong, one of a kind password in seconds. Tune the length, choose your character mix, then check its strength as you type.</p>
-                        <a className={styles.heroAction} href="#generator-title"><span>Create a password</span><FiArrowDown aria-hidden="true" /></a>
+                        <a className={`${styles.heroAction} projectHeroButton`} href="#generator-title"><span>Create a password</span><FiArrowDown aria-hidden="true" /></a>
                         <div className={styles.heroProof} aria-label="Password tool features">
                             <span><FiKey aria-hidden="true" /> Custom length</span>
                             <span><FiZap aria-hidden="true" /> Instant strength check</span>

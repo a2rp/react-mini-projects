@@ -69,7 +69,7 @@ const HelloWorld = () => {
                             enter a name, and watch a reusable component respond to state
                             changes in real time.
                         </p>
-                        <a className={styles.heroAction} href="#interactive-demo">
+                        <a className={`${styles.heroAction} projectHeroButton`} href="#interactive-demo">
                             <FiCode aria-hidden="true" />
                             <span>Try the greeting</span>
                             <FiArrowUpRight aria-hidden="true" />

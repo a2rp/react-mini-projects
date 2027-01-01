@@ -105,7 +105,7 @@ const CustomTabs = () => {
                         <p className={styles.eyebrow}><FiColumns aria-hidden="true" /> MINI PROJECT 04 <span className={styles.heroDot} /> FLEXIBLE WORKSPACE</p>
                         <h1 className={styles.title}>Keep every view <span>within reach.</span></h1>
                         <p className={styles.intro}>Move between related views without losing your place. Switch the tab orientation, explore workspace panels, and use the arrow keys to navigate.</p>
-                        <a className={styles.heroAction} href="#tabs-demo-title"><span>Explore the tabs</span><FiArrowRight aria-hidden="true" /></a>
+                        <a className={`${styles.heroAction} projectHeroButton`} href="#tabs-demo-title"><span>Explore the tabs</span><FiArrowRight aria-hidden="true" /></a>
                         <div className={styles.heroProof} aria-label="Tab features">
                             <span><FiGrid aria-hidden="true" /> Focused views</span>
                             <span><FiColumns aria-hidden="true" /> Two layouts</span>
@@ -242,8 +242,8 @@ const CustomTabs = () => {
                         </p>
                         <ul className={styles.keyList}>
                             <li>
-                                <kbd>{orientation === "horizontal" ? "←" : "↑"}</kbd>
-                                <kbd>{orientation === "horizontal" ? "→" : "↓"}</kbd>
+                                <kbd>{orientation === "horizontal" ? "â†" : "â†‘"}</kbd>
+                                <kbd>{orientation === "horizontal" ? "â†’" : "â†“"}</kbd>
                                 <span>Move between tabs</span>
                             </li>
                             <li>

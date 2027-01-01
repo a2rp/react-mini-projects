@@ -96,7 +96,7 @@ const GuessTheNumber = () => {
                         <p className={styles.eyebrow}><FiHash /> MINI PROJECT 20 <span className={styles.heroDot} /> NUMBER QUEST</p>
                         <h1 className={styles.title}>Can you find the <span>hidden number?</span></h1>
                         <p className={styles.intro}>Choose your challenge, follow the higher and lower hints, and see how quickly you can crack the secret number.</p>
-                        <a className={styles.heroAction} href="#guess-game">Take the challenge <FiArrowRight /></a>
+                        <a className={`${styles.heroAction} projectHeroButton`} href="#guess-game">Take the challenge <FiArrowRight /></a>
                         <div className={styles.heroProof}><span><FiZap /> Three difficulty levels</span><span><FiHash /> Helpful clues</span></div>
                     </div>
                     <div className={styles.heroVisual}><div className={styles.heroVisualTop}><span>THE SECRET IS SET</span><span><i /> YOUR TURN</span></div><img className={styles.heroImage} src={heroArtwork} alt="A glowing mystery sphere with higher and lower hint symbols" /><div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiCheck /></span><span><strong>Every guess brings a clue</strong><small>Use the hints to narrow it down</small></span></div></div>

@@ -64,7 +64,7 @@ const ThemeSwitcher = () => {
                         <p className={styles.eyebrow}><FiLayers aria-hidden="true" /> MINI PROJECT 06 <span className={styles.heroDot} /> YOUR DISPLAY, YOUR WAY</p>
                         <h1 className={styles.title}>Find your <span>favorite mode.</span></h1>
                         <p className={styles.intro}>Shape the interface around your day. Compare light and dark themes, pick an accent color, and see your saved preferences update the workspace preview.</p>
-                        <a className={styles.heroAction} href="#controls-title"><span>Customize appearance</span><FiArrowRight aria-hidden="true" /></a>
+                        <a className={`${styles.heroAction} projectHeroButton`} href="#controls-title"><span>Customize appearance</span><FiArrowRight aria-hidden="true" /></a>
                         <div className={styles.heroProof} aria-label="Theme features">
                             <span><FiSun aria-hidden="true" /> Light and dark</span>
                             <span><FiCheck aria-hidden="true" /> Five accents</span>

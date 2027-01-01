@@ -81,7 +81,7 @@ const Accordions = () => {
                         <p className={styles.eyebrow}><FiLayers aria-hidden="true" /> MINI PROJECT 02 <span className={styles.heroDot} /> INTERACTIVE PATTERNS</p>
                         <h1 className={styles.title}>Make room for <span>the answer.</span></h1>
                         <p className={styles.intro}>Keep related information tidy with a flexible accordion. Choose how sections open, explore the controls, and try the keyboard friendly experience.</p>
-                        <a className={styles.heroAction} href="#accordion-demo-title"><span>Explore the accordion</span><FiArrowRight aria-hidden="true" /></a>
+                        <a className={`${styles.heroAction} projectHeroButton`} href="#accordion-demo-title"><span>Explore the accordion</span><FiArrowRight aria-hidden="true" /></a>
                         <div className={styles.heroProof} aria-label="Accordion features">
                             <span><FiCheck aria-hidden="true" /> One or many open</span>
                             <span><FiCommand aria-hidden="true" /> Keyboard ready</span>

@@ -114,7 +114,7 @@ const SearchAutocomplete = () => {
                         <p className={styles.eyebrow}><FiSearch /> MINI PROJECT 15 <span className={styles.heroDot} /> FIND YOUR NEXT FAVORITE</p>
                         <h1 className={styles.title}>A craving away from <span>your next recipe.</span></h1>
                         <p className={styles.intro}>Search naturally and follow live suggestions to a dish that fits the moment. Keyboard friendly, quick, and ready to explore.</p>
-                        <a className={styles.heroAction} href="#recipe-search">Start exploring <FiArrowRight /></a>
+                        <a className={`${styles.heroAction} projectHeroButton`} href="#recipe-search">Start exploring <FiArrowRight /></a>
                         <div className={styles.heroProof}><span><FiClock /> Quick suggestions</span><span><FiStar /> Recipe ratings</span></div>
                     </div>
                     <div className={styles.heroVisual}><div className={styles.heroVisualTop}><span>RECIPE FINDER</span><span><i /> SEARCH READY</span></div><img className={styles.heroImage} src={heroArtwork} alt="An open cookbook with colorful ingredients and a magnifying glass" /><div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiSearch /></span><span><strong>Follow the flavor</strong><small>Search and discover your next dish</small></span></div></div>
@@ -233,7 +233,7 @@ const SearchAutocomplete = () => {
 
                                 {recipes.length > 0 && (
                                     <p className={styles.keyboardHint}>
-                                        <kbd>â†“</kbd><kbd>â†‘</kbd><span>Move</span>
+                                        <kbd>Ã¢â€ â€œ</kbd><kbd>Ã¢â€ â€˜</kbd><span>Move</span>
                                         <kbd>Enter</kbd><span>Select</span>
                                         <kbd>Esc</kbd><span>Close</span>
                                     </p>

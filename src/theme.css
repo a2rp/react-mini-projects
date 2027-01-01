@@ -11,6 +11,10 @@
     --color-primary-hover: #404040;
     --color-on-primary: #ffffff;
     --color-focus: #737373;
+    --hero-cta-surface: #f1f5f9;
+    --hero-cta-surface-hover: #ffffff;
+    --hero-cta-ink: #111827;
+    --hero-cta-outline: #7dd3fc;
 }
 
 :root[data-theme="dark"] {

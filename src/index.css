@@ -146,3 +146,47 @@ table {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* Shared project hero CTA */
+.projectHeroButton.projectHeroButton {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 0.8rem 1.1rem;
+    border: 1px solid var(--hero-cta-surface);
+    border-radius: 0.8rem;
+    background: var(--hero-cta-surface);
+    color: var(--hero-cta-ink);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.projectHeroButton.projectHeroButton:hover {
+    border-color: var(--hero-cta-surface-hover);
+    background: var(--hero-cta-surface-hover);
+    color: var(--hero-cta-ink);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+}
+
+.projectHeroButton.projectHeroButton:focus-visible {
+    outline: 3px solid var(--hero-cta-outline);
+    outline-offset: 4px;
+}
+
+.projectHeroButton.projectHeroButton svg {
+    flex: 0 0 auto;
+    color: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .projectHeroButton.projectHeroButton {
+        transition: none;
+    }
+}

@@ -273,3 +273,15 @@
 .heroVisual {
     z-index: auto;
 }
+/* Stretch the artwork layer to the hero's computed box */
+.heroVisual {
+    width: auto;
+    height: auto;
+}
+/* Let the full-bleed artwork exceed the old preview height cap */
+.heroVisual,
+.heroVisual > img,
+.heroArtwork,
+.heroImage {
+    max-height: none;
+}

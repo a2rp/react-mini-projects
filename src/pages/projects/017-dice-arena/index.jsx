@@ -131,7 +131,7 @@ const DiceArena = () => {
                         <p className={styles.eyebrow}><FiShuffle /> MINI PROJECT 17 <span className={styles.heroDot} /> ROLL TABLE</p>
                         <h1 className={styles.title}>A little chance. <span>A lot of fun.</span></h1>
                         <p className={styles.intro}>Set your dice, roll for a new total, and hold the faces you want to keep. Your recent throws stay close as the game unfolds.</p>
-                        <a className={styles.heroAction} href="#dice-table">Take your place <FiArrowRight /></a>
+                        <a className={`${styles.heroAction} projectHeroButton`} href="#dice-table">Take your place <FiArrowRight /></a>
                         <div className={styles.heroProof}><span><FiLayers /> Custom dice count</span><span><FiActivity /> Roll history</span></div>
                     </div>
                     <div className={styles.heroVisual}><div className={styles.heroVisualTop}><span>THE DICE ARE SET</span><span><i /> TABLE OPEN</span></div><img className={styles.heroImage} src={heroArtwork} alt="Ivory dice with violet pips on a softly lit game table" /><div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiZap /></span><span><strong>Ready when you are</strong><small>Roll, hold, and try your luck again</small></span></div></div>

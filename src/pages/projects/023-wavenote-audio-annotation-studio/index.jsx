@@ -216,7 +216,7 @@ const WaveNote = () => {
                <p className={styles.eyebrow}><FiMusic /> MINI PROJECT 23 <span className={styles.heroDot} /> WAVENOTE STUDIO</p>
                <h1 className={styles.title}>Listen closely. <span>Mark every moment.</span></h1>
                <p className={styles.intro}>Bring an audio file into a focused workspace, follow its waveform, and place timestamped notes exactly where ideas happen.</p>
-               <a className={styles.heroAction} href="#wavenote-workspace">Open the studio <FiArrowRight /></a>
+               <a className={`${styles.heroAction} projectHeroButton`} href="#wavenote-workspace">Open the studio <FiArrowRight /></a>
                <div className={styles.heroProof}><span><FiClock /> Timestamped notes</span><span><FiFileText /> Export annotations</span></div>
            </div>
            <div className={styles.heroVisual}><div className={styles.heroVisualTop}><span>AUDIO ANNOTATION</span><span><i /> STUDIO READY</span></div><img className={styles.heroImage} src={heroArtwork} alt="A flowing audio waveform marked with glowing annotation pins" /><div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiMusic /></span><span><strong>Every sound has a story</strong><small>Capture the moment while you listen</small></span></div></div>
@@ -255,7 +255,7 @@ const WaveNote = () => {
                                 <>
                                     <div className={styles.fileSummary}>
                                         <span className={styles.fileIcon} aria-hidden="true"><FiFileText /></span>
-                                        <div className={styles.fileDetails}><strong title={fileName}>{fileName}</strong><span>{(fileSize / (1024 * 1024)).toFixed(1)} MB <i aria-hidden="true">â€¢</i> {duration ? formatTime(duration) : "Reading duration"}</span></div>
+                                        <div className={styles.fileDetails}><strong title={fileName}>{fileName}</strong><span>{(fileSize / (1024 * 1024)).toFixed(1)} MB <i aria-hidden="true">Ã¢â‚¬Â¢</i> {duration ? formatTime(duration) : "Reading duration"}</span></div>
                                         <button className={styles.replaceButton} type="button" onClick={() => inputRef.current?.click()}>Replace</button>
                                     </div>
                                     <div className={styles.waveSection}>
