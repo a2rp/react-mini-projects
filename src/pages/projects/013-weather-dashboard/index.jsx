@@ -1,4 +1,4 @@
-import { FiArrowRight, useState } from "react";
+import { useState } from "react";
 import { FiArrowRight,
     FiAlertCircle,
     FiCloud,
@@ -15,7 +15,7 @@ import { FiArrowRight,
 } from "react-icons/fi";
 import heroArtwork from "./images/weather-horizon-hero.webp";
 import ReactConcepts from "../../../components/reactConcepts";
-import { FiArrowRight,
+import {
     findCityCoordinates,
     getCurrentWeather,
     getFiveDayForecast,
