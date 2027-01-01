@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FiArrowRight, FiCheck, FiChevronDown, FiLayers, FiMinus, FiPlus } from "react-icons/fi";
+import { FiArrowRight, FiCheck, FiChevronDown, FiCommand, FiLayers, FiMinus, FiMousePointer, FiPlus } from "react-icons/fi";
 import styles from "./styles.module.css";
 import heroArtwork from "./images/accordion-hero.webp";
 import ReactConcepts from "../../../components/reactConcepts";
