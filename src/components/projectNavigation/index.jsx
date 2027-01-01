@@ -31,6 +31,14 @@ const ProjectNavigation = () => {
                         </span>
                     </span>
                 </NavLink>
+                <span
+                    className={styles.position}
+                    aria-label={`Project ${currentIndex + 1} of ${projectRoutes.length}`}
+                >
+                    <span>{String(currentIndex + 1).padStart(2, "0")}</span>
+                    <span className={styles.positionDivider}>/</span>
+                    <span>{String(projectRoutes.length).padStart(2, "0")}</span>
+                </span>
                 <NavLink
                     className={`${styles.link} ${styles.next}`}
                     to={nextProject.path}

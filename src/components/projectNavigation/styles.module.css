@@ -87,3 +87,31 @@
         max-width: 9rem;
     }
 }
+.position {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    color: var(--color-text);
+    font-size: 0.72rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.positionDivider {
+    color: var(--color-text-muted);
+    font-weight: 500;
+}
+
+@media (max-width: 30rem) {
+    .position {
+        gap: 0.2rem;
+        padding-inline: 0.45rem;
+        font-size: 0.65rem;
+    }
+}
