@@ -47,9 +47,25 @@ const projectIcons = {
     FiTarget,
 };
 
+const heroImageAssets = import.meta.glob("./*/images/*hero.webp", {
+    eager: true,
+    import: "default",
+    query: "?url",
+});
+const heroImagesByProject = Object.fromEntries(
+    Object.entries(heroImageAssets).map(([assetPath, imageUrl]) => [
+        assetPath.split("/")[1],
+        imageUrl,
+    ]),
+);
 const projects = routeConfig
     .filter(({ kind }) => kind === "project")
-    .map((project) => ({ ...project, title: project.label, icon: projectIcons[project.icon] }));
+    .map((project) => ({
+        ...project,
+        title: project.label,
+        icon: projectIcons[project.icon],
+        heroImage: heroImagesByProject[project.sourcePath.split("/").at(-1)],
+    }));
 
 const Projects = () => {
     const [searchQuery, setSearchQuery] = useState("");
@@ -131,11 +147,11 @@ const Projects = () => {
             {pageProjects.length > 0 ? (
                 <>
                     <ul className={styles.grid} role="list">
-                        {pageProjects.map(({ title, description, path, icon: Icon, tags, sourcePath }) => {
+                        {pageProjects.map(({ title, description, path, icon: Icon, tags, sourcePath, heroImage }) => {
                             const projectNumber = Number(sourcePath?.match(/(\d{3})-/)?.[1] ?? 0);
 
                             return (
-                                <li className={styles.card} key={path}>
+                                <li className={styles.card} key={path} style={{ "--card-art": `url("${heroImage}")` }}>
                                     <div className={styles.cardTop}>
                                         <span className={styles.iconWrap}>
                                             <Icon aria-hidden="true" />
