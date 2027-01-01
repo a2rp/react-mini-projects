@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { FiActivity, FiClock, FiFlag, FiPause, FiPlay, FiRotateCcw, FiTarget, FiZap } from "react-icons/fi";
+import { FiArrowRight, FiActivity, FiClock, FiFlag, FiPause, FiPlay, FiRotateCcw, FiTarget, FiZap } from "react-icons/fi";
+import heroArtwork from "./images/stopwatch-precision-hero.webp";
 import ReactConcepts from "../../../components/reactConcepts";
 import styles from "./styles.module.css";
 
@@ -128,9 +129,14 @@ const Stopwatch = () => {
         <div className={styles.page}>
             <main className={styles.container}>
                 <header className={styles.hero}>
-                    <p className={styles.eyebrow}>MINI PROJECT 21</p>
-                    <h1 className={styles.title}>Stopwatch</h1>
-                    <p className={styles.intro}>Start the clock, mark laps, and compare each split as it happens. Keep it running for a focused session or time anything you want to measure.</p>
+                    <div className={styles.heroCopy}>
+                        <p className={styles.eyebrow}><FiClock /> MINI PROJECT 21 <span className={styles.heroDot} /> TIME, IN FOCUS</p>
+                        <h1 className={styles.title}>Make every second <span>count.</span></h1>
+                        <p className={styles.intro}>Start a precise timer, mark each lap, and compare your splits as they happen. Keep your focus on the moment and the pace.</p>
+                        <a className={styles.heroAction} href="#stopwatch-workspace">Start timing <FiArrowRight /></a>
+                        <div className={styles.heroProof}><span><FiFlag /> Save lap times</span><span><FiActivity /> Track your pace</span></div>
+                    </div>
+                    <div className={styles.heroVisual}><div className={styles.heroVisualTop}><span>PRECISION TIMER</span><span><i /> READY TO RUN</span></div><img className={styles.heroImage} src={heroArtwork} alt="A brushed silver stopwatch with a mint timing hand" /><div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiTarget /></span><span><strong>Your next interval starts here</strong><small>Time it, lap it, review every split</small></span></div></div>
                 </header>
 
                 <ReactConcepts
@@ -138,7 +144,7 @@ const Stopwatch = () => {
                     concepts={["Stateful controls", "Refs for timing", "Interval cleanup", "Derived lap records"]}
                 />
 
-                <section className={styles.workspace} aria-labelledby="stopwatch-title">
+                <section className={styles.workspace} id="stopwatch-workspace" aria-labelledby="stopwatch-title">
                     <div className={styles.timerCard}>
                         <div className={styles.cardHeader}>
                             <div className={styles.cardHeading}>
