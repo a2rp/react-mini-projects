@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {
+    FiArrowRight,
     FiAlertCircle,
     FiBriefcase,
     FiCalendar,
