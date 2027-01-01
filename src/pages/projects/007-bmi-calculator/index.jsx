@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { FiActivity, FiRefreshCw } from "react-icons/fi";
+import { FiActivity, FiArrowRight, FiCheckCircle, FiRefreshCw } from "react-icons/fi";
 import styles from "./styles.module.css";
+import heroArtwork from "./images/bmi-calculator-hero.webp";
 import ReactConcepts from "../../../components/reactConcepts";
 
 const initialWeight = "70";
@@ -60,13 +61,24 @@ const BmiCalculator = () => {
     return (
         <div className={styles.page}>
             <main className={styles.container}>
+
                 <header className={styles.hero}>
-                    <p className={styles.eyebrow}>MINI PROJECT 07</p>
-                    <h1 className={styles.title}>BMI Calculator</h1>
-                    <p className={styles.intro}>
-                        Enter your weight and height to calculate your body mass index. The result
-                        updates as you type and moves across the matching range on the scale.
-                    </p>
+                    <div className={styles.heroCopy}>
+                        <p className={styles.eyebrow}><FiActivity aria-hidden="true" /> MINI PROJECT 07 <span className={styles.heroDot} /> WELLNESS TOOLKIT</p>
+                        <h1 className={styles.title}>Understand the <span>number.</span></h1>
+                        <p className={styles.intro}>Enter a height and weight to explore how the BMI formula works. See the calculation and its broad range update as you change either measurement.</p>
+                        <a className={styles.heroAction} href="#form-title"><span>Calculate your BMI</span><FiArrowRight aria-hidden="true" /></a>
+                        <div className={styles.heroProof} aria-label="Calculator features">
+                            <span><FiActivity aria-hidden="true" /> Instant calculation</span>
+                            <span><FiCheckCircle aria-hidden="true" /> Clear range guide</span>
+                            <span><FiRefreshCw aria-hidden="true" /> Easy to reset</span>
+                        </div>
+                    </div>
+                    <div className={styles.heroVisual}>
+                        <div className={styles.heroVisualTop}><span><FiActivity aria-hidden="true" /> BMI EXPLORER</span><span><i /> LIVE RESULT</span></div>
+                        <img className={styles.heroImage} src={heroArtwork} alt="Mint measuring tape, scale and abstract wellness chart" />
+                        <div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiCheckCircle aria-hidden="true" /></span><span><strong>A simple screening measure</strong><small>Explore the formula and ranges</small></span></div>
+                    </div>
                 </header>
 
                 <ReactConcepts
