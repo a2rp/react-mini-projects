@@ -13,6 +13,7 @@ import {
     FiStar,
     FiUsers,
 } from "react-icons/fi";
+import heroArtwork from "./images/github-discovery-hero.webp";
 import ReactConcepts from "../../../components/reactConcepts";
 import { getGitHubProfile, getTopRepositories } from "./githubApi";
 import styles from "./styles.module.css";
@@ -79,11 +80,14 @@ const GitHubProfileFinder = () => {
         <div className={styles.page}>
             <main className={styles.container}>
                 <header className={styles.hero}>
-                    <p className={styles.eyebrow}>MINI PROJECT 14</p>
-                    <h1 className={styles.title}>GitHub Profile Finder</h1>
-                    <p className={styles.intro}>
-                        Find a GitHub user to explore their profile, public activity, and most-starred repositories.
-                    </p>
+                    <div className={styles.heroCopy}>
+                        <p className={styles.eyebrow}><FiGithub /> MINI PROJECT 14 <span className={styles.heroDot} /> DEVELOPER DISCOVERY</p>
+                        <h1 className={styles.title}>Every profile has a <span>story to explore.</span></h1>
+                        <p className={styles.intro}>Look up a GitHub username and get a quick read on their work, community, and standout repositories.</p>
+                        <a className={styles.heroAction} href="#github-workspace">Find a profile <FiArrowRight /></a>
+                        <div className={styles.heroProof}><span><FiUsers /> People and projects</span><span><FiStar /> Starred work</span></div>
+                    </div>
+                    <div className={styles.heroVisual}><div className={styles.heroVisualTop}><span>PROFILE EXPLORER</span><span><i /> PUBLIC DATA</span></div><img className={styles.heroImage} src={heroArtwork} alt="A profile card connected to orbiting repository tiles" /><div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiGithub /></span><span><strong>Discover the work behind the handle</strong><small>Profiles, activity, and repositories</small></span></div></div>
                 </header>
 
                 <ReactConcepts
@@ -91,7 +95,7 @@ const GitHubProfileFinder = () => {
                     concepts={["Shared Axios instance", "REST API requests", "Async state and error handling", "Conditional rendering"]}
                 />
 
-                <section className={styles.workspace} aria-label="GitHub profile finder">
+                <section className={styles.workspace} id="github-workspace" aria-label="GitHub profile finder">
                     <form className={styles.searchPanel} onSubmit={handleSearch}>
                         <div className={styles.panelHeading}>
                             <span className={styles.icon}><FiGithub aria-hidden="true" /></span>
