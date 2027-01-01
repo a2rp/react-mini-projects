@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
+    FiArrowRight,
     FiActivity,
     FiAward,
     FiCpu,
@@ -8,6 +9,7 @@ import {
     FiZap,
 } from "react-icons/fi";
 import { FaHandPaper, FaHandRock, FaHandScissors } from "react-icons/fa";
+import heroArtwork from "./images/rps-arena-hero.webp";
 import ReactConcepts from "../../../components/reactConcepts";
 import styles from "./styles.module.css";
 
@@ -163,9 +165,14 @@ const RockPaperScissors = () => {
         <div className={styles.page}>
             <main className={styles.container}>
                 <header className={styles.hero}>
-                    <p className={styles.eyebrow}>MINI PROJECT 19</p>
-                    <h1 className={styles.title}>Rock Paper Scissors</h1>
-                    <p className={styles.intro}>Pick your move and face off against the computer in a quick best-of match. Read the result, watch the score shift, and see how long you can keep a winning streak alive.</p>
+                    <div className={styles.heroCopy}>
+                        <p className={styles.eyebrow}><FiTarget /> MINI PROJECT 19 <span className={styles.heroDot} /> THE DUEL</p>
+                        <h1 className={styles.title}>Three moves. <span>One quick showdown.</span></h1>
+                        <p className={styles.intro}>Pick rock, paper, or scissors and take on the computer. Play to the target score, then see if you can keep a winning streak alive.</p>
+                        <a className={styles.heroAction} href="#rps-duel">Enter the arena <FiArrowRight /></a>
+                        <div className={styles.heroProof}><span><FiAward /> Match scoring</span><span><FiActivity /> Win streaks</span></div>
+                    </div>
+                    <div className={styles.heroVisual}><div className={styles.heroVisualTop}><span>READY FOR ROUND ONE</span><span><i /> ARENA OPEN</span></div><img className={styles.heroImage} src={heroArtwork} alt="Three sculptural symbols for rock, paper, and scissors" /><div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiTarget /></span><span><strong>Choose your move</strong><small>Outplay the computer and take the match</small></span></div></div>
                 </header>
 
                 <ReactConcepts
