@@ -119,7 +119,7 @@
 }
 
 .choice:hover {
-    transform: translateY(-2px);
+    
     border-color: var(--color-text-muted);
 }
 
@@ -194,7 +194,7 @@
 
 .openButton:hover,
 .secondaryButton:hover {
-    transform: translateY(-1px);
+    
     border-color: var(--color-text-muted);
     background: var(--color-surface-muted);
 }
@@ -214,7 +214,7 @@
 }
 
 .primaryButton:hover {
-    transform: translateY(-1px);
+    
     background: var(--color-primary-hover);
 }
 
@@ -225,7 +225,7 @@
 }
 
 .dangerButton:hover {
-    transform: translateY(-1px);
+    
     background: #912018;
 }
 
@@ -506,12 +506,15 @@
 .demoCard,.guideCard { box-shadow:0 8px 24px color-mix(in srgb,var(--color-text) 4%,transparent); transition:box-shadow 180ms ease; }
 .demoCard:hover,.guideCard:hover { box-shadow:0 14px 32px color-mix(in srgb,var(--color-text) 10%,transparent); }
 .choice { transition:box-shadow 160ms ease; }
-.choice:hover { transform:none; border-color:var(--color-border); box-shadow:0 8px 20px color-mix(in srgb,var(--color-text) 10%,transparent); }
+.choice:hover {  border-color:var(--color-border); box-shadow:0 8px 20px color-mix(in srgb,var(--color-text) 10%,transparent); }
 .openButton,.primaryButton,.secondaryButton,.dangerButton,.iconButton { transition:box-shadow 160ms ease; }
-.openButton:hover,.secondaryButton:hover { transform:none; border-color:var(--color-border); background:var(--color-surface); box-shadow:0 7px 18px color-mix(in srgb,var(--color-text) 12%,transparent); }
-.primaryButton:hover { transform:none; background:var(--color-primary); box-shadow:0 8px 20px color-mix(in srgb,var(--color-primary) 28%,transparent); }
-.dangerButton:hover { transform:none; background:#b42318; box-shadow:0 8px 20px rgb(180 35 24 / 24%); }
+.openButton:hover,.secondaryButton:hover {  border-color:var(--color-border); background:var(--color-surface); box-shadow:0 7px 18px color-mix(in srgb,var(--color-text) 12%,transparent); }
+.primaryButton:hover {  background:var(--color-primary); box-shadow:0 8px 20px color-mix(in srgb,var(--color-primary) 28%,transparent); }
+.dangerButton:hover {  background:#b42318; box-shadow:0 8px 20px rgb(180 35 24 / 24%); }
 .iconButton:hover { background:transparent; color:var(--color-text-muted); box-shadow:0 5px 14px color-mix(in srgb,var(--color-text) 12%,transparent); }
 @media (max-width:54rem) { .hero { grid-template-columns:minmax(0,1fr) minmax(16rem,.8fr); gap:1.5rem; } }
 @media (max-width:42rem) { .hero { grid-template-columns:1fr; padding:1.25rem; } .heroCopy { padding-block:.5rem 0; } .heroVisual { max-width:34rem; width:100%; margin-inline:auto; } }
 @media (prefers-reduced-motion:reduce) { .hero,.heroAction,.heroVisual,.heroVisualNote,.demoCard,.guideCard,.choice,.openButton,.primaryButton,.secondaryButton,.dangerButton,.iconButton { transition:none; } }
+
+.page button, .page a { transition: box-shadow 180ms ease; }
+.page button:hover:not(:disabled), .page a:hover { box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14); }
