@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
+    FiArrowRight,
     FiAlignLeft,
     FiClock,
     FiCopy,
@@ -10,6 +11,7 @@ import {
     FiTrash2,
     FiZap,
 } from "react-icons/fi";
+import heroArtwork from "./images/writing-stats-hero.webp";
 import ReactConcepts from "../../../components/reactConcepts";
 import styles from "./styles.module.css";
 
@@ -141,12 +143,14 @@ const WordAndLetterCounter = () => {
         <div className={styles.page}>
             <main className={styles.container}>
                 <header className={styles.hero}>
-                    <p className={styles.eyebrow}>MINI PROJECT 22</p>
-                    <h1 className={styles.title}>Word and Letter Counter</h1>
-                    <p className={styles.intro}>
-                        Paste or write anything to see a live breakdown of its words, letters,
-                        characters, sentences, and paragraphs.
-                    </p>
+                    <div className={styles.heroCopy}>
+                        <p className={styles.eyebrow}><FiType /> MINI PROJECT 22 <span className={styles.heroDot} /> WRITING STATS</p>
+                        <h1 className={styles.title}>Know what your <span>words are doing.</span></h1>
+                        <p className={styles.intro}>Paste or draft your text and get an instant count of words, characters, sentences, and reading time, all in one clear view.</p>
+                        <a className={styles.heroAction} href="#counter-workspace">Count your text <FiArrowRight /></a>
+                        <div className={styles.heroProof}><span><FiHash /> Live word count</span><span><FiClock /> Reading time</span></div>
+                    </div>
+                    <div className={styles.heroVisual}><div className={styles.heroVisualTop}><span>TEXT ANALYTICS</span><span><i /> LIVE COUNTING</span></div><img className={styles.heroImage} src={heroArtwork} alt="Ink strokes becoming tidy writing metrics and typographic forms" /><div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiFileText /></span><span><strong>Every draft, in perspective</strong><small>Words, letters, and reading pace</small></span></div></div>
                 </header>
 
                 <ReactConcepts
@@ -154,7 +158,7 @@ const WordAndLetterCounter = () => {
                     concepts={["Controlled textarea", "Memoized derived data", "Unicode-aware counting", "Clipboard API"]}
                 />
 
-                <section className={styles.workspace} aria-label="Text counter">
+                <section className={styles.workspace} id="counter-workspace" aria-label="Text counter">
                     <article className={styles.editorCard} aria-labelledby="editor-title">
                         <header className={styles.cardHeader}>
                             <div className={styles.headingGroup}>
