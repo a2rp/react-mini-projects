@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FiArrowDown, FiCheck, FiCopy, FiKey, FiLock, FiRefreshCw, FiShield, FiZap } from "react-icons/fi";
 import styles from "./styles.module.css";
-import heroImage from "./password-security-hero.webp";
+import heroImage from "./images/password-security-hero.webp";
 import ReactConcepts from "../../../components/reactConcepts";
 
 const characterGroups = [
