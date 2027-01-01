@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import {
+    FiArrowRight,
     FiClock,
     FiSearch,
     FiStar,
     FiX,
 } from "react-icons/fi";
+import heroArtwork from "./images/recipe-discovery-hero.webp";
 import ReactConcepts from "../../../components/reactConcepts";
 import { searchRecipes } from "./searchApi";
 import {
@@ -108,12 +110,14 @@ const SearchAutocomplete = () => {
         <div className={styles.page}>
             <main className={styles.container}>
                 <header className={styles.hero}>
-                    <p className={styles.eyebrow}>MINI PROJECT 16</p>
-                    <h1 className={styles.title}>Search Autocomplete</h1>
-                    <p className={styles.intro}>
-                        Find a recipe from live suggestions. Use your keyboard to move through
-                        results, choose one, or click anywhere outside the search to close the list.
-                    </p>
+                    <div className={styles.heroCopy}>
+                        <p className={styles.eyebrow}><FiSearch /> MINI PROJECT 15 <span className={styles.heroDot} /> FIND YOUR NEXT FAVORITE</p>
+                        <h1 className={styles.title}>A craving away from <span>your next recipe.</span></h1>
+                        <p className={styles.intro}>Search naturally and follow live suggestions to a dish that fits the moment. Keyboard friendly, quick, and ready to explore.</p>
+                        <a className={styles.heroAction} href="#recipe-search">Start exploring <FiArrowRight /></a>
+                        <div className={styles.heroProof}><span><FiClock /> Quick suggestions</span><span><FiStar /> Recipe ratings</span></div>
+                    </div>
+                    <div className={styles.heroVisual}><div className={styles.heroVisualTop}><span>RECIPE FINDER</span><span><i /> SEARCH READY</span></div><img className={styles.heroImage} src={heroArtwork} alt="An open cookbook with colorful ingredients and a magnifying glass" /><div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiSearch /></span><span><strong>Follow the flavor</strong><small>Search and discover your next dish</small></span></div></div>
                 </header>
 
                 <ReactConcepts
@@ -121,7 +125,7 @@ const SearchAutocomplete = () => {
                     concepts={["Custom hooks", "Debounced Axios requests", "ARIA combobox", "Keyboard navigation"]}
                 />
 
-                <section className={styles.searchCard} aria-labelledby="search-title">
+                <section className={styles.searchCard} id="recipe-search" aria-labelledby="search-title">
                     <div className={styles.cardHeading}>
                         <span className={styles.cardIcon} aria-hidden="true"><FiSearch /></span>
                         <div>
@@ -229,7 +233,7 @@ const SearchAutocomplete = () => {
 
                                 {recipes.length > 0 && (
                                     <p className={styles.keyboardHint}>
-                                        <kbd>↓</kbd><kbd>↑</kbd><span>Move</span>
+                                        <kbd>â†“</kbd><kbd>â†‘</kbd><span>Move</span>
                                         <kbd>Enter</kbd><span>Select</span>
                                         <kbd>Esc</kbd><span>Close</span>
                                     </p>
