@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+    FiArrowRight,
+    FiClock,
     FiCoffee,
     FiPause,
     FiPlay,
@@ -10,6 +12,7 @@ import {
 } from "react-icons/fi";
 import ReactConcepts from "../../../components/reactConcepts";
 import styles from "./styles.module.css";
+import heroArtwork from "./images/pomodoro-timer-hero.webp";
 
 const MIN_MINUTES = 1;
 const MAX_MINUTES = 120;
@@ -201,17 +204,25 @@ const PomodoroTimer = () => {
     return (
         <div className={styles.page}>
             <main className={styles.container}>
+    
                 <header className={styles.hero}>
-                    <p className={styles.eyebrow}>MINI PROJECT 09</p>
-                    <h1 className={styles.title}>Pomodoro &amp; Countdown Timer</h1>
-                    <p className={styles.intro}>
-                        Set your own focus and break lengths, then start a countdown that stays
-                        accurate while it runs. Pause or reset any time, and get an audio alert
-                        when the session ends.
-                    </p>
-                </header>
-
-                <ReactConcepts
+                    <div className={styles.heroCopy}>
+                        <p className={styles.eyebrow}><FiZap aria-hidden="true" /> MINI PROJECT 09 <span className={styles.heroDot} /> FOCUS, THEN RESET</p>
+                        <h1 className={styles.title}>Make time for <span>one thing.</span></h1>
+                        <p className={styles.intro}>Set a focus session, choose a break length, and let the timer keep your rhythm. Pause when you need to and return when you are ready.</p>
+                        <a className={styles.heroAction} href="#timer-title"><span>Start a focus session</span><FiArrowRight aria-hidden="true" /></a>
+                        <div className={styles.heroProof} aria-label="Timer features">
+                            <span><FiZap aria-hidden="true" /> Focus and break modes</span>
+                            <span><FiCoffee aria-hidden="true" /> Custom durations</span>
+                            <span><FiVolume2 aria-hidden="true" /> Session alert</span>
+                        </div>
+                    </div>
+                    <div className={styles.heroVisual}>
+                        <div className={styles.heroVisualTop}><span><FiClock aria-hidden="true" /> FOCUS TIMER</span><span><i /> READY</span></div>
+                        <img className={styles.heroImage} src={heroArtwork} alt="Mint and ivory focus timer beside a coffee cup and leaf" />
+                        <div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiPlay aria-hidden="true" /></span><span><strong>Start at your own pace</strong><small>Focus sessions that fit your day</small></span></div>
+                    </div>
+                </header>              <ReactConcepts
                     summary="React state stores the selected session, custom durations, and timer controls. An effect updates the countdown against a deadline, while the Web Audio API plays a short alert when time is up."
                     concepts={["State and effects", "Countdown timing", "Web Audio API"]}
                 />
