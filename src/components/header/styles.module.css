@@ -186,7 +186,7 @@
     display: flex;
     min-height: 2.75rem;
     align-items: center;
-    justify-content: space-between;
+    gap: 0.75rem;
 }
 
 .eyebrow,
@@ -234,16 +234,11 @@
     height: 100%;
 }
 
-.drawerTitle {
-    margin-block: 1.5rem 1rem;
-    font-size: 1.75rem;
-    font-weight: 700;
-    letter-spacing: -0.04em;
-}
-
 .searchField {
     display: flex;
-    min-height: 3rem;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 2.75rem;
     align-items: center;
     gap: 0.75rem;
     padding-inline: 0.875rem;

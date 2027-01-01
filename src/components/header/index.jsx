@@ -18,6 +18,7 @@ import {
     FiList,
     FiMenu,
     FiMessageSquare,
+    FiMusic,
     FiSearch,
     FiStar,
     FiSun,
@@ -59,6 +60,7 @@ const navigationIcons = {
     FiCloud,
     FiGithub,
     FiMessageSquare,
+    FiMusic,
     FiSearch,
     FiSun,
     FiTarget,
@@ -289,7 +291,23 @@ const Header = () => {
                 >
                     <div className={styles.drawerTop}>
                         <div className={styles.drawerHeading}>
-                            <span className={styles.eyebrow}>MENU</span>
+                            <label className={styles.searchField} htmlFor="menu-search">
+                                <FiSearch aria-hidden="true" />
+                                <input
+                                    ref={searchInputRef}
+                                    id="menu-search"
+                                    type="search"
+                                    placeholder="Search menu..."
+                                    aria-label="Search menu"
+                                    autoComplete="off"
+                                    value={searchQuery}
+                                    onChange={(event) => {
+                                        const nextQuery = event.target.value;
+                                        setSearchQuery(nextQuery);
+                                        if (nextQuery.trim()) setAreProjectsExpanded(true);
+                                    }}
+                                />
+                            </label>
                             <button
                                 ref={closeButtonRef}
                                 className={styles.closeButton}
@@ -300,24 +318,6 @@ const Header = () => {
                                 <FiX aria-hidden="true" />
                             </button>
                         </div>
-
-                        <h2 className={styles.drawerTitle}>Explore</h2>
-                        <label className={styles.searchField} htmlFor="menu-search">
-                            <FiSearch aria-hidden="true" />
-                            <input
-                                ref={searchInputRef}
-                                id="menu-search"
-                                type="search"
-                                placeholder="Search menu..."
-                                autoComplete="off"
-                                value={searchQuery}
-                                onChange={(event) => {
-                                    const nextQuery = event.target.value;
-                                    setSearchQuery(nextQuery);
-                                    if (nextQuery.trim()) setAreProjectsExpanded(true);
-                                }}
-                            />
-                        </label>
                     </div>
 
                     <div className={styles.menuScrollArea}>

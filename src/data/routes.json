@@ -380,6 +380,19 @@
         "breadcrumbParentPath": "/projects"
     },
     {
+        "path": "/projects/wavenote-audio-annotation-studio",
+        "label": "WaveNote Audio Annotation Studio",
+        "navLabel": "WaveNote",
+        "component": "WaveNote",
+        "icon": "FiMusic",
+        "navigation": "project",
+        "kind": "project",
+        "sourcePath": "src/pages/projects/023-wavenote-audio-annotation-studio",
+        "description": "Mark moments on a local audio waveform, add searchable notes, loop a section, and export annotations.",
+        "tags": ["Audio waveform", "Timestamp notes", "Loop playback", "CSV and JSON export"],
+        "breadcrumbParentPath": "/projects"
+    },
+    {
         "path":  "/legal/privacy-policy",
         "label":  "Privacy Policy",
         "component":  "PrivacyPolicy",
