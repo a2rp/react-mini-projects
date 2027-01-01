@@ -9,7 +9,7 @@ import {
     FiZap,
 } from "react-icons/fi";
 import ReactConcepts from "../../../components/reactConcepts";
-import heroArtwork from "./hello-world-hero.webp";
+import heroArtwork from "./images/hello-world-hero.webp";
 import styles from "./styles.module.css";
 
 const greetings = ["Hello", "Hi", "Welcome", "Good morning"];
