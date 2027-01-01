@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { FiCopy, FiRefreshCw } from "react-icons/fi";
+import { FiArrowRight, FiClock, FiCopy, FiRefreshCw, FiTarget } from "react-icons/fi";
 import ReactConcepts from "../../../components/reactConcepts";
 import styles from "./styles.module.css";
+import heroArtwork from "./images/memory-game-hero.webp";
 
 const symbols = ["🍋", "🍇", "🍉", "🍓", "🍊", "🍒", "🥝", "🍍"];
 
@@ -96,13 +97,24 @@ const MemoryCardFlipGame = () => {
     return (
         <div className={styles.page}>
             <main className={styles.container}>
+
                 <header className={styles.hero}>
-                    <p className={styles.eyebrow}>MINI PROJECT 08</p>
-                    <h1 className={styles.title}>Memory Card Flip Game</h1>
-                    <p className={styles.intro}>
-                        Turn over two cards at a time to find matching pairs. Keep track of your moves,
-                        beat your time, and shuffle the deck whenever you want a fresh round.
-                    </p>
+                    <div className={styles.heroCopy}>
+                        <p className={styles.eyebrow}><FiCopy aria-hidden="true" /> MINI PROJECT 08 <span className={styles.heroDot} /> PLAY A MATCHING ROUND</p>
+                        <h1 className={styles.title}>Flip, focus, <span>find the pair.</span></h1>
+                        <p className={styles.intro}>Turn over two cards at a time and remember what you see. Find every pair, keep your move count low, and try to beat your time.</p>
+                        <a className={styles.heroAction} href="#game-title"><span>Start matching</span><FiArrowRight aria-hidden="true" /></a>
+                        <div className={styles.heroProof} aria-label="Game features">
+                            <span><FiTarget aria-hidden="true" /> Eight pairs</span>
+                            <span><FiClock aria-hidden="true" /> Live timer</span>
+                            <span><FiRefreshCw aria-hidden="true" /> Fresh shuffle</span>
+                        </div>
+                    </div>
+                    <div className={styles.heroVisual}>
+                        <div className={styles.heroVisualTop}><span><FiCopy aria-hidden="true" /> MEMORY DECK</span><span><i /> READY TO PLAY</span></div>
+                        <img className={styles.heroImage} src={heroArtwork} alt="Four playful matching cards with two symbols revealed and a glowing match connection" />
+                        <div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiTarget aria-hidden="true" /></span><span><strong>Remember what you reveal</strong><small>Every pair is a new clue</small></span></div>
+                    </div>
                 </header>
 
                 <ReactConcepts
