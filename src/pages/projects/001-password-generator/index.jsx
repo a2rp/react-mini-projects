@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { FiCopy, FiRefreshCw, FiShield } from "react-icons/fi";
+import { FiArrowDown, FiCheck, FiCopy, FiKey, FiLock, FiRefreshCw, FiShield, FiZap } from "react-icons/fi";
 import styles from "./styles.module.css";
+import heroImage from "./password-security-hero.webp";
 import ReactConcepts from "../../../components/reactConcepts";
 
 const characterGroups = [
@@ -152,14 +153,26 @@ const PasswordGenerator = () => {
         <div className={styles.page}>
             <div className={styles.container}>
                 <header className={styles.hero}>
-                    <p className={styles.eyebrow}>MINI PROJECT 01</p>
-                    <h1 className={styles.title}>
-                        Password Generator &amp; Strength Validator
-                    </h1>
-                    <p className={styles.intro}>
-                        Create a password with the length and character types you choose, or
-                        enter one of your own to get a quick strength estimate.
-                    </p>
+                    <div className={styles.heroCopy}>
+                        <p className={styles.eyebrow}><FiShield aria-hidden="true" /> MINI PROJECT 01 <span className={styles.eyebrowDot} /> PRIVATE BY DESIGN</p>
+                        <h1 className={styles.title}>Make every login <span>harder to guess.</span></h1>
+                        <p className={styles.intro}>Build a strong, one of a kind password in seconds. Tune the length, choose your character mix, then check its strength as you type.</p>
+                        <a className={styles.heroAction} href="#generator-title"><span>Create a password</span><FiArrowDown aria-hidden="true" /></a>
+                        <div className={styles.heroProof} aria-label="Password tool features">
+                            <span><FiKey aria-hidden="true" /> Custom length</span>
+                            <span><FiZap aria-hidden="true" /> Instant strength check</span>
+                            <span><FiLock aria-hidden="true" /> Generated in browser</span>
+                        </div>
+                    </div>
+                    <div className={styles.heroVisual}>
+                        <div className={styles.visualTopline}><span><FiLock aria-hidden="true" /> SECURE WORKSPACE</span><span className={styles.onlineStatus}><i /> READY</span></div>
+                        <img className={styles.heroImage} src={heroImage} alt="Glossy blue security shield with a glowing keyhole, key and abstract password tiles" />
+                        <div className={styles.visualCard}>
+                            <span className={styles.visualCardIcon}><FiCheck aria-hidden="true" /></span>
+                            <span><strong>Built for stronger habits</strong><small>One unique password at a time</small></span>
+                            <FiShield className={styles.visualCardShield} aria-hidden="true" />
+                        </div>
+                    </div>
                 </header>
                 <ReactConcepts
                     summary="React state keeps the password options and length in sync with the controls. Event handlers generate a new password, while derived strength feedback changes with the current value."
