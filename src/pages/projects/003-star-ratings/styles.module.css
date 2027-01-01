@@ -668,3 +668,7 @@
         transition: none;
     }
 }
+/* Keep image captions above the contrast overlay */
+.heroVisual {
+    z-index: auto;
+}
