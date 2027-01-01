@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FiChevronDown, FiLayers, FiMinus, FiPlus } from "react-icons/fi";
 import styles from "./styles.module.css";
+import heroArtwork from "./images/accordion-hero.webp";
 import ReactConcepts from "../../../components/reactConcepts";
 
 const accordionItems = [
@@ -76,12 +77,22 @@ const Accordions = () => {
         <div className={styles.page}>
             <div className={styles.container}>
                 <header className={styles.hero}>
-                    <p className={styles.eyebrow}>MINI PROJECT 02</p>
-                    <h1 className={styles.title}>Accordions</h1>
-                    <p className={styles.intro}>
-                        Explore a practical accordion pattern. Choose how sections open,
-                        expand or collapse the list, and navigate every heading with your keyboard.
-                    </p>
+                    <div className={styles.heroCopy}>
+                        <p className={styles.eyebrow}><FiLayers aria-hidden="true" /> MINI PROJECT 02 <span className={styles.heroDot} /> INTERACTIVE PATTERNS</p>
+                        <h1 className={styles.title}>Make room for <span>the answer.</span></h1>
+                        <p className={styles.intro}>Keep related information tidy with a flexible accordion. Choose how sections open, explore the controls, and try the keyboard friendly experience.</p>
+                        <a className={styles.heroAction} href="#accordion-demo-title"><span>Explore the accordion</span><FiArrowRight aria-hidden="true" /></a>
+                        <div className={styles.heroProof} aria-label="Accordion features">
+                            <span><FiCheck aria-hidden="true" /> One or many open</span>
+                            <span><FiCommand aria-hidden="true" /> Keyboard ready</span>
+                            <span><FiMousePointer aria-hidden="true" /> Clear controls</span>
+                        </div>
+                    </div>
+                    <div className={styles.heroVisual}>
+                        <div className={styles.heroVisualTop}><span><FiLayers aria-hidden="true" /> CONTENT, IN ORDER</span><span><i /> READY</span></div>
+                        <img className={styles.heroImage} src={heroArtwork} alt="Layered accordion panels with one section expanded and a glowing pointer" />
+                        <div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiCheck aria-hidden="true" /></span><span><strong>Open what matters</strong><small>Keep the rest neatly tucked away</small></span></div>
+                    </div>
                 </header>
                 <ReactConcepts
                     summary="React state tracks which sections are open. Mapping renders each question from data, and conditional attributes keep the expanded state in sync with the interface."
