@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
-import { FiRotateCcw, FiStar } from "react-icons/fi";
+import { FiArrowRight, FiCheckCircle, FiHeart, FiRotateCcw, FiStar } from "react-icons/fi";
 import styles from "./styles.module.css";
+import heroArtwork from "./images/star-ratings-hero.webp";
 import ReactConcepts from "../../../components/reactConcepts";
 
 const ratingCategories = [
@@ -72,12 +73,22 @@ const StarRatings = () => {
         <div className={styles.page}>
             <div className={styles.container}>
                 <header className={styles.hero}>
-                    <p className={styles.eyebrow}>MINI PROJECT 03</p>
-                    <h1 className={styles.title}>Star Ratings</h1>
-                    <p className={styles.intro}>
-                        Try an accessible five-star rating control. Rate each part of the
-                        experience and watch the average update as you go.
-                    </p>
+                    <div className={styles.heroCopy}>
+                        <p className={styles.eyebrow}><FiStar aria-hidden="true" /> MINI PROJECT 03 <span className={styles.heroDot} /> SHARE YOUR EXPERIENCE</p>
+                        <h1 className={styles.title}>A little feedback goes <span>a long way.</span></h1>
+                        <p className={styles.intro}>Rate the details that shape an experience. Explore an accessible five star control and watch every review update the overall picture.</p>
+                        <a className={styles.heroAction} href="#rating-card-title"><span>Leave a rating</span><FiArrowRight aria-hidden="true" /></a>
+                        <div className={styles.heroProof} aria-label="Rating features">
+                            <span><FiStar aria-hidden="true" /> Five point scale</span>
+                            <span><FiCheckCircle aria-hidden="true" /> Live average</span>
+                            <span><FiHeart aria-hidden="true" /> Accessible input</span>
+                        </div>
+                    </div>
+                    <div className={styles.heroVisual}>
+                        <div className={styles.heroVisualTop}><span><FiStar aria-hidden="true" /> COMMUNITY FEEDBACK</span><span><i /> OPEN</span></div>
+                        <img className={styles.heroImage} src={heroArtwork} alt="Sculpted golden five point star with smaller rating stars" />
+                        <div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiCheckCircle aria-hidden="true" /></span><span><strong>Every voice counts</strong><small>Small ratings make a clear picture</small></span></div>
+                    </div>
                 </header>
                 <ReactConcepts
                     summary="React state stores ratings and hover previews. Derived values update the average and progress, while refs move keyboard focus between rating buttons."
