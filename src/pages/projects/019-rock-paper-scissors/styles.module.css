@@ -58,7 +58,7 @@
 .playAgainButton:hover { background: #e4bd83; }
 .moveChoices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; }
 .moveButton { position: relative; display: flex; min-width: 0; min-height: 4.7rem; align-items: center; gap: 0.65rem; padding: 0.7rem; border: 1px solid rgb(255 255 255 / 14%); border-radius: 0.8rem; background: rgb(255 255 255 / 4%); color: #f4f3ef; text-align: start; cursor: pointer; transition: border-color 140ms ease, background 140ms ease, transform 140ms ease; }
-.moveButton:hover:not(:disabled) { transform: translateY(-2px); border-color: rgb(211 167 106 / 60%); background: rgb(211 167 106 / 10%); }
+.moveButton:hover:not(:disabled) {  border-color: rgb(211 167 106 / 60%); background: rgb(211 167 106 / 10%); }
 .moveButton:focus-visible, .resetButton:focus-visible, .lengthButton:focus-visible, .playAgainButton:focus-visible { outline: 2px solid #e4bd83; outline-offset: 3px; }
 .moveButton:disabled { cursor: not-allowed; opacity: 0.5; }
 .moveButtonSelected { border-color: rgb(211 167 106 / 60%); background: rgb(211 167 106 / 10%); }
@@ -129,3 +129,6 @@
 @media (max-width: 48rem) { .hero { grid-template-columns: minmax(0, 1fr); } .heroVisual { max-width: 34rem; } }
 @media (prefers-reduced-motion: reduce) { .heroAction, .heroVisual, .actionButton { transition: none; } }
 
+
+.page button, .page a { transition: box-shadow 180ms ease; }
+.page button:hover:not(:disabled), .page a:hover { box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14); }
