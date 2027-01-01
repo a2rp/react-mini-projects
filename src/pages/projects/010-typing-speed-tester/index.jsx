@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { FiActivity, FiRefreshCw, FiTarget, FiType } from "react-icons/fi";
+import { FiActivity, FiArrowRight, FiRefreshCw, FiTarget, FiType } from "react-icons/fi";
 import ReactConcepts from "../../../components/reactConcepts";
 import styles from "./styles.module.css";
+import heroArtwork from "./images/typing-speed-hero.webp";
 
 const TEST_SECONDS = 60;
 const passages = [
@@ -103,14 +104,24 @@ const TypingSpeedTester = () => {
     return (
         <div className={styles.page}>
             <main className={styles.container}>
+
                 <header className={styles.hero}>
-                    <p className={styles.eyebrow}>MINI PROJECT 10</p>
-                    <h1 className={styles.title}>Typing Speed Tester</h1>
-                    <p className={styles.intro}>
-                        Type the passage before the timer runs out. Watch your words per minute
-                        and accuracy change in real time, and see each character marked as
-                        correct or incorrect.
-                    </p>
+                    <div className={styles.heroCopy}>
+                        <p className={styles.eyebrow}><FiType aria-hidden="true" /> MINI PROJECT 10 <span className={styles.heroDot} /> FIND YOUR RHYTHM</p>
+                        <h1 className={styles.title}>A minute to build <span>momentum.</span></h1>
+                        <p className={styles.intro}>Type a short passage and follow your speed as it changes. Track words per minute, accuracy, and the seconds left in your round.</p>
+                        <a className={styles.heroAction} href="#test-title"><span>Try a typing round</span><FiArrowRight aria-hidden="true" /></a>
+                        <div className={styles.heroProof} aria-label="Typing test features">
+                            <span><FiActivity aria-hidden="true" /> Live WPM</span>
+                            <span><FiTarget aria-hidden="true" /> Accuracy score</span>
+                            <span><FiRefreshCw aria-hidden="true" /> New passages</span>
+                        </div>
+                    </div>
+                    <div className={styles.heroVisual}>
+                        <div className={styles.heroVisualTop}><span><FiType aria-hidden="true" /> TYPING LAB</span><span><i /> 60 SECOND TEST</span></div>
+                        <img className={styles.heroImage} src={heroArtwork} alt="Pastel keyboard keys with a glowing key and rising speed bars" />
+                        <div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiActivity aria-hidden="true" /></span><span><strong>Stay with the words</strong><small>Your pace appears as you type</small></span></div>
+                    </div>
                 </header>
 
                 <ReactConcepts
