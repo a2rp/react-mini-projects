@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { FiEye, FiFileText, FiRefreshCw, FiTrash2 } from "react-icons/fi";
+import { FiArrowRight, FiEdit3, FiEye, FiFileText, FiRefreshCw, FiTrash2, FiZap } from "react-icons/fi";
+import heroArtwork from "./images/markdown-preview-hero.webp";
 import ReactConcepts from "../../../components/reactConcepts";
 import styles from "./styles.module.css";
 
@@ -130,15 +131,20 @@ const LiveMarkdownPreviewer = () => {
     return <div className={styles.page}>
         <main className={styles.container}>
             <header className={styles.hero}>
-                <p className={styles.eyebrow}>MINI PROJECT 11</p>
-                <h1 className={styles.title}>Live Markdown Previewer</h1>
-                <p className={styles.intro}>Write Markdown in the editor and see headings, lists, links, and code take shape in the preview as you type.</p>
+                <div className={styles.heroCopy}>
+                    <p className={styles.eyebrow}><FiEdit3 /> MINI PROJECT 11 <span className={styles.heroDot} /> LIVE MARKDOWN</p>
+                    <h1 className={styles.title}>Write in Markdown. <span>See it take shape.</span></h1>
+                    <p className={styles.intro}>A calm workspace to draft, format, and preview your ideas in real time. Your words stay in focus while the finished page comes together beside them.</p>
+                    <a className={styles.heroAction} href="#workspace">Open the editor <FiArrowRight /></a>
+                    <div className={styles.heroProof}><span><FiZap /> Instant preview</span><span><FiEye /> Clear side-by-side view</span></div>
+                </div>
+                <div className={styles.heroVisual}><div className={styles.heroVisualTop}><span>LIVE DOCUMENT</span><span><i /> PREVIEW READY</span></div><img className={styles.heroImage} src={heroArtwork} alt="An open book transforming Markdown notes into a polished page" /><div className={styles.heroVisualNote}><span className={styles.heroCheck}><FiEye /></span><span><strong>Words, beautifully rendered</strong><small>Markdown made visible</small></span></div></div>
             </header>
             <ReactConcepts
                 summary="A controlled textarea keeps the Markdown source in React state. Each edit re-renders the preview, while derived word and character counts stay in sync."
                 concepts={["Controlled inputs", "Declarative rendering", "Derived values"]}
             />
-            <section className={styles.workspace} aria-label="Markdown editor and preview">
+            <section className={styles.workspace} id="workspace" aria-label="Markdown editor and preview">
                 <header className={styles.workspaceHeader}>
                     <div className={styles.headingGroup}>
                         <span className={styles.icon}><FiFileText /></span>
