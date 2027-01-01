@@ -38,11 +38,11 @@
 .liveDot i { width: 0.42rem; height: 0.42rem; border-radius: 50%; background: #b9d57b; box-shadow: 0 0 0 3px rgb(185 213 123 / 15%); }
 .diceTray { position: relative; display: flex; min-height: 8rem; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(0.55rem, 2vw, 1rem); }
 .die { display: grid; width: clamp(4.25rem, 9vw, 5.3rem); aspect-ratio: 1; flex: 0 0 auto; align-content: center; justify-items: center; gap: 0.48rem; padding: 0.65rem; border: 1px solid #e1d7c4; border-radius: 1.05rem; background: linear-gradient(145deg, #fffaf0, #e9dfca); color: #252720; box-shadow: 0 0.4rem 0.8rem rgb(3 19 14 / 28%), inset 0 1px 0 #fff; cursor: pointer; transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
-.die:hover:not(:disabled) { transform: translateY(-3px) rotate(-2deg); box-shadow: 0 0.65rem 1rem rgb(3 19 14 / 34%), inset 0 1px 0 #fff; }
+.die:hover:not(:disabled) {  box-shadow: 0 0.65rem 1rem rgb(3 19 14 / 34%), inset 0 1px 0 #fff; }
 .die:focus-visible { outline: 3px solid #f1d37b; outline-offset: 4px; }
 .die:disabled { cursor: default; }
 .heldDie { transform: translateY(-5px); border: 2px solid #e4c56e; box-shadow: 0 0.65rem 1rem rgb(3 19 14 / 36%), 0 0 0 3px rgb(228 197 110 / 16%), inset 0 1px 0 #fff; }
-.heldDie:hover:not(:disabled) { transform: translateY(-6px); }
+.heldDie:hover:not(:disabled) {  }
 .pipGrid { display: grid; width: 100%; aspect-ratio: 1; grid-template: repeat(3, 1fr) / repeat(3, 1fr); align-items: center; justify-items: center; }
 .pip { width: 0.44rem; aspect-ratio: 1; border-radius: 50%; background: #9d4938; opacity: 0; }
 .visiblePip { opacity: 1; }
@@ -54,7 +54,7 @@
 .rollActions { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .tableHint { color: #c4d6ca; font-size: 0.75rem; line-height: 1.5; }
 .rollButton { display: inline-flex; min-width: 9rem; min-height: 2.85rem; align-items: center; justify-content: center; gap: 0.55rem; padding-inline: 1rem; border: 1px solid #ead48e; border-radius: 0.75rem; background: #e8cf7d; color: #1e2a20; font: inherit; font-size: 0.8rem; font-weight: 760; cursor: pointer; box-shadow: 0 0.3rem 0.8rem rgb(7 25 17 / 20%); transition: background 150ms ease, transform 150ms ease; }
-.rollButton:hover:not(:disabled) { transform: translateY(-2px); background: #f1dc96; }
+.rollButton:hover:not(:disabled) {  background: #f1dc96; }
 .rollButton:disabled { cursor: not-allowed; opacity: 0.65; }
 .rollButton > svg { width: 1rem; height: 1rem; }
 .rollButton .buttonAccent { width: 0.8rem; height: 0.8rem; color: #8b6330; }
@@ -75,7 +75,7 @@
 .historyNumber { color: var(--color-text-muted); font-size: 0.65rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .historyDice { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: 0.28rem; }
 .compactDie { width: 1.55rem; gap: 0; padding: 0.21rem; border-radius: 0.34rem; box-shadow: none; cursor: default; }
-.compactDie:hover:not(:disabled) { transform: none; box-shadow: none; }
+.compactDie:hover:not(:disabled) {  box-shadow: none; }
 .compactDie .pip { width: 0.18rem; background: #9d4938; }
 .historyTotal { display: grid; justify-items: end; color: var(--color-text); font-size: 0.95rem; font-weight: 750; font-variant-numeric: tabular-nums; }
 .historyTotal small { color: var(--color-text-muted); font-size: 0.55rem; font-weight: 550; }
@@ -114,3 +114,6 @@
 @media (max-width: 48rem) { .hero { grid-template-columns: minmax(0, 1fr); } .heroVisual { max-width: 34rem; } }
 @media (prefers-reduced-motion: reduce) { .heroAction, .heroVisual, .actionButton { transition: none; } }
 
+
+.page button, .page a { transition: box-shadow 180ms ease; }
+.page button:hover:not(:disabled), .page a:hover { box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14); }
