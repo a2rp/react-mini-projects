@@ -106,7 +106,7 @@
 }
 
 .card:hover {
-    transform: translateY(-3px);
+    
     border-color: color-mix(in srgb, var(--color-primary) 35%, var(--color-border));
     box-shadow: 0 1rem 2.5rem color-mix(in srgb, var(--color-text) 8%, transparent);
 }
@@ -188,7 +188,7 @@
 }
 
 .cardLink:hover svg {
-    transform: translateX(3px);
+    
 }
 
 .cardLink:focus-visible,
@@ -371,3 +371,8 @@
         flex-direction: column;
     }
 }
+
+.card { transition: box-shadow 180ms ease; }
+.card:hover { box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14); }
+.cardLink svg { transition: filter 180ms ease; }
+.cardLink:hover svg { filter: drop-shadow(0 3px 5px rgba(15, 23, 42, 0.28)); }
