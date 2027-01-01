@@ -31,7 +31,7 @@
 .timerOrbits span:nth-child(3) { width: 44%; height: 44%; border-color: rgb(211 167 106 / 6%); }
 .controlRow { display: flex; justify-content: center; gap: 0.65rem; padding: 1.1rem 1rem 0.5rem; }
 .controlButton { display: inline-flex; min-width: 7.2rem; min-height: 2.75rem; align-items: center; justify-content: center; gap: 0.45rem; padding-inline: 0.9rem; border: 1px solid var(--color-border); border-radius: 0.72rem; background: var(--color-background); color: var(--color-text); font: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: transform 140ms ease, background 140ms ease, border-color 140ms ease; }
-.controlButton:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--color-text-muted); }
+.controlButton:hover:not(:disabled) {  border-color: var(--color-text-muted); }
 .controlButton:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
 .controlButton:disabled { cursor: not-allowed; opacity: 0.45; }
 .controlButton svg { width: 0.95rem; height: 0.95rem; }
@@ -115,3 +115,6 @@
 @media (max-width: 48rem) { .hero { grid-template-columns: minmax(0, 1fr); } .heroVisual { max-width: 34rem; } }
 @media (prefers-reduced-motion: reduce) { .heroAction, .heroVisual, .actionButton { transition: none; } }
 
+
+.page button, .page a { transition: box-shadow 180ms ease; }
+.page button:hover:not(:disabled), .page a:hover { box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14); }
